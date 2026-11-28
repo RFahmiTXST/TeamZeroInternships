@@ -15,6 +15,8 @@ import java.awt.BasicStroke;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
+import java.awt.RadialGradientPaint;
+import java.awt.geom.Point2D;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.awt.event.FocusAdapter;
@@ -70,6 +72,8 @@ public class SquarePanel extends JPanel {
     private boolean focused;
     /** Whether this square is a legal destination for the selected piece. */
     private boolean moveHint;
+    /** Whether the king on this square is under attack. */
+    private boolean kingInCheck;
 
     /** Color used for legal move markers. */
     private static final Color MOVE_HINT_COLOR = new Color(35, 150, 75, 180);
@@ -225,6 +229,40 @@ public class SquarePanel extends JPanel {
      */
     public boolean hasMoveHint() {
         return moveHint;
+    }
+
+    /**
+     * Sets the persistent warning for a king under attack.
+     * @param kingInCheck whether the king is in check
+     */
+    public void setKingInCheck(boolean kingInCheck) {
+        this.kingInCheck = kingInCheck;
+        repaint();
+    }
+
+    /**
+     * Reports whether the king warning is displayed.
+     * @return true when this square displays a check warning
+     */
+    public boolean isKingInCheck() {
+        return kingInCheck;
+    }
+
+    /** Paints the check glow behind the piece and other interaction feedback. */
+    @Override
+    protected void paintComponent(Graphics graphics) {
+        super.paintComponent(graphics);
+        if (!kingInCheck || getWidth() <= 0 || getHeight() <= 0) return;
+        Graphics2D g = (Graphics2D) graphics.create();
+        try {
+            float radius = Math.max(getWidth(), getHeight()) * 0.7f;
+            g.setPaint(new RadialGradientPaint(new Point2D.Float(getWidth() / 2f, getHeight() / 2f),
+                    radius, new float[] {0f, 1f},
+                    new Color[] {new Color(220, 30, 30, 220), new Color(220, 30, 30, 45)}));
+            g.fillRect(0, 0, getWidth(), getHeight());
+        } finally {
+            g.dispose();
+        }
     }
 
     /** Paints the marker above the piece icon so capture targets remain visible. */

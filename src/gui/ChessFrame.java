@@ -233,6 +233,8 @@ public class ChessFrame extends JFrame {
     public void setStatusMessage(String message) {
         if (message != null) {
             statusLabel.setText(message);
+            statusLabel.setFont(statusLabel.getFont().deriveFont(
+                    controller.getBoard().isCheck(controller.getCurrentTurn()) ? Font.BOLD : Font.PLAIN));
         }
     }
 
