@@ -200,6 +200,7 @@ public final class GUIController {
         } else {
             boardPanel.updateFromBoard();
         }
+        notifyStatusListeners();
     }
 
     /**
@@ -383,7 +384,7 @@ public final class GUIController {
     /**
      * Returns the current status bar message.
      *
-     * @return status message representing active turn
+     * @return status message representing active turn, check, or completed game
      */
     public String getStatusMessage() {
         if (gameOutcome == GameOutcome.CHECKMATE) {
@@ -391,6 +392,10 @@ public final class GUIController {
                     + " wins by checkmate!";
         }
         if (gameOutcome == GameOutcome.STALEMATE) return "Stalemate! Draw!";
+        if (board.isCheck(currentTurn)) {
+            String color = currentTurn == Color.WHITE ? "White" : "Black";
+            return "Check! " + color + " King is under attack! " + getTurnStatusText();
+        }
         return getTurnStatusText();
     }
 
@@ -482,6 +487,7 @@ public final class GUIController {
         this.lastCapturedPiece = targetPiece;
         boardPanel.updateSquare(target);
         notifyHistoryListeners();
+        notifyStatusListeners();
         notifyCaptureListeners(targetPiece, target);
         return targetPiece;
     }
@@ -510,11 +516,11 @@ public final class GUIController {
         }
         if (from == null || to == null || !from.isOnBoard() || !to.isOnBoard()
                 || from.equals(to)) {
-            notifyStatusListeners("Illegal move. " + getTurnStatusText());
+            notifyStatusListeners("Illegal move. " + getStatusMessage());
             return false;
         }
         if (!board.getLegalMoves(from, currentTurn).contains(to)) {
-            notifyStatusListeners("Illegal move. " + getTurnStatusText());
+            notifyStatusListeners("Illegal move. " + getStatusMessage());
             return false;
         }
         Piece moving = board.getPiece(from);

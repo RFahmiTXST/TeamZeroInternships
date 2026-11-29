@@ -133,6 +133,7 @@ public class ChessFrame extends JFrame {
         statusLabel = new JLabel(controller.getStatusMessage(), SwingConstants.LEFT);
         statusLabel.setForeground(new Color(220, 224, 230));
         statusLabel.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        setStatusMessage(controller.getStatusMessage());
         statusPanel.add(statusLabel, BorderLayout.CENTER);
 
         add(statusPanel, BorderLayout.SOUTH);
@@ -232,6 +233,8 @@ public class ChessFrame extends JFrame {
     public void setStatusMessage(String message) {
         if (message != null) {
             statusLabel.setText(message);
+            statusLabel.setFont(statusLabel.getFont().deriveFont(
+                    controller.getBoard().isCheck(controller.getCurrentTurn()) ? Font.BOLD : Font.PLAIN));
         }
     }
 

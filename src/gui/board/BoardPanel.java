@@ -2,6 +2,8 @@ package gui.board;
 
 import board.Board;
 import board.Position;
+import pieces.King;
+import pieces.Piece;
 
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
@@ -171,6 +173,7 @@ public class BoardPanel extends JPanel {
                 squarePanels[r][c].setPiece(board.getPiece(pos));
             }
         }
+        updateCheckHighlights();
         repaint();
     }
 
@@ -182,6 +185,21 @@ public class BoardPanel extends JPanel {
     public void updateSquare(Position pos) {
         if (pos != null && pos.isOnBoard()) {
             squarePanels[pos.getRow()][pos.getColumn()].setPiece(board.getPiece(pos));
+            updateCheckHighlights();
+        }
+    }
+
+    /** Synchronizes persistent king warnings independently of selection feedback. */
+    private void updateCheckHighlights() {
+        boolean whiteInCheck = board.isCheck(pieces.Color.WHITE);
+        boolean blackInCheck = board.isCheck(pieces.Color.BLACK);
+        for (int row = 0; row < BOARD_SIZE; row++) {
+            for (int column = 0; column < BOARD_SIZE; column++) {
+                Piece piece = board.getPiece(new Position(row, column));
+                boolean checkedKing = piece instanceof King
+                        && (piece.getColor() == pieces.Color.WHITE ? whiteInCheck : blackInCheck);
+                squarePanels[row][column].setKingInCheck(checkedKing);
+            }
         }
     }
 

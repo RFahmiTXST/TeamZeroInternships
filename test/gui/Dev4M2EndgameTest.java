@@ -80,6 +80,8 @@ public final class Dev4M2EndgameTest {
         check(controller.getGameOutcome() == GUIController.GameOutcome.CHECKMATE,
                 "checkmate outcome exposed");
         check(controller.getWinner() == Color.WHITE, "white wins Scholar's Mate");
+        check("Checkmate! White wins by checkmate!".equals(controller.getStatusMessage()),
+                "checkmate status overrides the ordinary check warning");
         check(dialogs[0] == 1, "one endgame dialog requested");
         check("Checkmate! White wins by checkmate!".equals(shown[0]),
                 "dialog announces correct winner");
@@ -155,6 +157,8 @@ public final class Dev4M2EndgameTest {
         check(c.getGameOutcome() == GUIController.GameOutcome.STALEMATE,
                 "stalemate outcome exposed");
         check(c.getWinner() == null, "stalemate has no winner");
+        check("Stalemate! Draw!".equals(c.getStatusMessage()),
+                "stalemate status overrides normal turn text");
         check("Stalemate! Draw!".equals(message[0]) && dialogs[0] == 1,
                 "draw dialog shown once");
         check("B6".equals(c.getHistory().get(0).to()),
