@@ -5,6 +5,8 @@ import board.Position;
 import gui.board.BoardPanel;
 import pieces.Color;
 import pieces.Piece;
+import pieces.King;
+import pieces.Pawn;
 
 import javax.swing.SwingUtilities;
 import java.util.ArrayList;
@@ -92,10 +94,11 @@ public final class GUIController {
      * @param movedBefore movement flag before the move
      * @param turnBefore active turn before the move
      * @param lastCapturedBefore capture state before the move
+     * @param castle rook movement to reverse after castling, otherwise null
      */
     private record UndoEntry(Position from, Position to, Piece moving, Piece captured,
                              boolean movedBefore, Color turnBefore,
-                             Piece lastCapturedBefore) { }
+                             Piece lastCapturedBefore, GuiCastle castle) { }
     /** Most recent reversible move first. */
     private final Deque<UndoEntry> undoEntries = new ArrayDeque<>();
 
@@ -254,7 +257,7 @@ public final class GUIController {
         if (target != null && target.isOnBoard()) {
             Piece piece = board.getPiece(target);
             if (piece != null && piece.getColor() == currentTurn) {
-                List<Position> replies = board.getLegalMoves(target, currentTurn);
+                List<Position> replies = legalDestinations(target);
                 if (replies.isEmpty() && board.isCheck(currentTurn)) {
                     selected = null;
                     return;
@@ -266,6 +269,55 @@ public final class GUIController {
             }
         }
         selected = null;
+    }
+
+    /** Returns the ordinary and special moves available through either mouse gesture.
+     * @param from source square
+     * @return legal destinations for the current player
+     */
+    private List<Position> legalDestinations(Position from) {
+        List<Position> moves = board.getLegalMoves(from, currentTurn);
+        Piece piece = board.getPiece(from);
+        if (piece != null && piece.getColor() == currentTurn) {
+            addSpecialDestinations(from, piece, moves);
+        }
+        return moves;
+    }
+
+    /** Adds legal GUI special moves to a destination list.
+     * @param from source square
+     * @param piece active player's piece
+     * @param moves destination list
+     */
+    private void addSpecialDestinations(Position from, Piece piece, List<Position> moves) {
+        if (piece instanceof King && !piece.hasMoved()
+                && from.equals(new Position(currentTurn == Color.WHITE ? 0 : 7, 4))) {
+            for (boolean kingside : new boolean[]{true, false}) {
+                GuiCastle castle = new GuiCastle(from, kingside);
+                if (castle.isAvailable(board, currentTurn)) moves.add(castle.kingTo());
+            }
+        }
+        if (!(piece instanceof Pawn pawn) || history.isEmpty()) return;
+        HistoryEntry last = history.get(history.size() - 1);
+        if (!last.piece().equals("Pawn") || !last.captured().isEmpty()) return;
+        for (int offset : new int[]{-1, 1}) {
+            int file = from.getColumn() + offset;
+            Position adjacent = new Position(from.getRow(), file);
+            Position to = new Position(from.getRow() + pawn.getForwardDirection(), file);
+            if (!(board.getPiece(adjacent) instanceof Pawn other)
+                    || other.getColor() == currentTurn || !board.isEmpty(to)) continue;
+            Position start = new Position(other.getStartRow(), file);
+            if (from.getRow() != start.getRow() + 2 * other.getForwardDirection()
+                    || !last.side().equals(other.getColor().name())
+                    || !last.from().equals(start.toString()) || !last.to().equals(adjacent.toString())) continue;
+            // An en passant capture can uncover a rook line through both pawns.
+            board.setPiece(adjacent, null);
+            try {
+                if (!board.wouldExposeKing(from, to, currentTurn)) moves.add(to);
+            } finally {
+                board.setPiece(adjacent, other);
+            }
+        }
     }
 
     /**
@@ -299,7 +351,7 @@ public final class GUIController {
         if (selected == null || isGameOver()) {
             return Collections.emptyList();
         }
-        return Collections.unmodifiableList(board.getLegalMoves(selected, currentTurn));
+        return Collections.unmodifiableList(legalDestinations(selected));
     }
 
     /**
@@ -312,7 +364,7 @@ public final class GUIController {
         if (isGameOver() || selected == null || target == null || !target.isOnBoard()) {
             return false;
         }
-        return board.getLegalMoves(selected, currentTurn).contains(target);
+        return legalDestinations(selected).contains(target);
     }
 
     /**
@@ -519,7 +571,7 @@ public final class GUIController {
             notifyStatusListeners("Illegal move. " + getStatusMessage());
             return false;
         }
-        if (!board.getLegalMoves(from, currentTurn).contains(to)) {
+        if (!legalDestinations(from).contains(to)) {
             notifyStatusListeners("Illegal move. " + getStatusMessage());
             return false;
         }
@@ -527,9 +579,23 @@ public final class GUIController {
         boolean movedBefore = moving.hasMoved();
         Color turnBefore = currentTurn;
         Piece previousCapture = lastCapturedPiece;
-        Piece captured = board.movePiece(from, to);
+        GuiCastle castle = null;
+        Piece captured;
+        if (moving instanceof King && Math.abs(to.getColumn() - from.getColumn()) == 2) {
+            castle = new GuiCastle(from, to.getColumn() == 6);
+            if (!castle.execute(board, currentTurn)) return false;
+            captured = null;
+        } else if (moving instanceof Pawn && from.getColumn() != to.getColumn() && board.isEmpty(to)) {
+            Position victim = new Position(from.getRow(), to.getColumn());
+            captured = board.getPiece(victim);
+            board.recordCapture(captured);
+            board.setPiece(victim, null);
+            board.movePiece(from, to);
+        } else {
+            captured = board.movePiece(from, to);
+        }
         undoEntries.push(new UndoEntry(from, to, moving, captured, movedBefore,
-                turnBefore, previousCapture));
+                turnBefore, previousCapture, castle));
         this.lastCapturedPiece = captured;
 
         boardPanel.clearHighlights();
@@ -542,7 +608,7 @@ public final class GUIController {
         notifyHistoryListeners();
 
         if (captured != null) {
-            notifyCaptureListeners(captured, to);
+            notifyCaptureListeners(captured, captured.getPosition());
         }
 
         switchTurn();
@@ -638,6 +704,12 @@ public final class GUIController {
         if (isGameOver() || undoEntries.isEmpty()) return false;
         UndoEntry entry = undoEntries.peek();
         board.undoMove(entry.from(), entry.to(), entry.moving(), entry.captured(), entry.movedBefore());
+        if (entry.castle() != null) entry.castle().undoRook(board);
+        if (entry.captured() != null && !entry.captured().getPosition().equals(entry.to())) {
+            // Board.undoMove restored the capture on the destination; en passant uses the adjacent file.
+            board.setPiece(entry.to(), null);
+            board.setPiece(entry.captured().getPosition(), entry.captured());
+        }
         undoEntries.pop();
         history.remove(history.size() - 1);
         currentTurn = entry.turnBefore();
@@ -676,11 +748,11 @@ public final class GUIController {
         undoEntries.clear();
         this.board = restoredBoard;
         this.currentTurn = restoredTurn;
-        this.gameOutcome = determineOutcome();
         List<Piece> captured = restoredBoard.getCapturedPieces();
         this.lastCapturedPiece = captured.isEmpty() ? null : captured.get(captured.size() - 1);
         history.clear();
         history.addAll(restored);
+        this.gameOutcome = determineOutcome();
         boardPanel.clearHighlights();
         refreshBoard();
         // Dev 2's frame observer updates history, captured rack and Undo button together.
@@ -724,9 +796,14 @@ public final class GUIController {
      * @return ongoing, checkmate, or stalemate
      */
     private GameOutcome determineOutcome() {
-        if (board.isCheckmate(currentTurn)) return GameOutcome.CHECKMATE;
-        if (board.isStalemate(currentTurn)) return GameOutcome.STALEMATE;
-        return GameOutcome.ONGOING;
+        boolean mate = board.isCheckmate(currentTurn);
+        if (!mate && !board.isStalemate(currentTurn)) return GameOutcome.ONGOING;
+        List<Position> replies = new ArrayList<>();
+        for (Piece piece : board.getPieces(currentTurn)) {
+            addSpecialDestinations(piece.getPosition(), piece, replies);
+            if (!replies.isEmpty()) return GameOutcome.ONGOING;
+        }
+        return mate ? GameOutcome.CHECKMATE : GameOutcome.STALEMATE;
     }
 
     /**
