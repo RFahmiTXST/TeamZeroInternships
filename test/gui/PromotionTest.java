@@ -39,10 +39,33 @@ public final class PromotionTest {
             checkCancelAndBlackPromotion();
             checkPromotionMate();
             checkCastlingFeedback();
+            checkPromotionThenCastleUndo();
             checkDialog();
         } catch (Exception exception) {
             throw new IllegalStateException("Promotion test failed", exception);
         }
+    }
+    /** Checks that promotion and castling undo entries coexist in one game. */
+    private static void checkPromotionThenCastleUndo() {
+        Board board = new Board();
+        Position a7 = new Position(6, 0), a8 = new Position(7, 0);
+        Position e1 = new Position(0, 4), e8 = new Position(7, 4);
+        Position h8 = new Position(7, 7), f8 = new Position(7, 5), g8 = new Position(7, 6);
+        Pawn pawn = new Pawn(Color.WHITE, a7);
+        Rook rook = new Rook(Color.BLACK, h8);
+        board.setPiece(a7, pawn); board.setPiece(e1, new King(Color.WHITE, e1));
+        board.setPiece(e8, new King(Color.BLACK, e8)); board.setPiece(h8, rook);
+        BoardPanel panel = new BoardPanel(board);
+        GUIController controller = new GUIController(board, panel);
+        controller.setPromotionChooser(color -> 'N');
+        TestUtils.assertEquals(true, controller.movePiece(a7, a8), "Promote before opposing castle");
+        TestUtils.assertEquals(true, controller.movePiece(e8, g8), "Opponent castles after promotion");
+        TestUtils.assertEquals(true, panel.getSquarePanel(f8).isCastlingRook(), "Castle highlights rook after promotion");
+        TestUtils.assertEquals(true, controller.undoLastMove(), "Undo castle after promotion");
+        TestUtils.assertEquals(rook, board.getPiece(h8), "Castle undo restores rook after promotion");
+        TestUtils.assertEquals(true, controller.undoLastMove(), "Undo promotion after castle undo");
+        TestUtils.assertEquals(pawn, board.getPiece(a7), "Promotion undo restores pawn after castle undo");
+        TestUtils.assertEquals(0, controller.getHistory().size(), "Combined undo clears both history entries");
     }
     /** Checks that promotion metadata survives a checkmate and save/load. */
     private static void checkPromotionMate() throws Exception {

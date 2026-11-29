@@ -4,6 +4,9 @@ import board.Board;
 import board.Position;
 import gui.GUIController;
 import gui.board.BoardPanel;
+import pieces.King;
+import pieces.Pawn;
+import pieces.Rook;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Point;
@@ -23,6 +26,8 @@ public final class MouseMovementTest {
     }
     private static void run() {
         checkEvasion();
+        specialMoveGestures();
+        onlyEnPassantReply();
         Board board = new Board();
         board.initialize();
         BoardPanel panel = new BoardPanel(board);
@@ -128,6 +133,140 @@ public final class MouseMovementTest {
         send(label, MouseEvent.MOUSE_RELEASED, start, MouseEvent.BUTTON1);
         check(false, panel.getSquarePanel(e2).isSelected(), "Replacement cancels pending gesture");
     }
+    private static void specialMoveGestures() {
+        Position e1 = new Position(0, 4), e8 = new Position(7, 4);
+        Position a1 = new Position(0, 0), h8 = new Position(7, 7);
+        Position c1 = new Position(0, 2), d1 = new Position(0, 3);
+        Position f8 = new Position(7, 5), g8 = new Position(7, 6);
+        Board board = new Board();
+        King whiteKing = new King(Color.WHITE, e1);
+        King blackKing = new King(Color.BLACK, e8);
+        Rook whiteRook = new Rook(Color.WHITE, a1);
+        Rook blackRook = new Rook(Color.BLACK, h8);
+        board.setPiece(e1, whiteKing);
+        board.setPiece(e8, blackKing);
+        board.setPiece(a1, whiteRook);
+        board.setPiece(h8, blackRook);
+        BoardPanel panel = new BoardPanel(board);
+        GUIController controller = new GUIController(board, panel);
+        JRootPane root = new JRootPane();
+        root.setContentPane(panel);
+        root.setSize(820, 700);
+        layout(root);
+        click(panel, e1);
+        check(true, controller.isLegalMoveForSelected(c1), "Queenside castle is hinted");
+        check(false, whiteRook.hasMoved(), "Hint preserves rook rights");
+        click(panel, c1);
+        check(true, panel.getSquarePanel(d1).isCastlingRook(), "Queenside castling highlights rook destination");
+        check(whiteKing, panel.getSquarePanel(c1).getPiece(), "Castle click moves king");
+        check(whiteRook, panel.getSquarePanel(d1).getPiece(), "Castle click moves rook");
+        check(null, board.getPiece(a1), "Castle vacates rook corner");
+        drag(panel, e8, g8);
+        check(blackKing, board.getPiece(g8), "Castle drag moves black king");
+        check(blackRook, panel.getSquarePanel(f8).getPiece(), "Castle drag refreshes black rook");
+        check(true, panel.getSquarePanel(f8).isCastlingRook(), "Kingside castling highlights rook destination");
+        check(2, controller.getHistory().size(), "Each castle adds one entry");
+        check(true, controller.undoLastMove(), "Undo kingside castle");
+        check(false, panel.getSquarePanel(f8).isCastlingRook(), "Undo clears rook destination highlight");
+        check(blackRook, board.getPiece(h8), "Undo restores rook square");
+        check(false, blackRook.hasMoved(), "Undo restores rook rights");
+        check(false, blackKing.hasMoved(), "Undo restores king rights");
+        check(true, controller.undoLastMove(), "Undo queenside castle");
+        Position d8 = new Position(7, 3);
+        board.setPiece(d8, new Rook(Color.BLACK, d8));
+        click(panel, e1);
+        check(false, controller.isLegalMoveForSelected(c1), "No castle hint through attack");
+        click(panel, c1);
+        check(whiteKing, board.getPiece(e1), "Rejected castle keeps king");
+        check(0, controller.getHistory().size(), "Rejected castle keeps history");
+
+        board = new Board();
+        Position e5 = new Position(4, 4), d7 = new Position(6, 3);
+        Position d5 = new Position(4, 3), d6 = new Position(5, 3);
+        Pawn white = new Pawn(Color.WHITE, e5), black = new Pawn(Color.BLACK, d7);
+        board.setPiece(e1, new King(Color.WHITE, e1));
+        board.setPiece(h8, new King(Color.BLACK, h8));
+        board.setPiece(e5, white);
+        board.setPiece(d7, black);
+        controller.setBoard(board);
+        controller.setCurrentTurn(Color.BLACK);
+        click(panel, d7);
+        click(panel, d5);
+        click(panel, e5);
+        check(true, controller.isLegalMoveForSelected(d6), "Immediate en passant is hinted");
+        drag(panel, e5, d6);
+        check(white, panel.getSquarePanel(d6).getPiece(), "En passant drag moves capturing pawn");
+        check(null, panel.getSquarePanel(d5).getPiece(), "En passant clears victim icon");
+        check(java.util.List.of(black), board.getCapturedPieces(), "En passant records one rack capture");
+        check("exd6", controller.getHistory().get(1).notation(), "En passant history uses capture notation");
+        check(Color.BLACK, controller.getCurrentTurn(), "En passant changes turn once");
+        check(true, controller.undoLastMove(), "Undo en passant");
+        check(black, board.getPiece(d5), "Undo restores victim on its own square");
+        check(white, board.getPiece(e5), "Undo restores capturing pawn");
+        check(true, board.getCapturedPieces().isEmpty(), "Undo clears captured rack");
+        controller.selectSquare(e5);
+        check(true, controller.isLegalMoveForSelected(d6), "Undo restores en passant opportunity");
+        board.setPiece(e8, new Rook(Color.BLACK, e8));
+        check(false, controller.movePiece(e5, d6), "Pinned pawn cannot take en passant");
+        check(black, board.getPiece(d5), "Rejected trial restores checking-line blocker");
+        board.setPiece(e8, null);
+        controller.movePiece(e1, d1);
+        controller.movePiece(h8, g8);
+        check(false, controller.movePiece(e5, d6), "En passant expires after another reply");
+    }
+
+    private static void onlyEnPassantReply() {
+        // The white king on A1 is boxed in; the pawn on E5 cannot advance.
+        Board board = new Board();
+        Position a1 = new Position(0, 0), c2 = new Position(1, 2), b3 = new Position(2, 1);
+        Position e5 = new Position(4, 4), e6 = new Position(5, 4);
+        Position d7 = new Position(6, 3), d5 = new Position(4, 3), d6 = new Position(5, 3);
+        board.setPiece(a1, new King(Color.WHITE, a1));
+        board.setPiece(c2, new King(Color.BLACK, c2));
+        board.setPiece(b3, new pieces.Queen(Color.BLACK, b3));
+        board.setPiece(e5, new Pawn(Color.WHITE, e5));
+        board.setPiece(e6, new Pawn(Color.BLACK, e6));
+        board.setPiece(d7, new Pawn(Color.BLACK, d7));
+        GUIController controller = new GUIController(board, new BoardPanel(board));
+        controller.setCurrentTurn(Color.BLACK);
+        check(true, controller.movePiece(d7, d5), "Double-step opens sole en passant reply");
+        check(false, controller.isGameOver(), "Sole en passant reply prevents stalemate");
+        try {
+            java.nio.file.Path save = java.nio.file.Files.createTempFile("en-passant-", ".chess");
+            try {
+                gui.GameFileService.save(save, gui.GameFileService.snapshot(controller));
+                gui.GameFileService.GameState loaded = gui.GameFileService.load(save);
+                controller.restoreSession(loaded.board(), loaded.turn(), loaded.history());
+            } finally {
+                java.nio.file.Files.deleteIfExists(save);
+            }
+        } catch (java.io.IOException ex) {
+            throw new AssertionError("En passant save/load", ex);
+        }
+        check(false, controller.isGameOver(), "Restored position retains its only reply");
+        controller.clickSquare(e5);
+        controller.clickSquare(d6);
+        check("exd6", controller.getHistory().get(1).notation(), "Loaded en passant executes by click");
+
+        Board reversed = new Board();
+        Position e2 = new Position(1, 4), e3 = new Position(2, 4), e4 = new Position(3, 4);
+        Position d4 = new Position(3, 3);
+        reversed.setPiece(e2, new Pawn(Color.WHITE, e2));
+        reversed.setPiece(d4, new Pawn(Color.BLACK, d4));
+        controller.setBoard(reversed);
+        check(true, controller.movePiece(e2, e4), "White double-step opens black en passant");
+        check(true, controller.movePiece(d4, e3), "Black captures en passant toward rank one");
+        check(null, reversed.getPiece(e4), "White victim removed from fourth rank");
+    }
+
+    private static void drag(BoardPanel panel, Position from, Position to) {
+        Component label = panel.getSquarePanel(from).getComponent(0);
+        Point end = SwingUtilities.convertPoint(panel.getSquarePanel(to), 10, 10, label);
+        send(label, MouseEvent.MOUSE_PRESSED, new Point(10, 10), MouseEvent.BUTTON1);
+        send(label, MouseEvent.MOUSE_DRAGGED, end, MouseEvent.NOBUTTON);
+        send(label, MouseEvent.MOUSE_RELEASED, end, MouseEvent.BUTTON1);
+    }
+
     private static void checkEvasion() {
         Board board = new Board();
         Position e1 = new Position(0, 4), e8 = new Position(7, 4), h8 = new Position(7, 7);

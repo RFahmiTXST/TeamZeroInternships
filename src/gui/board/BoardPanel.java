@@ -172,6 +172,15 @@ public class BoardPanel extends JPanel {
      */
     public void updateFromBoard() {
         Position castlingRook = findCastlingRookDestination();
+        for (int row = 0; row < BOARD_SIZE; row++) {
+            for (int column = 0; column < BOARD_SIZE; column++) {
+                SquarePanel square = squarePanels[row][column];
+                if (square.isCastlingRook()
+                        && square.getPiece() != board.getPiece(new Position(row, column))) {
+                    clearCastlingRook();
+                }
+            }
+        }
         for (int r = 0; r < BOARD_SIZE; r++) {
             for (int c = 0; c < BOARD_SIZE; c++) {
                 Position pos = new Position(r, c);
