@@ -435,12 +435,22 @@ public class Board {
         return !hasAnyLegalMove(color);
     }
 
-    /** Returns whether both Kings are present in a valid nonterminal setup. */
+    /**
+     * Reports whether both players have a King on the board.
+     *
+     * @param color side for which a King is required
+     * @return true if both the requested side and its opponent have a King
+     */
     private boolean hasBothKings(Color color) {
         return hasKing(color) && hasKing(color == Color.WHITE ? Color.BLACK : Color.WHITE);
     }
 
-    /** Returns whether the requested side has a King on the board. */
+    /**
+     * Reports whether the requested player has a King on the board.
+     *
+     * @param color player to examine
+     * @return true if the player has a King; false for null or a missing King
+     */
     private boolean hasKing(Color color) {
         if (color == null) return false;
         for (Piece piece : getPieces(color)) {
@@ -449,7 +459,12 @@ public class Board {
         return false;
     }
 
-    /** Returns as soon as one current piece has a legal destination. */
+    /**
+     * Searches for at least one legal move available to the player.
+     *
+     * @param color player whose moves are examined
+     * @return true if at least one legal move exists
+     */
     private boolean hasAnyLegalMove(Color color) {
         for (Piece piece : getPieces(color)) {
             if (!getLegalMoves(piece.getPosition(), color).isEmpty()) {
