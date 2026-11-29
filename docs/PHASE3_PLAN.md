@@ -251,12 +251,12 @@ In Phase 1, we developed the domain rules (piece movement vectors, attack detect
 **Goal:** Integrate full special rules (Castling, Pawn Promotion, En Passant) into the Swing GUI, and implement an autonomous AI Chess Player with Minimax and Alpha-Beta pruning for Extra Credit B.
 
 - **Dev 1 (Rayed - AI Chess Player Engine — Extra Credit B):**
-  - [ ] Design and implement package `src/ai/`:
+  - [x] Design and implement package `src/ai/`:
     - `ChessAI`: Strategy interface for computer opponents.
     - `EvaluationEngine`: Computes material differential and Piece-Square Table (PST) positional values.
     - `MinimaxAI`: Implements depth-limited Minimax algorithm with **Alpha-Beta Pruning**.
     - `AITask`: Executes search asynchronously on a background worker thread (`SwingWorker`), preventing UI hangs.
-  - [ ] Integrate AI game controls: menu option to play vs Computer with selectable difficulty (*Novice*, *Intermediate*, *Advanced*).
+  - [x] Integrate AI game controls: menu option to play vs Computer with selectable difficulty (*Novice*, *Intermediate*, *Advanced*).
 - **Dev 2 (Abid - Promotion Dialog & Special Move Visuals):**
   - [ ] Implement `PromotionDialog` (`JDialog`): when a Pawn reaches rank 8 (White) or rank 1 (Black), open a modal dialog displaying Queen, Rook, Bishop, and Knight vector buttons for player selection.
   - [ ] On piece selection, substitute the promoted piece on the board and update visual icons immediately.
