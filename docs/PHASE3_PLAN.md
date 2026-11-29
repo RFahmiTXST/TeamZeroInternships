@@ -262,8 +262,8 @@ In Phase 1, we developed the domain rules (piece movement vectors, attack detect
   - [ ] On piece selection, substitute the promoted piece on the board and update visual icons immediately.
   - [ ] Animate or highlight the Rook's automatic slide during castling moves.
 - **Dev 3 (Sabid - Castling & En Passant GUI Wiring):**
-  - [ ] Wire Kingside (`O-O`) and Queenside (`O-O-O`) castling gestures into `BoardMouseHandler`: dragging or clicking King two squares toward a qualifying Rook executes castling (moving King 2 squares and jumping Rook).
-  - [ ] Wire En Passant capture: moving pawn diagonally behind an opposing double-stepped pawn removes the enemy pawn from the board and updates captured racks.
+  - [x] Wire Kingside (`O-O`) and Queenside (`O-O-O`) castling gestures into `BoardMouseHandler`: dragging or clicking King two squares toward a qualifying Rook executes castling (moving King 2 squares and jumping Rook).
+  - [x] Wire En Passant capture: moving pawn diagonally behind an opposing double-stepped pawn removes the enemy pawn from the board and updates captured racks.
 - **Dev 4 (Towsif - Special Moves Rules Verification & AI Stress QA):**
   - [x] Verify castling conditions: King and target Rook have not moved, squares between are empty, and King does not pass through or land on a square under attack (`AttackDetector`).
   - [x] Add `test/ai/AITest.java`: stress test AI against random and heuristic moves across 100 simulated turns to verify zero crashes, zero illegal moves, and reliable move generation within a 2-second timeout.
