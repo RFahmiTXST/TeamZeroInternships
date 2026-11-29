@@ -343,3 +343,76 @@ Completed Dev 4's Phase 3 Milestone 2 implementation and local verification.
 The checkmate and stalemate engine, GUI endgame handling, movement restrictions, history notation, and Save/Load compatibility passed the automated tests.
 
 Final integration with the other developers' Phase 3 M2 contributions remains subject to team review and combined regression testing.
+
+### AI Assistance
+
+I used ChatGPT to review the Phase 3 Milestone 3 requirements, examine the existing castling implementation, and develop additional regression tests.
+
+I reviewed the test implementation and executed the verification commands locally.
+
+### Implementation
+
+#### Castling Rules QA
+
+Added `test/core/Dev4M3CastlingQATest.java`.
+
+The tests verify:
+
+- White and Black kingside castling.
+- White and Black queenside castling.
+- Correct King and Rook destinations.
+- Rejection when the King or Rook previously moved.
+- Rejection when pieces block the castling path.
+- Rejection when the King is already in check.
+- Rejection when the King crosses an attacked square.
+- Rejection when the King would land in check.
+- Correct detection of Pawn-controlled squares.
+- Preservation of piece positions, movement flags, and captured-piece records after rejected castling attempts.
+
+#### AI Stress QA
+
+Added `test/ai/AITest.java`.
+
+The test evaluates Dev 1's AI implementation using two scenarios:
+
+1. Novice Minimax playing Black against RandomAI playing White.
+2. Intermediate Minimax playing White against a heuristic opponent playing Black.
+
+Each scenario executes 50 individual moves (plies), for a total of 100 plies.
+
+The stress test checks:
+
+- AI-generated moves are legal.
+- No unexpected exceptions occur.
+- AI decisions do not unintentionally modify the input board.
+- Move generation completes within the specified two-second decision limit.
+- Test scenarios can continue after terminal positions through controlled resets.
+
+### Verification Results
+
+#### Castling QA
+
+- Test: `core.Dev4M3CastlingQATest`
+- Assertions passed: 3,095
+- Assertions failed: 0
+- Exit code: 0
+
+#### AI Stress QA
+
+- Test: `ai.AITest`
+- Tested against Dev 1's PR #45 feature branch.
+- Scenario 1: 50 legal plies completed.
+- Scenario 2: 50 legal plies completed.
+- Total: 100 legal plies.
+- Assertions passed: 1,005.
+- Assertions failed: 0.
+- Worst observed AI decision time: 5 ms.
+- Exit code: 0.
+
+### Result
+
+Completed Dev 4's M3 castling verification with 3,095 passing assertions.
+
+Implemented and successfully tested the AI stress suite against Dev 1's feature branch with 100 legal plies and 1,005 passing assertions.
+
+Final AI integration verification completed.
