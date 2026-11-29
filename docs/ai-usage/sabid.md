@@ -173,3 +173,7 @@ The entries below summarize requests and results from the milestone logs and lin
 Codex wired both gestures through the controller. Castling uses the existing rule handler, and Undo restores both pieces and their moved flags. En passant uses the previous move to establish eligibility and checks king safety with the captured pawn removed. The controller reuses saved history when restoring a session.
 
 **Result / Modification:** On November 28, 2026, Codex tested the changes against dev at `54cc19f`. Real mouse events covered queenside castling by click, kingside castling by drag, and en passant. The regressions also covered Undo, expired and pinned en passant, both pawn colors, an attacked castling transit square, and saving and loading a position whose only legal reply was en passant. The full runner passed 1,492 headless and 1,567 desktop checks. The separate event and endgame suites also passed. The Java 17 build reported seven existing Swing warnings. Strict Javadoc passed after two comments in the new castling adapter were clarified.
+
+### November 29, 2026 · PR #44 integration with dev
+
+Sabid requested a sync and test run before updating the PR. Codex resolved the controller conflict with dev at `be90cd1` by retaining AI promotion and turn handling and reversing castling and en passant inside the shared single-move Undo operation. The integrated runner passed 1,605 headless and 1,688 desktop checks. The standalone castling suite passed 3,095 assertions and the AI stress suite passed 1,005 assertions over 100 legal plies. Strict Javadoc passed.

@@ -251,12 +251,12 @@ In Phase 1, we developed the domain rules (piece movement vectors, attack detect
 **Goal:** Integrate full special rules (Castling, Pawn Promotion, En Passant) into the Swing GUI, and implement an autonomous AI Chess Player with Minimax and Alpha-Beta pruning for Extra Credit B.
 
 - **Dev 1 (Rayed - AI Chess Player Engine — Extra Credit B):**
-  - [ ] Design and implement package `src/ai/`:
+  - [x] Design and implement package `src/ai/`:
     - `ChessAI`: Strategy interface for computer opponents.
     - `EvaluationEngine`: Computes material differential and Piece-Square Table (PST) positional values.
     - `MinimaxAI`: Implements depth-limited Minimax algorithm with **Alpha-Beta Pruning**.
     - `AITask`: Executes search asynchronously on a background worker thread (`SwingWorker`), preventing UI hangs.
-  - [ ] Integrate AI game controls: menu option to play vs Computer with selectable difficulty (*Novice*, *Intermediate*, *Advanced*).
+  - [x] Integrate AI game controls: menu option to play vs Computer with selectable difficulty (*Novice*, *Intermediate*, *Advanced*).
 - **Dev 2 (Abid - Promotion Dialog & Special Move Visuals):**
   - [ ] Implement `PromotionDialog` (`JDialog`): when a Pawn reaches rank 8 (White) or rank 1 (Black), open a modal dialog displaying Queen, Rook, Bishop, and Knight vector buttons for player selection.
   - [ ] On piece selection, substitute the promoted piece on the board and update visual icons immediately.
@@ -265,8 +265,8 @@ In Phase 1, we developed the domain rules (piece movement vectors, attack detect
   - [x] Wire Kingside (`O-O`) and Queenside (`O-O-O`) castling gestures into `BoardMouseHandler`: dragging or clicking King two squares toward a qualifying Rook executes castling (moving King 2 squares and jumping Rook).
   - [x] Wire En Passant capture: moving pawn diagonally behind an opposing double-stepped pawn removes the enemy pawn from the board and updates captured racks.
 - **Dev 4 (Towsif - Special Moves Rules Verification & AI Stress QA):**
-  - [ ] Verify castling conditions: King and target Rook have not moved, squares between are empty, and King does not pass through or land on a square under attack (`AttackDetector`).
-  - [ ] Add `test/ai/AITest.java`: stress test AI against random and heuristic moves across 100 simulated turns to verify zero crashes, zero illegal moves, and reliable move generation within a 2-second timeout.
+  - [x] Verify castling conditions: King and target Rook have not moved, squares between are empty, and King does not pass through or land on a square under attack (`AttackDetector`).
+  - [x] Add `test/ai/AITest.java`: stress test AI against random and heuristic moves across 100 simulated turns to verify zero crashes, zero illegal moves, and reliable move generation within a 2-second timeout.
 
 🧪 **Verification & Tests for Milestone 3:**
 - **Castling GUI Test:** Clear squares between White King (E1) and Rook (H1). Move King to G1; verify King lands on G1 and Rook automatically relocates to F1. Verify castling is blocked if F1 is under enemy attack.
