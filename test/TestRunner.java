@@ -35,6 +35,10 @@ public class TestRunner {
         System.out.println("\nRunning Dev 1 M2 King Safety & Pin tests...\n");
         core.Dev1M2Test.main(args);
 
+        // Dev 1: Milestone 3 AI Chess Player Engine & GUI integration tests
+        System.out.println("\nRunning Dev 1 M3 AI Chess Player tests...\n");
+        ai.Dev1M3Test.main(args);
+
         // Dev 1: Rook, Bishop, Queen and Knight tests
         System.out.println("\nRunning other piece movement tests...\n");
         pieces.PieceMovementTest.main(args);
