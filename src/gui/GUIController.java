@@ -390,6 +390,7 @@ public final class GUIController {
         this.lastCapturedPiece = targetPiece;
         boardPanel.updateSquare(target);
         notifyHistoryListeners();
+        notifyStatusListeners();
         notifyCaptureListeners(targetPiece, target);
         return targetPiece;
     }

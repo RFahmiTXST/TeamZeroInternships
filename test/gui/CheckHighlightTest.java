@@ -3,6 +3,7 @@ package test.gui;
 import board.Board;
 import board.Position;
 import gui.GUIController;
+import gui.ChessFrame;
 import gui.board.BoardPanel;
 import gui.board.SquarePanel;
 import pieces.Color;
@@ -12,6 +13,7 @@ import test.TestUtils;
 
 import javax.swing.SwingUtilities;
 import java.awt.Graphics2D;
+import java.awt.GraphicsEnvironment;
 import java.awt.image.BufferedImage;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -80,6 +82,16 @@ public final class CheckHighlightTest {
         controller.startNewGame();
         TestUtils.assertEquals(false, kingSquare.isKingInCheck(), "New game clears warning");
 
+        Board directCapture = new Board();
+        directCapture.setPiece(e1, new King(Color.WHITE, e1));
+        directCapture.setPiece(e8, new Rook(Color.BLACK, e8));
+        directCapture.setPiece(a8, new King(Color.BLACK, a8));
+        controller.setBoard(directCapture);
+        TestUtils.assertEquals(true, status.get().contains("Check!"), "Direct capture setup starts in check");
+        controller.capturePiece(e8);
+        TestUtils.assertEquals(false, kingSquare.isKingInCheck(), "Direct capture clears king warning");
+        TestUtils.assertEquals(false, status.get().contains("Check!"), "Direct capture broadcasts cleared status");
+
         Board blackCheck = new Board();
         Position blackKing = new Position(7, 4), whiteRook = new Position(0, 4);
         blackCheck.setPiece(blackKing, new King(Color.BLACK, blackKing));
@@ -92,6 +104,35 @@ public final class CheckHighlightTest {
         controller.refreshBoard();
         TestUtils.assertEquals(false, panel.getSquarePanel(blackKing).isKingInCheck(), "Refresh removes stale warning");
         TestUtils.assertEquals(false, status.get().contains("Check!"), "Refresh broadcasts cleared status");
+        testInitialFrameStatus();
+    }
+
+    /** Exercises status formatting and direct capture through a real frame when a display is available. */
+    private static void testInitialFrameStatus() {
+        if (GraphicsEnvironment.isHeadless()) {
+            System.out.println("SKIP: Initial check status formatting requires a display.");
+            return;
+        }
+        Board board = new Board();
+        Position e1 = new Position(0, 4), e8 = new Position(7, 4), a8 = new Position(7, 0);
+        board.setPiece(e1, new King(Color.WHITE, e1));
+        board.setPiece(e8, new Rook(Color.BLACK, e8));
+        board.setPiece(a8, new King(Color.BLACK, a8));
+        ChessFrame frame = new ChessFrame(board);
+        try {
+            TestUtils.assertEquals(true, frame.getStatusLabel().getText().contains("Check! White King"),
+                    "Initial frame displays check warning");
+            TestUtils.assertEquals(true, frame.getStatusLabel().getFont().isBold(),
+                    "Initial check warning is bold");
+            frame.refresh();
+            frame.getController().capturePiece(e8);
+            TestUtils.assertEquals(false, frame.getStatusLabel().getText().contains("Check!"),
+                    "Direct capture clears frame status");
+            TestUtils.assertEquals(false, frame.getStatusLabel().getFont().isBold(),
+                    "Direct capture restores normal status font");
+        } finally {
+            frame.dispose();
+        }
     }
 
     /** Tests that the warning changes actual rendered pixels. */
