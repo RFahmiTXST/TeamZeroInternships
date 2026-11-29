@@ -1,5 +1,7 @@
 package gui;
 
+import ai.AIDifficulty;
+import ai.GameMode;
 import board.Board;
 import gui.board.BoardPanel;
 import gui.board.BoardSize;
@@ -7,6 +9,7 @@ import gui.board.CapturedPiecesPanel;
 import gui.dialogs.SettingsDialog;
 
 import javax.swing.BorderFactory;
+import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -14,6 +17,7 @@ import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
+import javax.swing.JRadioButtonMenuItem;
 import javax.swing.KeyStroke;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
@@ -162,6 +166,28 @@ public class ChessFrame extends JFrame {
         JMenu gameMenu = new JMenu("Game");
         gameMenu.add(gameMenuActions.createNewGameItem());
         gameMenu.addSeparator();
+
+        ButtonGroup modeGroup = new ButtonGroup();
+        for (GameMode mode : GameMode.values()) {
+            JRadioButtonMenuItem modeItem = new JRadioButtonMenuItem(
+                    mode.getDisplayName(), controller.getGameMode() == mode);
+            modeItem.addActionListener(e -> controller.setGameMode(mode));
+            modeGroup.add(modeItem);
+            gameMenu.add(modeItem);
+        }
+
+        JMenu difficultyMenu = new JMenu("AI Difficulty");
+        ButtonGroup difficultyGroup = new ButtonGroup();
+        for (AIDifficulty difficulty : AIDifficulty.values()) {
+            JRadioButtonMenuItem diffItem = new JRadioButtonMenuItem(
+                    difficulty.getDisplayName(), controller.getAiDifficulty() == difficulty);
+            diffItem.addActionListener(e -> controller.setAiDifficulty(difficulty));
+            difficultyGroup.add(diffItem);
+            difficultyMenu.add(diffItem);
+        }
+        gameMenu.add(difficultyMenu);
+        gameMenu.addSeparator();
+
         JMenuItem settingsItem = new JMenuItem("Settings...");
         settingsItem.setMnemonic('S');
         settingsItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_COMMA, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
@@ -181,6 +207,17 @@ public class ChessFrame extends JFrame {
         menuBar.add(optionsMenu);
 
         return menuBar;
+    }
+
+    /**
+     * Cancels any running background AI worker before releasing window resources.
+     */
+    @Override
+    public void dispose() {
+        if (controller != null) {
+            controller.cancelPendingAi();
+        }
+        super.dispose();
     }
 
     /**
