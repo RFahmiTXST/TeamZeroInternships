@@ -418,8 +418,33 @@ public final class Dev1M3Test {
                 TestUtils.assertEquals(true, promoEntry.givesCheck(),
                         "Promotion history marks check from newly promoted Queen");
 
+                // Rejected undo when source A7 is externally occupied must leave A8 Queen intact
+                Piece blocker = new Rook(Color.BLACK, pos("A7"));
+                board.setPiece(pos("A7"), blocker);
+                boolean undoRejected = false;
+                try {
+                    controller.undoLastMove();
+                } catch (IllegalStateException expected) {
+                    undoRejected = true;
+                }
+                TestUtils.assertEquals(true, undoRejected,
+                        "Undo throws IllegalStateException when promotion source square A7 is occupied");
+                TestUtils.assertEquals(promoted, board.getPiece(pos("A8")),
+                        "Rejected undo preserves promoted Queen on A8");
+                TestUtils.assertEquals(true, board.getPiece(pos("A8")) instanceof Queen,
+                        "Rejected undo keeps A8 as a Queen rather than reverting to Pawn");
+                TestUtils.assertEquals(blocker, board.getPiece(pos("A7")),
+                        "Rejected undo preserves external blocker on A7");
+                TestUtils.assertEquals(promoted, panel.getSquarePanel(pos("A8")).getPiece(),
+                        "Rejected undo preserves BoardPanel Queen view on A8");
+                TestUtils.assertEquals(1, controller.getHistory().size(),
+                        "Rejected undo preserves history entry count");
+                TestUtils.assertEquals(Color.BLACK, controller.getCurrentTurn(),
+                        "Rejected undo preserves active turn");
+                board.setPiece(pos("A7"), null);
+
                 TestUtils.assertEquals(true, controller.undoLastMove(),
-                        "Undo reverses AI promotion move cleanly");
+                        "Undo reverses AI promotion move cleanly once preconditions match");
                 controller.setGameMode(GameMode.PLAYER_VS_PLAYER);
                 TestUtils.assertEquals(null, board.getPiece(pos("A8")),
                         "Undo clears promoted Queen from A8");
