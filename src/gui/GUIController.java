@@ -10,6 +10,7 @@ import board.Position;
 import core.Move;
 import gui.board.BoardPanel;
 import pieces.Color;
+import pieces.Pawn;
 import pieces.Piece;
 
 import javax.swing.SwingUtilities;
@@ -99,10 +100,11 @@ public final class GUIController {
      * @param movedBefore movement flag before the move
      * @param turnBefore active turn before the move
      * @param lastCapturedBefore capture state before the move
+     * @param promoted replacement piece created by pawn promotion, or null if none
      */
     private record UndoEntry(Position from, Position to, Piece moving, Piece captured,
                              boolean movedBefore, Color turnBefore,
-                             Piece lastCapturedBefore) { }
+                             Piece lastCapturedBefore, Piece promoted) { }
     /** Animated status frames shown while the AI engine computes a move. */
     private static final String[] AI_THINKING_FRAMES = {
             "AI is thinking.", "AI is thinking..", "AI is thinking..."
@@ -430,14 +432,14 @@ public final class GUIController {
                     + " wins by checkmate!";
         }
         if (gameOutcome == GameOutcome.STALEMATE) return "Stalemate! Draw!";
-        if (aiThinking) {
-            return AI_THINKING_FRAMES[thinkingFrameIndex];
-        }
+        String turnOrThinking = aiThinking
+                ? AI_THINKING_FRAMES[thinkingFrameIndex]
+                : getTurnStatusText();
         if (board.isCheck(currentTurn)) {
             String color = currentTurn == Color.WHITE ? "White" : "Black";
-            return "Check! " + color + " King is under attack! " + getTurnStatusText();
+            return "Check! " + color + " King is under attack! " + turnOrThinking;
         }
-        return getTurnStatusText();
+        return turnOrThinking;
     }
 
     /**
@@ -665,7 +667,7 @@ public final class GUIController {
             notifyStatusListeners();
             return false;
         }
-        if (movePieceInternal(from, to)) {
+        if (movePieceInternal(from, to, '\0')) {
             scheduleAiTurnIfNeeded();
             return true;
         }
@@ -673,14 +675,16 @@ public final class GUIController {
     }
 
     /**
-     * Applies a validated move for the active turn, updates history and captures,
-     * toggles the turn, and evaluates checkmate/stalemate completion.
+     * Applies a validated move for the active turn, including optional Pawn promotion,
+     * updates history and captures, toggles the turn, and evaluates checkmate/stalemate completion.
      *
      * @param from source square coordinate
      * @param to destination target coordinate
+     * @param promotionPiece promotion piece code ({@code Q}, {@code R}, {@code B}, {@code N}),
+     *                       or {@code '\0'} for standard moves
      * @return true if the move was legal and executed; false otherwise
      */
-    private boolean movePieceInternal(Position from, Position to) {
+    private boolean movePieceInternal(Position from, Position to, char promotionPiece) {
         if (from == null || to == null || !from.isOnBoard() || !to.isOnBoard()
                 || from.equals(to)) {
             notifyStatusListeners("Illegal move. " + getStatusMessage());
@@ -691,12 +695,24 @@ public final class GUIController {
             return false;
         }
         Piece moving = board.getPiece(from);
+        char normalizedPromo = promotionPiece == '\0' ? '\0' : Character.toUpperCase(promotionPiece);
+        boolean isPromotion = moving instanceof Pawn pawn && to.getRow() == pawn.getPromotionRow();
+        if (normalizedPromo != '\0' && (!isPromotion || !isValidPromotionCode(normalizedPromo))) {
+            notifyStatusListeners("Illegal move. " + getStatusMessage());
+            return false;
+        }
         boolean movedBefore = moving.hasMoved();
         Color turnBefore = currentTurn;
         Piece previousCapture = lastCapturedPiece;
         Piece captured = board.movePiece(from, to);
+        Piece promoted = null;
+        if (normalizedPromo != '\0' && isPromotion) {
+            promoted = ((Pawn) moving).createPromotionPiece(normalizedPromo);
+            promoted.move(to);
+            board.setPiece(to, promoted);
+        }
         undoEntries.push(new UndoEntry(from, to, moving, captured, movedBefore,
-                turnBefore, previousCapture));
+                turnBefore, previousCapture, promoted));
         this.lastCapturedPiece = captured;
 
         boardPanel.clearHighlights();
@@ -717,6 +733,16 @@ public final class GUIController {
         notifyStatusListeners();
         completeMoveIfGameOver();
         return true;
+    }
+
+    /**
+     * Checks whether the supplied uppercase character identifies a supported promotion piece.
+     *
+     * @param code uppercase promotion character
+     * @return true for Q, R, B, or N
+     */
+    private static boolean isValidPromotionCode(char code) {
+        return code == 'Q' || code == 'R' || code == 'B' || code == 'N';
     }
 
     /**
@@ -825,6 +851,12 @@ public final class GUIController {
      */
     private void undoSingleEntry() {
         UndoEntry entry = undoEntries.peek();
+        if (entry.promoted() != null) {
+            if (board.getPiece(entry.to()) != entry.promoted()) {
+                throw new IllegalStateException("Board no longer matches the promoted move to undo");
+            }
+            board.setPiece(entry.to(), entry.moving());
+        }
         board.undoMove(entry.from(), entry.to(), entry.moving(), entry.captured(), entry.movedBefore());
         undoEntries.pop();
         history.remove(history.size() - 1);
@@ -1002,7 +1034,13 @@ public final class GUIController {
             notifyStatusListeners();
             return;
         }
-        movePieceInternal(chosenMove.getFrom(), chosenMove.getTo());
+        char promo = chosenMove.getPromotionPiece();
+        Piece moving = board.getPiece(chosenMove.getFrom());
+        if (promo == '\0' && moving instanceof Pawn pawn
+                && chosenMove.getTo().getRow() == pawn.getPromotionRow()) {
+            promo = 'Q';
+        }
+        movePieceInternal(chosenMove.getFrom(), chosenMove.getTo(), promo);
         notifyHistoryListeners();
     }
 
