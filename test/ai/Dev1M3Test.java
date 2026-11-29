@@ -5,6 +5,7 @@ import board.Position;
 import core.Move;
 import gui.ChessFrame;
 import gui.GUIController;
+import gui.HistoryEntry;
 import gui.board.BoardPanel;
 import pieces.Bishop;
 import pieces.Color;
@@ -52,6 +53,8 @@ public final class Dev1M3Test {
         testMinimaxTacticsAndSafety();
         testMinimaxPreservesBoardAndPerformance();
         testAiTaskAndGuiControllerAsyncFlow();
+        testAiPromotionHistoryAndUndo();
+        testCheckedAiTurnRetainsCheckWarning();
         testChessFrameMenuIntegration();
     }
 
@@ -361,6 +364,233 @@ public final class Dev1M3Test {
         } catch (InvocationTargetException e) {
             throw new AssertionError("Dev1M3Test failed", e.getCause());
         }
+    }
+
+    /** Verifies AI pawn promotion (A7-A8=Q and underpromotion capture), history, and undo restoration. */
+    private static void testAiPromotionHistoryAndUndo() {
+        AtomicReference<GUIController> ref = new AtomicReference<>();
+        AtomicReference<BoardPanel> panelRef = new AtomicReference<>();
+        AtomicReference<Pawn> whitePawnRef = new AtomicReference<>();
+        try {
+            // 1. Live MinimaxAI promotion A7-A8=Q+ in PLAY_VS_AI_WHITE
+            SwingUtilities.invokeAndWait(() -> {
+                Board promoBoard = new Board();
+                promoBoard.setPiece(pos("H1"), new King(Color.WHITE, pos("H1")));
+                promoBoard.setPiece(pos("E8"), new King(Color.BLACK, pos("E8")));
+                Pawn whitePawn = new Pawn(Color.WHITE, pos("A7"));
+                whitePawn.move(pos("A7"));
+                promoBoard.setPiece(pos("A7"), whitePawn);
+                whitePawnRef.set(whitePawn);
+
+                BoardPanel panel = new BoardPanel(promoBoard);
+                GUIController controller = new GUIController(promoBoard, panel);
+                controller.setAiEngine(new MinimaxAI(AIDifficulty.INTERMEDIATE, new Random(7L)));
+                ref.set(controller);
+                panelRef.set(panel);
+                controller.setGameMode(GameMode.PLAY_VS_AI_WHITE);
+            });
+
+            GUIController controller = ref.get();
+            awaitAiMoveCount(controller, 1);
+
+            SwingUtilities.invokeAndWait(() -> {
+                Board board = controller.getBoard();
+                BoardPanel panel = panelRef.get();
+                Piece promoted = board.getPiece(pos("A8"));
+                TestUtils.assertEquals(true, promoted instanceof Queen,
+                        "Live AI move A7-A8=Q places a Queen on A8");
+                TestUtils.assertEquals(Color.WHITE, promoted.getColor(),
+                        "Promoted Queen on A8 is White");
+                TestUtils.assertEquals(promoted, panel.getSquarePanel(pos("A8")).getPiece(),
+                        "BoardPanel view renders the promoted Queen on A8");
+                TestUtils.assertEquals(null, board.getPiece(pos("A7")),
+                        "Source square A7 is vacated after promotion");
+                TestUtils.assertEquals(true, board.isCheck(Color.BLACK),
+                        "Promoted White Queen on A8 delivers check to Black King on E8");
+
+                TestUtils.assertEquals(1, controller.getHistory().size(),
+                        "Promotion recorded in move history");
+                HistoryEntry promoEntry = controller.getHistory().get(0);
+                TestUtils.assertEquals("Pawn", promoEntry.piece(),
+                        "Promotion history retains moving Pawn type");
+                TestUtils.assertEquals("A7", promoEntry.from(), "Promotion history records A7");
+                TestUtils.assertEquals("A8", promoEntry.to(), "Promotion history records A8");
+                TestUtils.assertEquals(true, promoEntry.givesCheck(),
+                        "Promotion history marks check from newly promoted Queen");
+
+                TestUtils.assertEquals(true, controller.undoLastMove(),
+                        "Undo reverses AI promotion move cleanly");
+                controller.setGameMode(GameMode.PLAYER_VS_PLAYER);
+                TestUtils.assertEquals(null, board.getPiece(pos("A8")),
+                        "Undo clears promoted Queen from A8");
+                TestUtils.assertEquals(whitePawnRef.get(), board.getPiece(pos("A7")),
+                        "Undo restores original Pawn to A7");
+                TestUtils.assertEquals(true, whitePawnRef.get().hasMoved(),
+                        "Undo preserves prior moved flag of promoted Pawn");
+                TestUtils.assertEquals(0, controller.getHistory().size(),
+                        "Undo removes promotion entry from history");
+                TestUtils.assertEquals(null, panel.getSquarePanel(pos("A8")).getPiece(),
+                        "BoardPanel removes promoted Queen icon after undo");
+            });
+
+            // 2. Capture-underpromotion (A2xB1=N) and Vs-AI double-undo in PLAY_VS_AI_BLACK
+            AtomicReference<Rook> capturedRookRef = new AtomicReference<>();
+            AtomicReference<Pawn> blackPawnRef = new AtomicReference<>();
+            SwingUtilities.invokeAndWait(() -> {
+                Board underBoard = new Board();
+                underBoard.setPiece(pos("H1"), new King(Color.WHITE, pos("H1")));
+                underBoard.setPiece(pos("G8"), new King(Color.BLACK, pos("G8")));
+                underBoard.setPiece(pos("H2"), new Pawn(Color.WHITE, pos("H2")));
+                Rook whiteRook = new Rook(Color.WHITE, pos("B1"));
+                underBoard.setPiece(pos("B1"), whiteRook);
+                Pawn blackPawn = new Pawn(Color.BLACK, pos("A2"));
+                blackPawn.move(pos("A2"));
+                underBoard.setPiece(pos("A2"), blackPawn);
+                capturedRookRef.set(whiteRook);
+                blackPawnRef.set(blackPawn);
+
+                controller.setBoard(underBoard);
+                controller.setAiEngine((b, c) -> new Move(pos("A2"), pos("B1"), 'N'));
+                controller.setGameMode(GameMode.PLAY_VS_AI_BLACK);
+                TestUtils.assertEquals(true, controller.movePiece(pos("H2"), pos("H3")),
+                        "Human plays quiet move before AI capture-underpromotion");
+            });
+
+            awaitAiMoveCount(controller, 2);
+
+            SwingUtilities.invokeAndWait(() -> {
+                Board board = controller.getBoard();
+                Piece promotedKnight = board.getPiece(pos("B1"));
+                TestUtils.assertEquals(true, promotedKnight instanceof Knight,
+                        "AI capture-underpromotion places Knight on B1");
+                TestUtils.assertEquals(Color.BLACK, promotedKnight.getColor(),
+                        "Underpromoted Knight belongs to Black");
+                TestUtils.assertEquals(1, board.getCapturedPieces().size(),
+                        "Captured White Rook recorded");
+                TestUtils.assertEquals(2, controller.getHistory().size(),
+                        "Human and AI underpromotion both recorded in history");
+
+                TestUtils.assertEquals(true, controller.undoLastMove(),
+                        "Vs-AI undo reverts AI underpromotion and human move");
+                TestUtils.assertEquals(capturedRookRef.get(), board.getPiece(pos("B1")),
+                        "Undo restores captured White Rook onto B1");
+                TestUtils.assertEquals(blackPawnRef.get(), board.getPiece(pos("A2")),
+                        "Undo restores original Black Pawn onto A2");
+                TestUtils.assertEquals(true, board.getPiece(pos("H2")) instanceof Pawn,
+                        "Undo restores human White Pawn onto H2");
+                TestUtils.assertEquals(0, board.getCapturedPieces().size(),
+                        "Undo removes captured Rook from captured pieces");
+                TestUtils.assertEquals(0, controller.getHistory().size(),
+                        "Undo clears both moves from history");
+                TestUtils.assertEquals(Color.WHITE, controller.getCurrentTurn(),
+                        "Undo returns active turn to White");
+                controller.cancelPendingAi();
+            });
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new AssertionError("AI promotion regression test interrupted", e);
+        } catch (InvocationTargetException e) {
+            throw new AssertionError("AI promotion regression test failed", e.getCause());
+        }
+    }
+
+    /** Verifies getStatusMessage retains the check warning alongside AI thinking animation. */
+    private static void testCheckedAiTurnRetainsCheckWarning() {
+        AtomicReference<GUIController> ref = new AtomicReference<>();
+        AtomicReference<BoardPanel> panelRef = new AtomicReference<>();
+        AtomicReference<String> observedCheckedThinking = new AtomicReference<>();
+        CountDownLatch enteredSearch = new CountDownLatch(1);
+        CountDownLatch releaseSearch = new CountDownLatch(1);
+        try {
+            SwingUtilities.invokeAndWait(() -> {
+                Board board = new Board();
+                board.setPiece(pos("E1"), new King(Color.WHITE, pos("E1")));
+                board.setPiece(pos("D2"), new Rook(Color.WHITE, pos("D2")));
+                board.setPiece(pos("E8"), new King(Color.BLACK, pos("E8")));
+
+                BoardPanel panel = new BoardPanel(board);
+                GUIController controller = new GUIController(board, panel);
+                ref.set(controller);
+                panelRef.set(panel);
+                controller.addStatusListener(msg -> {
+                    if (controller.isAiThinking() && msg != null
+                            && msg.contains("Check! Black King is under attack!")
+                            && msg.contains("AI is thinking")) {
+                        observedCheckedThinking.compareAndSet(null, msg);
+                    }
+                });
+                controller.setAiEngine((b, c) -> {
+                    enteredSearch.countDown();
+                    try {
+                        releaseSearch.await(5L, TimeUnit.SECONDS);
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                        return null;
+                    }
+                    List<Position> escapes = b.getLegalMoves(pos("E8"), c);
+                    return escapes.isEmpty() ? null : new Move(pos("E8"), escapes.get(0));
+                });
+                controller.setGameMode(GameMode.PLAY_VS_AI_BLACK);
+                TestUtils.assertEquals(true, controller.movePiece(pos("D2"), pos("E2")),
+                        "White delivers check on E2 and triggers Black AI turn");
+            });
+
+            TestUtils.assertEquals(true, enteredSearch.await(5L, TimeUnit.SECONDS),
+                    "Checked AI search began on background thread");
+
+            SwingUtilities.invokeAndWait(() -> {
+                GUIController controller = ref.get();
+                TestUtils.assertEquals(true, controller.isAiThinking(),
+                        "AI is actively thinking while in check");
+                TestUtils.assertEquals(true, controller.getBoard().isCheck(Color.BLACK),
+                        "Black King is in check during AI search");
+                TestUtils.assertEquals(true, panelRef.get().getSquarePanel(pos("E8")).isKingInCheck(),
+                        "Checked King square highlights red while AI thinks");
+                String statusWhileThinking = controller.getStatusMessage();
+                TestUtils.assertEquals(true,
+                        statusWhileThinking.contains("Check! Black King is under attack!"),
+                        "Thinking status retains check warning: " + statusWhileThinking);
+                TestUtils.assertEquals(true, statusWhileThinking.contains("AI is thinking"),
+                        "Thinking status retains AI thinking text: " + statusWhileThinking);
+            });
+
+            releaseSearch.countDown();
+            GUIController controller = ref.get();
+            awaitAiMoveCount(controller, 2);
+
+            SwingUtilities.invokeAndWait(() -> {
+                TestUtils.assertEquals(true, observedCheckedThinking.get() != null,
+                        "StatusListener received combined Check + AI thinking message");
+                TestUtils.assertEquals(false, controller.isAiThinking(),
+                        "AI thinking clears after check evasion completes");
+                TestUtils.assertEquals(false, controller.getBoard().isCheck(Color.BLACK),
+                        "Black AI escaped check legally");
+                TestUtils.assertEquals(Color.WHITE, controller.getCurrentTurn(),
+                        "Turn returns to White after checked AI move");
+                controller.cancelPendingAi();
+            });
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new AssertionError("Checked AI status test interrupted", e);
+        } catch (InvocationTargetException e) {
+            throw new AssertionError("Checked AI status test failed", e.getCause());
+        }
+    }
+
+    /** Polls the EDT up to 5 seconds until AI thinking completes and history reaches expectedCount. */
+    private static void awaitAiMoveCount(GUIController controller, int expectedCount)
+            throws InterruptedException, InvocationTargetException {
+        long deadline = System.currentTimeMillis() + 5000L;
+        while (System.currentTimeMillis() < deadline) {
+            boolean[] ready = new boolean[1];
+            SwingUtilities.invokeAndWait(() -> ready[0] = !controller.isAiThinking()
+                    && controller.getHistory().size() == expectedCount);
+            if (ready[0]) {
+                return;
+            }
+            Thread.sleep(20L);
+        }
+        throw new AssertionError("Timed out waiting for AI move count " + expectedCount);
     }
 
     /** Verifies Game menu AI mode and difficulty controls on ChessFrame when display is available. */
