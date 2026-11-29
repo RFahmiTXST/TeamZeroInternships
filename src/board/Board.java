@@ -406,5 +406,71 @@ public class Board {
         }
         return getLegalMoves(position, piece.getColor());
     }
-}
 
+    /**
+     * Reports whether the given side is in check and has no legal reply.
+     * Invalid/incomplete boards without both Kings are not completed games.
+     *
+     * @param color side whose King is evaluated
+     * @return true only when in check with zero legal moves
+     */
+    public boolean isCheckmate(Color color) {
+        if (!hasBothKings(color) || !isCheck(color)) {
+            return false;
+        }
+        return !hasAnyLegalMove(color);
+    }
+
+    /**
+     * Reports whether the given side is not in check but has no legal move.
+     * Invalid/incomplete boards without both Kings are not treated as draws.
+     *
+     * @param color side to evaluate
+     * @return true when not in check and no legal move exists
+     */
+    public boolean isStalemate(Color color) {
+        if (!hasBothKings(color) || isCheck(color)) {
+            return false;
+        }
+        return !hasAnyLegalMove(color);
+    }
+
+    /**
+     * Reports whether both players have a King on the board.
+     *
+     * @param color side for which a King is required
+     * @return true if both the requested side and its opponent have a King
+     */
+    private boolean hasBothKings(Color color) {
+        return hasKing(color) && hasKing(color == Color.WHITE ? Color.BLACK : Color.WHITE);
+    }
+
+    /**
+     * Reports whether the requested player has a King on the board.
+     *
+     * @param color player to examine
+     * @return true if the player has a King; false for null or a missing King
+     */
+    private boolean hasKing(Color color) {
+        if (color == null) return false;
+        for (Piece piece : getPieces(color)) {
+            if (piece instanceof King) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Searches for at least one legal move available to the player.
+     *
+     * @param color player whose moves are examined
+     * @return true if at least one legal move exists
+     */
+    private boolean hasAnyLegalMove(Color color) {
+        for (Piece piece : getPieces(color)) {
+            if (!getLegalMoves(piece.getPosition(), color).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+}
