@@ -1,12 +1,19 @@
 package gui;
 
+import ai.AIDifficulty;
+import ai.AITask;
+import ai.ChessAI;
+import ai.GameMode;
+import ai.MinimaxAI;
 import board.Board;
 import board.Position;
+import core.Move;
 import gui.board.BoardPanel;
 import pieces.Color;
 import pieces.Piece;
 
 import javax.swing.SwingUtilities;
+import javax.swing.Timer;
 import java.util.ArrayList;
 import java.util.ArrayDeque;
 import java.util.Collections;
@@ -96,6 +103,13 @@ public final class GUIController {
     private record UndoEntry(Position from, Position to, Piece moving, Piece captured,
                              boolean movedBefore, Color turnBefore,
                              Piece lastCapturedBefore) { }
+    /** Animated status frames shown while the AI engine computes a move. */
+    private static final String[] AI_THINKING_FRAMES = {
+            "AI is thinking.", "AI is thinking..", "AI is thinking..."
+    };
+    /** Delay in milliseconds between AI thinking status animation frames. */
+    private static final int AI_THINKING_TICK_MS = 350;
+
     /** Most recent reversible move first. */
     private final Deque<UndoEntry> undoEntries = new ArrayDeque<>();
 
@@ -124,6 +138,22 @@ public final class GUIController {
     private final List<CaptureListener> captureListeners = new ArrayList<>();
     /** Registered presenters for checkmate and stalemate. */
     private final List<GameEndListener> gameEndListeners = new ArrayList<>();
+    /** Current participant mode (Player vs Player or Player vs AI). */
+    private GameMode gameMode = GameMode.PLAYER_VS_PLAYER;
+    /** Active AI difficulty preset. */
+    private AIDifficulty aiDifficulty = AIDifficulty.INTERMEDIATE;
+    /** Active AI decision engine. */
+    private ChessAI aiEngine = new MinimaxAI(AIDifficulty.INTERMEDIATE);
+    /** Whether a background AI worker is currently computing a move. */
+    private boolean aiThinking;
+    /** Current index into {@link #AI_THINKING_FRAMES}. */
+    private int thinkingFrameIndex = AI_THINKING_FRAMES.length - 1;
+    /** Running background AI worker, or null when idle. */
+    private AITask activeAiTask;
+    /** Monotonic session counter used to ignore stale AI completions. */
+    private long aiSessionGeneration;
+    /** Repeating EDT timer animating the AI thinking status indicator. */
+    private Timer thinkingTimer;
 
     /**
      * Connects an existing board and view without resetting the supplied position.
@@ -152,6 +182,7 @@ public final class GUIController {
      */
     public void startNewGame() {
         requireEventDispatchThread();
+        cancelPendingAi();
         cancelSelection();
         board.initialize();
         currentTurn = Color.WHITE;
@@ -161,6 +192,7 @@ public final class GUIController {
         refreshBoard();
         clearHistory();
         notifyStatusListeners();
+        scheduleAiTurnIfNeeded();
     }
 
     /**
@@ -176,6 +208,7 @@ public final class GUIController {
         if (board == null) {
             throw new IllegalArgumentException("Board must not be null.");
         }
+        cancelPendingAi();
         cancelSelection();
         this.board = board;
         this.currentTurn = Color.WHITE;
@@ -185,6 +218,7 @@ public final class GUIController {
         refreshBoard();
         clearHistory();
         notifyStatusListeners();
+        scheduleAiTurnIfNeeded();
     }
 
     /**
@@ -212,7 +246,7 @@ public final class GUIController {
      */
     public void clickSquare(Position target) {
         requireEventDispatchThread();
-        if (isGameOver()) {
+        if (isGameOver() || aiThinking || gameMode.isAiTurn(currentTurn)) {
             cancelSelection();
             return;
         }
@@ -247,7 +281,7 @@ public final class GUIController {
     public void selectSquare(Position target) {
         requireEventDispatchThread();
         boardPanel.clearHighlights();
-        if (isGameOver()) {
+        if (isGameOver() || aiThinking || gameMode.isAiTurn(currentTurn)) {
             selected = null;
             return;
         }
@@ -296,7 +330,7 @@ public final class GUIController {
      * @return unmodifiable list of legal destination Positions for the selected piece
      */
     public List<Position> getLegalMovesForSelected() {
-        if (selected == null || isGameOver()) {
+        if (selected == null || isGameOver() || aiThinking) {
             return Collections.emptyList();
         }
         return Collections.unmodifiableList(board.getLegalMoves(selected, currentTurn));
@@ -309,7 +343,7 @@ public final class GUIController {
      * @return true if a piece is selected and target is in its legal moves; false otherwise
      */
     public boolean isLegalMoveForSelected(Position target) {
-        if (isGameOver() || selected == null || target == null || !target.isOnBoard()) {
+        if (isGameOver() || aiThinking || selected == null || target == null || !target.isOnBoard()) {
             return false;
         }
         return board.getLegalMoves(selected, currentTurn).contains(target);
@@ -355,9 +389,11 @@ public final class GUIController {
         if (turn == null) {
             throw new IllegalArgumentException("Turn color cannot be null.");
         }
+        cancelPendingAi();
         cancelSelection();
         this.currentTurn = turn;
         notifyStatusListeners();
+        scheduleAiTurnIfNeeded();
     }
 
     /**
@@ -367,9 +403,11 @@ public final class GUIController {
      */
     public void switchTurn() {
         requireEventDispatchThread();
+        cancelPendingAi();
         cancelSelection();
         this.currentTurn = (currentTurn == Color.WHITE) ? Color.BLACK : Color.WHITE;
         notifyStatusListeners();
+        scheduleAiTurnIfNeeded();
     }
 
     /**
@@ -384,7 +422,7 @@ public final class GUIController {
     /**
      * Returns the current status bar message.
      *
-     * @return status message representing active turn, check, or completed game
+     * @return status message representing active turn, AI thinking state, check, or completed game
      */
     public String getStatusMessage() {
         if (gameOutcome == GameOutcome.CHECKMATE) {
@@ -392,6 +430,9 @@ public final class GUIController {
                     + " wins by checkmate!";
         }
         if (gameOutcome == GameOutcome.STALEMATE) return "Stalemate! Draw!";
+        if (aiThinking) {
+            return AI_THINKING_FRAMES[thinkingFrameIndex];
+        }
         if (board.isCheck(currentTurn)) {
             String color = currentTurn == Color.WHITE ? "White" : "Black";
             return "Check! " + color + " King is under attack! " + getTurnStatusText();
@@ -459,6 +500,116 @@ public final class GUIController {
     }
 
     /**
+     * Returns the currently active game mode.
+     *
+     * @return current {@link GameMode}
+     */
+    public GameMode getGameMode() {
+        return gameMode;
+    }
+
+    /**
+     * Sets the active gameplay participant mode and starts an AI move immediately
+     * if the current turn belongs to the computer.
+     *
+     * @param mode target {@link GameMode}; must not be null
+     * @throws IllegalArgumentException if {@code mode} is null
+     * @throws IllegalStateException if called outside the EDT
+     */
+    public void setGameMode(GameMode mode) {
+        requireEventDispatchThread();
+        if (mode == null) {
+            throw new IllegalArgumentException("Game mode must not be null.");
+        }
+        cancelPendingAi();
+        cancelSelection();
+        this.gameMode = mode;
+        notifyHistoryListeners();
+        notifyStatusListeners();
+        scheduleAiTurnIfNeeded();
+    }
+
+    /**
+     * Returns the currently configured AI difficulty preset.
+     *
+     * @return active {@link AIDifficulty}
+     */
+    public AIDifficulty getAiDifficulty() {
+        return aiDifficulty;
+    }
+
+    /**
+     * Updates the AI search difficulty preset and rebuilds the active {@link MinimaxAI} engine.
+     *
+     * @param difficulty target {@link AIDifficulty}; must not be null
+     * @throws IllegalArgumentException if {@code difficulty} is null
+     * @throws IllegalStateException if called outside the EDT
+     */
+    public void setAiDifficulty(AIDifficulty difficulty) {
+        requireEventDispatchThread();
+        if (difficulty == null) {
+            throw new IllegalArgumentException("AI difficulty must not be null.");
+        }
+        boolean wasThinking = aiThinking;
+        cancelPendingAi();
+        this.aiDifficulty = difficulty;
+        this.aiEngine = new MinimaxAI(difficulty);
+        if (wasThinking) {
+            scheduleAiTurnIfNeeded();
+        }
+    }
+
+    /**
+     * Replaces the active AI strategy engine directly.
+     *
+     * @param engine non-null {@link ChessAI} engine implementation
+     * @throws IllegalArgumentException if {@code engine} is null
+     * @throws IllegalStateException if called outside the EDT
+     */
+    public void setAiEngine(ChessAI engine) {
+        requireEventDispatchThread();
+        if (engine == null) {
+            throw new IllegalArgumentException("AI engine must not be null.");
+        }
+        this.aiEngine = engine;
+    }
+
+    /**
+     * Reports whether the computer opponent is currently searching on a background thread.
+     *
+     * @return true while an {@link AITask} search is active
+     */
+    public boolean isAiThinking() {
+        return aiThinking;
+    }
+
+    /**
+     * Cancels any in-flight background AI computation and stops its status timer cleanly.
+     *
+     * @throws IllegalStateException if called outside the EDT
+     */
+    public void cancelPendingAi() {
+        requireEventDispatchThread();
+        aiSessionGeneration++;
+        stopThinkingState();
+    }
+
+    /**
+     * Stops the thinking animation timer and cancels the active {@link AITask}, if any.
+     */
+    private void stopThinkingState() {
+        aiThinking = false;
+        thinkingFrameIndex = AI_THINKING_FRAMES.length - 1;
+        if (thinkingTimer != null) {
+            thinkingTimer.stop();
+        }
+        if (activeAiTask != null) {
+            activeAiTask.cancel(true);
+            activeAiTask = null;
+        }
+    }
+
+    /**
      * Captures and removes the piece currently occupying the specified position.
      *
      * <p>Removes the piece from the underlying {@link Board} model, clears its icon
@@ -471,7 +622,7 @@ public final class GUIController {
      */
     public Piece capturePiece(Position target) {
         requireEventDispatchThread();
-        if (isGameOver()) return null;
+        if (isGameOver() || aiThinking) return null;
         if (target == null || !target.isOnBoard()) {
             throw new IllegalArgumentException("Target position must be on the board: " + target);
         }
@@ -510,10 +661,26 @@ public final class GUIController {
     public boolean movePiece(Position from, Position to) {
         requireEventDispatchThread();
         cancelSelection();
-        if (isGameOver()) {
+        if (isGameOver() || aiThinking || gameMode.isAiTurn(currentTurn)) {
             notifyStatusListeners();
             return false;
         }
+        if (movePieceInternal(from, to)) {
+            scheduleAiTurnIfNeeded();
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Applies a validated move for the active turn, updates history and captures,
+     * toggles the turn, and evaluates checkmate/stalemate completion.
+     *
+     * @param from source square coordinate
+     * @param to destination target coordinate
+     * @return true if the move was legal and executed; false otherwise
+     */
+    private boolean movePieceInternal(Position from, Position to) {
         if (from == null || to == null || !from.isOnBoard() || !to.isOnBoard()
                 || from.equals(to)) {
             notifyStatusListeners("Illegal move. " + getStatusMessage());
@@ -545,7 +712,9 @@ public final class GUIController {
             notifyCaptureListeners(captured, to);
         }
 
-        switchTurn();
+        cancelSelection();
+        this.currentTurn = (currentTurn == Color.WHITE) ? Color.BLACK : Color.WHITE;
+        notifyStatusListeners();
         completeMoveIfGameOver();
         return true;
     }
@@ -625,28 +794,42 @@ public final class GUIController {
      */
     public boolean canUndo() {
         requireEventDispatchThread();
-        return !isGameOver() && !undoEntries.isEmpty();
+        return !isGameOver() && !aiThinking && !undoEntries.isEmpty();
     }
 
     /**
      * Reverses the last successful GUI move and notifies the view and history.
-     * @return true if a move was undone
+     * In Player vs AI mode, reverses through the AI's reply back to the human player's turn
+     * when a prior human move is available.
+     *
+     * @return true if at least one move was undone
      * @throws IllegalStateException if called off the EDT or board state changed externally
      */
     public boolean undoLastMove() {
         requireEventDispatchThread();
-        if (isGameOver() || undoEntries.isEmpty()) return false;
+        if (isGameOver() || aiThinking || undoEntries.isEmpty()) return false;
+        undoSingleEntry();
+        while (gameMode.isAiTurn(currentTurn) && !undoEntries.isEmpty()) {
+            undoSingleEntry();
+        }
+        cancelSelection();
+        refreshBoard();
+        notifyHistoryListeners();
+        notifyStatusListeners();
+        scheduleAiTurnIfNeeded();
+        return true;
+    }
+
+    /**
+     * Reverts the top entry from {@link #undoEntries} onto the board and history models.
+     */
+    private void undoSingleEntry() {
         UndoEntry entry = undoEntries.peek();
         board.undoMove(entry.from(), entry.to(), entry.moving(), entry.captured(), entry.movedBefore());
         undoEntries.pop();
         history.remove(history.size() - 1);
         currentTurn = entry.turnBefore();
         lastCapturedPiece = entry.lastCapturedBefore();
-        cancelSelection();
-        refreshBoard();
-        notifyHistoryListeners();
-        notifyStatusListeners();
-        return true;
     }
 
     /**
@@ -672,6 +855,7 @@ public final class GUIController {
                 throw new IllegalArgumentException("Restored history numbering is invalid.");
             }
         }
+        cancelPendingAi();
         cancelSelection();
         undoEntries.clear();
         this.board = restoredBoard;
@@ -686,6 +870,7 @@ public final class GUIController {
         // Dev 2's frame observer updates history, captured rack and Undo button together.
         notifyHistoryListeners();
         notifyStatusListeners();
+        scheduleAiTurnIfNeeded();
     }
 
     /**
@@ -750,6 +935,90 @@ public final class GUIController {
         for (GameEndListener listener : List.copyOf(gameEndListeners)) {
             listener.onGameEnded(result, winner);
         }
+    }
+
+    /**
+     * Launches an asynchronous {@link AITask} when the game is ongoing and the active turn
+     * belongs to the computer opponent.
+     */
+    private void scheduleAiTurnIfNeeded() {
+        if (isGameOver() || !gameMode.isAiTurn(currentTurn) || aiThinking) {
+            return;
+        }
+        final Color aiColor = currentTurn;
+        final long generation = ++aiSessionGeneration;
+        aiThinking = true;
+        thinkingFrameIndex = AI_THINKING_FRAMES.length - 1;
+        cancelSelection();
+        notifyHistoryListeners();
+        notifyStatusListeners();
+        startThinkingAnimation(generation);
+
+        AITask task = new AITask(board, aiColor, aiEngine,
+                chosenMove -> onAiMoveComputed(generation, aiColor, chosenMove),
+                error -> onAiMoveFailed(generation));
+        activeAiTask = task;
+        task.execute();
+    }
+
+    /**
+     * Starts or restarts the repeating EDT animation timer for the AI status message.
+     *
+     * @param generation session generation token bound to the active search
+     */
+    private void startThinkingAnimation(long generation) {
+        if (thinkingTimer != null) {
+            thinkingTimer.stop();
+        }
+        thinkingTimer = new Timer(AI_THINKING_TICK_MS, event -> {
+            if (!aiThinking || generation != aiSessionGeneration) {
+                ((Timer) event.getSource()).stop();
+                return;
+            }
+            thinkingFrameIndex = (thinkingFrameIndex + 1) % AI_THINKING_FRAMES.length;
+            notifyStatusListeners();
+        });
+        thinkingTimer.setRepeats(true);
+        thinkingTimer.start();
+    }
+
+    /**
+     * Executes the AI move on the EDT once background computation succeeds,
+     * ignoring stale results from cancelled sessions.
+     *
+     * @param generation session generation token captured when search launched
+     * @param aiColor side the AI was computing for
+     * @param chosenMove legal move selected by the AI, or null if none exists
+     */
+    private void onAiMoveComputed(long generation, Color aiColor, Move chosenMove) {
+        requireEventDispatchThread();
+        if (generation != aiSessionGeneration) {
+            return;
+        }
+        stopThinkingState();
+        if (isGameOver() || !gameMode.isAiTurn(currentTurn) || currentTurn != aiColor
+                || chosenMove == null || chosenMove.getFrom() == null || chosenMove.getTo() == null) {
+            notifyHistoryListeners();
+            notifyStatusListeners();
+            return;
+        }
+        movePieceInternal(chosenMove.getFrom(), chosenMove.getTo());
+        notifyHistoryListeners();
+    }
+
+    /**
+     * Cleans up thinking UI state if a background AI worker throws an unexpected error.
+     *
+     * @param generation session generation token captured when search launched
+     */
+    private void onAiMoveFailed(long generation) {
+        requireEventDispatchThread();
+        if (generation != aiSessionGeneration) {
+            return;
+        }
+        stopThinkingState();
+        notifyHistoryListeners();
+        notifyStatusListeners();
     }
 
     /** Clears stale history when a new board session starts. */
