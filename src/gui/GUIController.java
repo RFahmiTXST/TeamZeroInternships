@@ -3,7 +3,9 @@ package gui;
 import board.Board;
 import board.Position;
 import gui.board.BoardPanel;
+import gui.dialogs.PromotionDialog;
 import pieces.Color;
+import pieces.Pawn;
 import pieces.Piece;
 
 import javax.swing.SwingUtilities;
@@ -12,6 +14,7 @@ import java.util.ArrayDeque;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.List;
+import java.util.function.Function;
 
 /**
  * Connects the GUI's board model to its Swing view and coordinates gameplay state.
@@ -92,10 +95,11 @@ public final class GUIController {
      * @param movedBefore movement flag before the move
      * @param turnBefore active turn before the move
      * @param lastCapturedBefore capture state before the move
+     * @param promoted replacement piece, or null when the move did not promote
      */
     private record UndoEntry(Position from, Position to, Piece moving, Piece captured,
                              boolean movedBefore, Color turnBefore,
-                             Piece lastCapturedBefore) { }
+                             Piece lastCapturedBefore, Piece promoted) { }
     /** Most recent reversible move first. */
     private final Deque<UndoEntry> undoEntries = new ArrayDeque<>();
 
@@ -124,6 +128,8 @@ public final class GUIController {
     private final List<CaptureListener> captureListeners = new ArrayList<>();
     /** Registered presenters for checkmate and stalemate. */
     private final List<GameEndListener> gameEndListeners = new ArrayList<>();
+    /** Selects a promotion piece before the move changes the board. */
+    private Function<Color, Character> promotionChooser;
 
     /**
      * Connects an existing board and view without resetting the supplied position.
@@ -140,6 +146,7 @@ public final class GUIController {
         }
         this.board = board;
         this.boardPanel = boardPanel;
+        this.promotionChooser = color -> PromotionDialog.choose(boardPanel, color);
         this.mouseHandler = new BoardMouseHandler(this);
         refreshBoard();
     }
@@ -335,6 +342,19 @@ public final class GUIController {
     }
 
     /**
+     * Configures the selector used when a pawn reaches its promotion rank.
+     * The selector returns Q, R, B or N, or null to cancel the move.
+     * @param chooser selection callback, invoked on the EDT
+     * @throws IllegalArgumentException if chooser is null
+     * @throws IllegalStateException if called outside the EDT
+     */
+    public void setPromotionChooser(Function<Color, Character> chooser) {
+        requireEventDispatchThread();
+        if (chooser == null) throw new IllegalArgumentException("Promotion chooser must not be null.");
+        promotionChooser = chooser;
+    }
+
+    /**
      * Returns the active player whose turn it is to move.
      *
      * @return current active turn Color (WHITE or BLACK)
@@ -524,12 +544,31 @@ public final class GUIController {
             return false;
         }
         Piece moving = board.getPiece(from);
+        char promotion = '\0';
+        if (moving instanceof Pawn pawn && to.getRow() == pawn.getPromotionRow()) {
+            Board originalBoard = board;
+            Color originalTurn = currentTurn;
+            Character selection = promotionChooser.apply(moving.getColor());
+            if (selection == null || "QRBN".indexOf(selection) < 0) return false;
+            // A modal dialog can process other events while it is open.
+            if (board != originalBoard || currentTurn != originalTurn || isGameOver()
+                    || board.getPiece(from) != moving || !board.getLegalMoves(from, currentTurn).contains(to)) {
+                return false;
+            }
+            promotion = selection;
+        }
         boolean movedBefore = moving.hasMoved();
         Color turnBefore = currentTurn;
         Piece previousCapture = lastCapturedPiece;
         Piece captured = board.movePiece(from, to);
+        Piece promoted = null;
+        if (promotion != '\0') {
+            promoted = ((Pawn) moving).createPromotionPiece(promotion);
+            promoted.move(to);
+            board.setPiece(to, promoted);
+        }
         undoEntries.push(new UndoEntry(from, to, moving, captured, movedBefore,
-                turnBefore, previousCapture));
+                turnBefore, previousCapture, promoted));
         this.lastCapturedPiece = captured;
 
         boardPanel.clearHighlights();
@@ -538,7 +577,7 @@ public final class GUIController {
         history.add(new HistoryEntry(history.size() + 1, moving.getColor().toString(),
                 moving.getClass().getSimpleName(), from.toString(), to.toString(),
                 captured == null ? "" : captured.getColor() + " " + captured.getClass().getSimpleName(),
-                board.isCheck(currentTurn == Color.WHITE ? Color.BLACK : Color.WHITE)));
+                board.isCheck(currentTurn == Color.WHITE ? Color.BLACK : Color.WHITE), promotion));
         notifyHistoryListeners();
 
         if (captured != null) {
@@ -637,7 +676,18 @@ public final class GUIController {
         requireEventDispatchThread();
         if (isGameOver() || undoEntries.isEmpty()) return false;
         UndoEntry entry = undoEntries.peek();
-        board.undoMove(entry.from(), entry.to(), entry.moving(), entry.captured(), entry.movedBefore());
+        if (entry.promoted() != null) {
+            if (board.getPiece(entry.to()) != entry.promoted()) {
+                throw new IllegalStateException("Board no longer matches the promotion to undo");
+            }
+            board.setPiece(entry.to(), entry.moving());
+        }
+        try {
+            board.undoMove(entry.from(), entry.to(), entry.moving(), entry.captured(), entry.movedBefore());
+        } catch (RuntimeException exception) {
+            if (entry.promoted() != null) board.setPiece(entry.to(), entry.promoted());
+            throw exception;
+        }
         undoEntries.pop();
         history.remove(history.size() - 1);
         currentTurn = entry.turnBefore();
@@ -742,7 +792,7 @@ public final class GUIController {
             HistoryEntry last = history.get(index);
             String mateDestination = last.to().replaceFirst("[+#]+$", "") + "#";
             history.set(index, new HistoryEntry(last.number(), last.side(), last.piece(),
-                    last.from(), mateDestination, last.captured()));
+                    last.from(), mateDestination, last.captured(), false, last.promotion()));
         }
         notifyHistoryListeners(); // update move notation and disable Undo
         notifyStatusListeners();
