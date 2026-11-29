@@ -213,20 +213,20 @@ In Phase 1, we developed the domain rules (piece movement vectors, attack detect
 **Goal:** Implement robust King safety validation, persistent visual check warnings, full checkmate detection, and replace Phase 2's King capture with a proper checkmate endgame modal.
 
 - **Dev 1 (Rayed - King Safety & Move Simulation):**
-  - [ ] Implement hypothetical move simulation:
+  - [x] Implement hypothetical move simulation:
     ```java
     public boolean wouldExposeKing(Position from, Position to, Color color);
     ```
     Creates a lightweight trial move on the board model, runs `AttackDetector.isSquareAttacked(targetKingPos, opponentColor)`, and rolls back the trial state.
-  - [ ] Implement pinned piece protection: ensure pinned pieces (e.g., Bishop on diagonal between friendly King and enemy Queen) cannot move off the pin vector.
+  - [x] Implement pinned piece protection: ensure pinned pieces (e.g., Bishop on diagonal between friendly King and enemy Queen) cannot move off the pin vector.
 - **Dev 2 (Abid - Check Visual Feedback & King Highlighting):**
   - [ ] Implement persistent visual Check indicator on `BoardPanel`:
     - When `board.isCheck(color)` is true, render a prominent red radial glow / danger highlight on the square of the checked King.
     - Update the status bar label with a bold warning: *"Check! White/Black King is under attack!"*.
   - [ ] Ensure the check highlight clears immediately when a legal move evades, blocks, or captures the checking threat.
 - **Dev 3 (Sabid - Check Evasion & History Annotation):**
-  - [ ] When a player is in check, restrict selection and movement strictly to moves that resolve the check (evade King, block ray, or capture checking piece).
-  - [ ] Update `HistoryPanel` notation: append standard chess symbol `+` to move notation when a move delivers check (e.g., `Qh5+`).
+  - [x] When a player is in check, restrict selection and movement strictly to moves that resolve the check (evade King, block ray, or capture checking piece).
+  - [x] Update `HistoryPanel` notation: append standard chess symbol `+` to move notation when a move delivers check (e.g., `Qh5+`).
 - **Dev 4 (Towsif - Checkmate & Stalemate Engine):**
   - [x] Implement comprehensive `board.isCheckmate(Color color)`:
     1. Verify `board.isCheck(color)` is true.
