@@ -78,7 +78,12 @@ public final class CheckmateHandler {
         throw new IllegalArgumentException("A completed game outcome is required.");
     }
 
-    /** Responds only when an accepted move produces a completed game. */
+    /**
+     * Announces the outcome after an accepted move ends the game.
+     *
+     * @param result completed game outcome
+     * @param winner winning player for checkmate; null for stalemate
+     */
     private void onGameEnded(GUIController.GameOutcome result, Color winner) {
         if (!SwingUtilities.isEventDispatchThread()) {
             throw new IllegalStateException("Endgame dialogs must run on the Swing EDT.");

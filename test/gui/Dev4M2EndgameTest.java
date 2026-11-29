@@ -86,6 +86,8 @@ public final class Dev4M2EndgameTest {
         check(controller.getHistory().size() == 7, "all seven moves remain visible");
         HistoryEntry mate = controller.getHistory().get(6);
         check("F7#".equals(mate.to()), "mating move has # suffix");
+        check("Qxf7#".equals(mate.notation()),
+                "checkmate notation displays # only, not +# or #+");
         check("H5".equals(mate.from()), "mating move starts on H5");
         check(board.getPiece(new Position(7, 4)) instanceof King,
                 "black king remains on E8");
@@ -106,6 +108,8 @@ public final class Dev4M2EndgameTest {
             GameFileService.GameState loaded = GameFileService.load(file);
             check("F7#".equals(loaded.history().get(6).to()),
                     "Save/Load preserves checkmate notation");
+            check("Qxf7#".equals(loaded.history().get(6).notation()),
+                    "Save/Load preserves displayed # without an extra +");
             controller.startNewGame();
             check(!controller.isGameOver(), "New Game unlocks board");
             check(controller.canUndo() == false, "New Game clears Undo");

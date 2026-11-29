@@ -403,17 +403,29 @@ public final class GUIController {
         return lastCapturedPiece;
     }
 
-    /** @return true after a checkmate or stalemate until a new session begins */
+    /**
+     * Reports whether the current game has finished.
+     *
+     * @return true after checkmate or stalemate until a new session begins
+     */
     public boolean isGameOver() {
         return gameOutcome != GameOutcome.ONGOING;
     }
 
-    /** @return current game result without mutating the board */
+    /**
+     * Returns the current game result without changing the board.
+     *
+     * @return ongoing, checkmate, or stalemate
+     */
     public GameOutcome getGameOutcome() {
         return gameOutcome;
     }
 
-    /** @return winning side after checkmate, otherwise null */
+    /**
+     * Returns the winning player after checkmate.
+     *
+     * @return winning side on checkmate, or null for other outcomes
+     */
     public Color getWinner() {
         if (gameOutcome != GameOutcome.CHECKMATE) return null;
         return currentTurn == Color.WHITE ? Color.BLACK : Color.WHITE;
@@ -722,10 +734,9 @@ public final class GUIController {
         if (result == GameOutcome.CHECKMATE && !history.isEmpty()) {
             int index = history.size() - 1;
             HistoryEntry last = history.get(index);
-            if (!last.to().endsWith("#")) {
-                history.set(index, new HistoryEntry(last.number(), last.side(), last.piece(),
-                        last.from(), last.to() + "#", last.captured()));
-            }
+            String mateDestination = last.to().replaceFirst("[+#]+$", "") + "#";
+            history.set(index, new HistoryEntry(last.number(), last.side(), last.piece(),
+                    last.from(), mateDestination, last.captured()));
         }
         notifyHistoryListeners(); // update move notation and disable Undo
         notifyStatusListeners();
