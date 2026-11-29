@@ -852,16 +852,43 @@ public final class GUIController {
     private void undoSingleEntry() {
         UndoEntry entry = undoEntries.peek();
         if (entry.promoted() != null) {
-            if (board.getPiece(entry.to()) != entry.promoted()) {
-                throw new IllegalStateException("Board no longer matches the promoted move to undo");
+            validatePromotedUndoPreconditions(entry);
+            try {
+                board.setPiece(entry.to(), entry.moving());
+                board.undoMove(entry.from(), entry.to(), entry.moving(),
+                        entry.captured(), entry.movedBefore());
+            } catch (RuntimeException failure) {
+                board.setPiece(entry.to(), entry.promoted());
+                throw failure;
             }
-            board.setPiece(entry.to(), entry.moving());
+        } else {
+            board.undoMove(entry.from(), entry.to(), entry.moving(),
+                    entry.captured(), entry.movedBefore());
         }
-        board.undoMove(entry.from(), entry.to(), entry.moving(), entry.captured(), entry.movedBefore());
         undoEntries.pop();
         history.remove(history.size() - 1);
         currentTurn = entry.turnBefore();
         lastCapturedPiece = entry.lastCapturedBefore();
+    }
+
+    /**
+     * Verifies all board and capture-list preconditions for undoing a promoted move
+     * before mutating any square on {@link #board}.
+     *
+     * @param entry undo record containing a non-null promoted replacement piece
+     * @throws IllegalStateException if the board or capture history no longer matches the move
+     */
+    private void validatePromotedUndoPreconditions(UndoEntry entry) {
+        List<Piece> captured = board.getCapturedPieces();
+        if (entry.from() == null || entry.to() == null || entry.moving() == null
+                || !entry.from().isOnBoard() || !entry.to().isOnBoard()
+                || entry.from().equals(entry.to())
+                || board.getPiece(entry.from()) != null
+                || board.getPiece(entry.to()) != entry.promoted()
+                || (entry.captured() != null
+                && (captured.isEmpty() || captured.get(captured.size() - 1) != entry.captured()))) {
+            throw new IllegalStateException("Board no longer matches the move to undo");
+        }
     }
 
     /**
