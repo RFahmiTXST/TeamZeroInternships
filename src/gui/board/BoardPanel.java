@@ -26,7 +26,7 @@ import java.util.List;
  *
  * @author Dev 2 (Abid - Primary Owner) &amp; Dev 1 (Rayed - Architecture)
  */
-public class BoardPanel extends JPanel {
+public final class BoardPanel extends JPanel {
 
     /** Generated serial version UID for Swing serialization compatibility. */
     private static final long serialVersionUID = 1L;
@@ -51,7 +51,7 @@ public class BoardPanel extends JPanel {
     private static final int GRID_BORDER = 2;
 
     /** The current domain board model. */
-    private Board board;
+    private transient Board board;
 
     /** Currently active visual board theme. */
     private BoardTheme currentTheme = BoardTheme.CLASSIC_WOOD;
@@ -65,13 +65,15 @@ public class BoardPanel extends JPanel {
      * @param board the domain Board model to display; must not be null
      */
     public BoardPanel(Board board) {
+        super(null);
+
         if (board == null) {
             throw new IllegalArgumentException("Board must not be null.");
         }
+
         this.board = board;
         this.squarePanels = new SquarePanel[BOARD_SIZE][BOARD_SIZE];
 
-        setLayout(null);
         setPreferredSize(new Dimension(688, 688));
         setBackground(new Color(40, 42, 48));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
