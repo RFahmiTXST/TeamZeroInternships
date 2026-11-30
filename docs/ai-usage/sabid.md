@@ -177,3 +177,37 @@ Codex wired both gestures through the controller. Castling uses the existing rul
 ### November 29, 2026 · PR #44 integration with dev
 
 Sabid requested a sync and test run before updating the PR. Codex resolved the controller conflict with dev at `be90cd1` by retaining AI promotion and turn handling and reversing castling and en passant inside the shared single-move Undo operation. The integrated runner passed 1,605 headless and 1,688 desktop checks. The standalone castling suite passed 3,095 assertions and the AI stress suite passed 1,005 assertions over 100 legal plies. Strict Javadoc passed.
+
+## Phase 3, Milestone 4 — Peer review and personal AI log
+
+### November 29, 2026 · Promotion and Undo after the Milestone 3 merge
+
+**Prompt / Question Asked:** Sabid asked Codex to re-review [AJV’s PR #46](https://github.com/RFahmiTXST/TeamZeroInternships/pull/46), verify promotion and Undo against the latest dev, and approve and merge if the full tests passed.
+
+**Code / Idea Used:** Codex checked revision `c76a1e7` after it incorporated dev at `45d1dac` (PR #44). The review followed human promotion selection and cancellation, AI promotion without a dialog, and the move history used to reverse promotion, castling, and en passant.
+
+**Result / Modification:** The integrated runner passed 1,685 assertions headless and 1,770 on the desktop. The separate AI and castling checks also passed. Codex submitted the approval and merged the PR into dev at `7626816`.
+
+### November 29, 2026 · Final documentation review
+
+**Prompt / Question Asked:** Sabid asked to start Milestone 4. The team plan assigns Dev 3 personal log verification and cross-peer review.
+
+**Code / Idea Used:** Codex checked the milestone coverage in this log, inspected the four personal log files on dev, and compared the diagram in [Rayed’s PR #48](https://github.com/RFahmiTXST/TeamZeroInternships/pull/48) at `8de1201` with the production source. The diagram describes Board as owning 64 Position objects. In `src/board/Board.java`, the board stores an 8×8 array of piece references. Position values identify coordinates and are created as needed. The diagram should distinguish the 64 squares from the lifetime of Position objects and update both exports.
+
+**Result / Modification:** Codex recorded the review finding here for follow-up. The headless regression run on dev at `7626816` passed 1,657 shared assertions and 28 utility assertions. Compilation targeting Java 17 on JDK 21 reported seven Swing warnings. The team’s final documentation and release checks remain open.
+
+### November 29, 2026 · Follow-up on the exported diagram and peer audit
+
+**Prompt / Question Asked:** Sabid asked Codex to submit the change request on PR #48, then fetch the revision, inspect the SVG and PNG, and continue his Milestone 4 review.
+
+**Code / Idea Used:** Codex [submitted the review](https://github.com/RFahmiTXST/TeamZeroInternships/pull/48#pullrequestreview-6105850355) and compared the original diagram with Rayed’s revision `007935b`. The SVG replaces the composition diamond and multiplicities with a dashed dependency and corrects the legend. The regenerated master PNG measures 5,880 × 4,140 pixels at 300 DPI. At native resolution its class boxes cover the ends of the “uses coordinates” label. The UML specification in the team plan also retains the old ownership wording.
+
+**Result / Modification:** PR #48 was already merged into dev at `72133b7`. Codex also inspected [AJV’s PR #49](https://github.com/RFahmiTXST/TeamZeroInternships/pull/49) at `9778b57`: the diff adds his audit trail and an individual progress note, keeps the shared completion boxes open, and passes the whitespace check. Both reviews cover documentation. The Java source and tests on dev are unchanged since the recorded regression run. Final PDF readability still needs verification during assembly.
+
+### Final verification of the Board–Position correction
+
+**Prompt / Question Asked:** Sabid asked Codex to post the remaining readability and plan issues on PR #48, then verify the fixes before finishing his Milestone 4 work.
+
+**Code / Idea Used:** Codex compared the SVG, exported PNG, and plan in Rayed’s [follow-up PR #50](https://github.com/RFahmiTXST/TeamZeroInternships/pull/50) at `ce7f3db` with dev at `72133b7`. A native-resolution crop of the new 5,880 × 4,140, 300 DPI PNG showed the entire “uses coordinates” label between the class boxes. The plan now lists the piece grid under composition and the use of Position values under dependency.
+
+**Result / Modification:** All three items from [Sabid’s follow-up comment](https://github.com/RFahmiTXST/TeamZeroInternships/pull/48#issuecomment-7269433748) were addressed on the reviewed branch. The diff changed only documentation and passed the whitespace check. This completes Sabid’s personal log and peer-review work for the current milestone revisions. Integration of the follow-up and the final PDF audit are separate team steps.
