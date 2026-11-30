@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1190" viewBox="0 0 1920 1190">
+  <defs>
+    <filter id="shadow" x="-3%" y="-3%" width="108%" height="108%">
+      <feDropShadow dx="1.5" dy="2" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.09" />
+    </filter>
+    <marker id="hollowTriangle" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <path d="M1,1 L13,7 L1,13 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.6" />
+    </marker>
+    <marker id="openArrow" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M1.5,1.5 L10.5,6 L1.5,10.5" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="filledDiamond" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="13" markerHeight="10" orient="auto">
+      <path d="M1,6 L7,1.5 L13,6 L7,10.5 Z" fill="#334155" stroke="#334155" stroke-width="1.2" />
+    </marker>
+    <marker id="hollowDiamond" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="13" markerHeight="10" orient="auto">
+      <path d="M1,6 L7,1.5 L13,6 L7,10.5 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1920" height="1190" fill="#F8FAFC" />
+  <rect x="24" y="16" width="1872" height="78" rx="10" fill="#0F172A" />
+  <text x="48" y="49" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#F8FAFC">UML Section 2: Domain Model, Pieces Hierarchy &amp; Core Rules</text>
+  <text x="48" y="77" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#CBD5E1">Packages: board, pieces, core, utils, ui, Main — 100% Pure Java (Zero java.awt / javax.swing Dependencies)</text>
+  <rect x="1590" y="30" width="286" height="50" rx="7" fill="#1E293B" stroke="#475569" stroke-width="1.2" />
+  <text x="1733" y="52" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#38BDF8">CS 3354 Phase 3 — View 2 of 4</text>
+  <text x="1733" y="71" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#E2E8F0">16 Production Classes • Complete Signatures</text>
+
+  <rect x="24" y="112" width="745" height="416" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2" stroke-dasharray="9,5" />
+<rect x="24" y="112" width="180" height="32" rx="7" fill="#10B981" />
+<text x="36" y="133" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">board</text>
+  <rect x="788" y="112" width="1108" height="416" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2" stroke-dasharray="9,5" />
+<rect x="788" y="112" width="193.2" height="32" rx="7" fill="#10B981" />
+<text x="800" y="133" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">core, utils &amp; ui</text>
+  <rect x="24" y="548" width="1872" height="558" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2" stroke-dasharray="9,5" />
+<rect x="24" y="548" width="529.8" height="32" rx="7" fill="#10B981" />
+<text x="36" y="569" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">pieces (Polymorphic Piece Hierarchy &amp; Color Enum)</text>
+
+  <g id="mini-legend">
+    <rect x="24" y="1118" width="1872" height="56" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" />
+    <text x="42" y="1141" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">UML Legend:</text>
+    <path d="M140,1137 L195,1137" stroke="#047857" stroke-width="1.8" marker-end="url(#hollowTriangle)" />
+    <text x="205" y="1141" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">Inheritance (--|&gt;)</text>
+    <path d="M355,1137 L410,1137" stroke="#047857" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#hollowTriangle)" />
+    <text x="420" y="1141" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">Realization (..|&gt;)</text>
+    <path d="M565,1137 L625,1137" stroke="#B45309" stroke-width="1.8" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
+    <text x="635" y="1141" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">Composition (*--)</text>
+    <path d="M785,1137 L845,1137" stroke="#2563EB" stroke-width="1.8" marker-start="url(#hollowDiamond)" marker-end="url(#openArrow)" />
+    <text x="855" y="1141" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">Aggregation (o--)</text>
+    <path d="M1005,1137 L1060,1137" stroke="#B45309" stroke-width="1.8" marker-end="url(#openArrow)" />
+    <text x="1070" y="1141" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">Association (--&gt;)</text>
+    <path d="M1210,1137 L1265,1137" stroke="#047857" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#openArrow)" />
+    <text x="1275" y="1141" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">Dependency (..&gt;)</text>
+    <text x="42" y="1163" font-family="Consolas, monospace" font-size="13" fill="#334155">Visibility: + public  - private  # protected  ~ package-private   |   Italic title = Abstract   |   Underlined = Utility   |   Multiplicity: 1, 0..1, 2, 64, 0..16, 0..32, 0..*</text>
+  </g>
+  <g id="uml-edges"><path d="M754,890 L754,862" fill="none" stroke="#047857" stroke-width="1.8" marker-end="url(#hollowTriangle)" />
+<g transform="translate(796,868)"><rect x="-33.3" y="-10" width="66.6" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">extends</text></g>
+  <path d="M199,930 L199,890 L754,890" fill="none" stroke="#047857" stroke-width="1.8" />
+  <path d="M523,930 L523,890 L754,890" fill="none" stroke="#047857" stroke-width="1.8" />
+  <path d="M818,930 L818,890 L754,890" fill="none" stroke="#047857" stroke-width="1.8" />
+  <path d="M1113,930 L1113,890 L754,890" fill="none" stroke="#047857" stroke-width="1.8" />
+  <path d="M1408,930 L1408,890 L754,890" fill="none" stroke="#047857" stroke-width="1.8" />
+  <path d="M1703,930 L1703,890 L754,890" fill="none" stroke="#047857" stroke-width="1.8" />
+  <path d="M452,269 L508,227" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+<g transform="translate(480,248)"><rect x="-21.6" y="-10" width="43.2" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">uses</text></g>
+  <path d="M370,478 L370,538 L580,538 L583,584" fill="none" stroke="#047857" stroke-width="1.8" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(384,468)"><rect x="-12" y="-10" width="24" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(597,574)"><rect x="-25.5" y="-10" width="51" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#047857">0..32</text></g>
+<g transform="translate(500,538)"><rect x="-95.7" y="-10" width="191.4" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">owns squares &amp; captures</text></g>
+  <path d="M470,709 L237,664" fill="none" stroke="#047857" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(484,699)"><rect x="-12" y="-10" width="24" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(251,654)"><rect x="-12" y="-10" width="24" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#047857">1</text></g>
+  <path d="M668,584 L670,468 L626,468 L630,358" fill="none" stroke="#047857" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(682,574)"><rect x="-12" y="-10" width="24" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(644,348)"><rect x="-12" y="-10" width="24" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#047857">1</text></g>
+  <path d="M337,156 L340,134 L998,134 L999,156" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+<g transform="translate(669,134)"><rect x="-103.5" y="-10" width="207" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">isCheck / wouldExposeKing</text></g>
+  <path d="M999,312 L999,294" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+  <path d="M1191,347 L1202,295 L1213,287" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+  <path d="M1560,234 L1538,257" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+  <path d="M1213,447 L1196,420 L1196,615 L1037,623" fill="none" stroke="#047857" stroke-width="1.8" marker-start="url(#hollowDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(1227,437)"><rect x="-12" y="-10" width="24" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(1051,613)"><rect x="-25.5" y="-10" width="51" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#047857">0..16</text></g>
+  <path d="M1560,401 L1538,447" fill="none" stroke="#047857" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(1574,391)"><rect x="-12" y="-10" width="24" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(1552,437)"><rect x="-12" y="-10" width="24" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#047857">2</text></g>
+  <path d="M1708,472 L1708,598" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(1722,462)"><rect x="-12" y="-10" width="24" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#475569">1</text></g>
+<g transform="translate(1722,588)"><rect x="-12" y="-10" width="24" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#475569">1</text></g></g>
+  <g id="uml-classes"><g id="cls-Board" filter="url(#shadow)"><rect x="42" y="156" width="410" height="322" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="42" y="156" width="410" height="34" rx="6" fill="#D1FAE5" /><rect x="42" y="184" width="410" height="6" fill="#D1FAE5" /><line x1="42" y1="190" x2="452" y2="190" stroke="#059669" stroke-width="1.4" />
+<text x="247" y="178" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#064E3B">Board</text>
+<text x="52" y="210" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- SIZE: int = 8</text>
+<text x="52" y="230" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- squares: Piece[][]</text>
+<text x="52" y="250" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- capturedPieces: List&lt;Piece&gt;</text>
+<line x1="42" y1="262" x2="452" y2="262" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="52" y="282" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ Board(), + initialize(): void</text>
+<text x="52" y="302" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getPiece(pos), + setPiece(pos, p)</text>
+<text x="52" y="322" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ isEmpty(pos), + movePiece(f, t): Piece</text>
+<text x="52" y="342" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ undoMove(f, t, m, cap, prev): void</text>
+<text x="52" y="362" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ recordCapture(p), + getCapturedPieces()</text>
+<text x="52" y="382" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getPieces(color): List&lt;Piece&gt;</text>
+<text x="52" y="402" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">- findKingPosition(c), + isCheck(c)</text>
+<text x="52" y="422" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ wouldExposeKing(f, t, color): boolean</text>
+<text x="52" y="442" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getLegalMoves(pos, c): List&lt;Position&gt;</text>
+<text x="52" y="462" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ isCheckmate(c), + isStalemate(c)</text>
+</g>
+  <g id="cls-Position" filter="url(#shadow)"><rect x="508" y="156" width="243" height="202" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="508" y="156" width="243" height="34" rx="6" fill="#D1FAE5" /><rect x="508" y="184" width="243" height="6" fill="#D1FAE5" /><line x1="508" y1="190" x2="751" y2="190" stroke="#059669" stroke-width="1.4" />
+<text x="629.5" y="178" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#064E3B">Position</text>
+<text x="518" y="210" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- BOARD_SIZE: int = 8</text>
+<text x="518" y="230" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- row: int, - column: int</text>
+<line x1="508" y1="242" x2="751" y2="242" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="518" y="262" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ Position(r, c)</text>
+<text x="518" y="282" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getRow(), + getColumn()</text>
+<text x="518" y="302" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ isOnBoard(): boolean</text>
+<text x="518" y="322" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ toString(): String</text>
+<text x="518" y="342" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ equals/hashCode()</text>
+</g>
+  <g id="cls-AttackDetector" filter="url(#shadow)"><rect x="806" y="156" width="385" height="138" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="806" y="156" width="385" height="50" rx="6" fill="#D1FAE5" /><rect x="806" y="200" width="385" height="6" fill="#D1FAE5" /><line x1="806" y1="206" x2="1191" y2="206" stroke="#059669" stroke-width="1.4" />
+<text x="998.5" y="174" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-style="italic" fill="#064E3B">«utility»</text>
+<text x="998.5" y="195" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-decoration="underline" fill="#064E3B">AttackDetector</text>
+<text x="816" y="226" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- KNIGHT_OFFSETS, STRAIGHT, DIAGONAL</text>
+<line x1="806" y1="238" x2="1191" y2="238" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="816" y="258" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ isSquareAttacked(b, tgt, by): boolean</text>
+<text x="816" y="278" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">- attackedBySlidingPiece(...): boolean</text>
+</g>
+  <g id="cls-SpecialMoveHandler" filter="url(#shadow)"><rect x="806" y="312" width="385" height="116" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="806" y="312" width="385" height="50" rx="6" fill="#D1FAE5" /><rect x="806" y="356" width="385" height="6" fill="#D1FAE5" /><line x1="806" y1="362" x2="1191" y2="362" stroke="#059669" stroke-width="1.4" />
+<text x="998.5" y="330" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-style="italic" fill="#064E3B">«utility»</text>
+<text x="998.5" y="351" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-decoration="underline" fill="#064E3B">SpecialMoveHandler</text>
+<line x1="806" y1="372" x2="1191" y2="372" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="816" y="392" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ executePromotion(b, m, c): boolean</text>
+<text x="816" y="412" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ executeCastling(b, m, c): boolean</text>
+</g>
+  <g id="cls-Move" filter="url(#shadow)"><rect x="1213" y="156" width="325" height="202" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="1213" y="156" width="325" height="34" rx="6" fill="#D1FAE5" /><rect x="1213" y="184" width="325" height="6" fill="#D1FAE5" /><line x1="1213" y1="190" x2="1538" y2="190" stroke="#059669" stroke-width="1.4" />
+<text x="1375.5" y="178" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#064E3B">Move</text>
+<text x="1223" y="210" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- from, to: Position</text>
+<text x="1223" y="230" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- promotionPiece: char</text>
+<text x="1223" y="250" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- isCastling, isKingsideCastle</text>
+<line x1="1213" y1="262" x2="1538" y2="262" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="1223" y="282" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ Move(f, t), + Move(f, t, p)</text>
+<text x="1223" y="302" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ castle(kingside): Move</text>
+<text x="1223" y="322" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getFrom/To/PromotionPiece()</text>
+<text x="1223" y="342" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ isCastling/isKingsideCastle()</text>
+</g>
+  <g id="cls-Utils" filter="url(#shadow)"><rect x="1560" y="156" width="296" height="156" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="1560" y="156" width="296" height="50" rx="6" fill="#D1FAE5" /><rect x="1560" y="200" width="296" height="6" fill="#D1FAE5" /><line x1="1560" y1="206" x2="1856" y2="206" stroke="#059669" stroke-width="1.4" />
+<text x="1708" y="174" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-style="italic" fill="#064E3B">«utility»</text>
+<text x="1708" y="195" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-decoration="underline" fill="#064E3B">Utils</text>
+<line x1="1560" y1="216" x2="1856" y2="216" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="1570" y="236" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ normalize(s): String</text>
+<text x="1570" y="256" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ isValidMoveFormat(s): boolean</text>
+<text x="1570" y="276" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ parsePosition(s): Position</text>
+<text x="1570" y="296" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ parseMove(s): Move</text>
+</g>
+  <g id="cls-Player" filter="url(#shadow)"><rect x="1213" y="376" width="325" height="142" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="1213" y="376" width="325" height="34" rx="6" fill="#D1FAE5" /><rect x="1213" y="404" width="325" height="6" fill="#D1FAE5" /><line x1="1213" y1="410" x2="1538" y2="410" stroke="#059669" stroke-width="1.4" />
+<text x="1375.5" y="398" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#064E3B">Player</text>
+<text x="1223" y="430" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- color: Color</text>
+<text x="1223" y="450" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- availablePieces: List&lt;Piece&gt;</text>
+<line x1="1213" y1="462" x2="1538" y2="462" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="1223" y="482" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ Player(color)</text>
+<text x="1223" y="502" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ makeMove(board, move): boolean</text>
+</g>
+  <g id="cls-Game" filter="url(#shadow)"><rect x="1560" y="330" width="296" height="142" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="1560" y="330" width="296" height="34" rx="6" fill="#D1FAE5" /><rect x="1560" y="358" width="296" height="6" fill="#D1FAE5" /><line x1="1560" y1="364" x2="1856" y2="364" stroke="#059669" stroke-width="1.4" />
+<text x="1708" y="352" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#064E3B">Game</text>
+<text x="1570" y="384" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- board: Board, - ui: ConsoleUI</text>
+<text x="1570" y="404" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- playerWhite/Black: Player</text>
+<text x="1570" y="424" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- currentTurn: Color, - running</text>
+<line x1="1560" y1="436" x2="1856" y2="436" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="1570" y="456" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ Game(ui), + start(), + play()</text>
+</g>
+  <g id="cls-Color" filter="url(#shadow)"><rect x="42" y="605" width="195" height="118" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="42" y="605" width="195" height="50" rx="6" fill="#D1FAE5" /><rect x="42" y="649" width="195" height="6" fill="#D1FAE5" /><line x1="42" y1="655" x2="237" y2="655" stroke="#059669" stroke-width="1.4" />
+<text x="139.5" y="623" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-style="italic" fill="#064E3B">«enumeration»</text>
+<text x="139.5" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#064E3B">Color</text>
+<text x="52" y="675" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">WHITE, BLACK</text>
+<line x1="42" y1="687" x2="237" y2="687" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="52" y="707" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getPrefix(): char</text>
+</g>
+  <g id="cls-Piece" filter="url(#shadow)"><rect x="470" y="584" width="567" height="278" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="470" y="584" width="567" height="50" rx="6" fill="#D1FAE5" /><rect x="470" y="628" width="567" height="6" fill="#D1FAE5" /><line x1="470" y1="634" x2="1037" y2="634" stroke="#059669" stroke-width="1.4" />
+<text x="753.5" y="602" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-style="italic" fill="#064E3B">«abstract»</text>
+<text x="753.5" y="623" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" font-style="italic" fill="#064E3B">Piece</text>
+<text x="480" y="654" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B"># color: Color</text>
+<text x="480" y="674" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B"># position: Position</text>
+<text x="480" y="694" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B"># moved: boolean</text>
+<line x1="470" y1="706" x2="1037" y2="706" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="480" y="726" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ Piece(color: Color, position: Position)</text>
+<text x="480" y="746" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ possibleMoves(board: Board): List&lt;Position&gt; {abstract}</text>
+<text x="480" y="766" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getSymbol(): char {abstract}</text>
+<text x="480" y="786" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ move(pos): void, + restoreState(pos, prevMoved): void</text>
+<text x="480" y="806" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ isOpponent(other): boolean, + canMoveTo(board, tgt): boolean</text>
+<text x="480" y="826" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A"># slide(board, dirs: int[][]): List&lt;Position&gt;</text>
+<text x="480" y="846" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getColor(): Color, + getPosition(), + hasMoved()</text>
+</g>
+  <g id="cls-ConsoleUI" filter="url(#shadow)"><rect x="1265" y="598" width="590" height="122" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="1265" y="598" width="590" height="34" rx="6" fill="#DBEAFE" /><rect x="1265" y="626" width="590" height="6" fill="#DBEAFE" /><line x1="1265" y1="632" x2="1855" y2="632" stroke="#2563EB" stroke-width="1.4" />
+<text x="1560" y="620" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1E3A8A">ConsoleUI &amp; Main</text>
+<text x="1275" y="652" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- scanner: Scanner  |  + CONSOLE_FLAG: String</text>
+<line x1="1265" y1="664" x2="1855" y2="664" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="1275" y="684" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ main(args) / + startGuiGame() / + startConsoleGame()</text>
+<text x="1275" y="704" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ showBoard(b) / + promptMove(c) / + showResult(m)</text>
+</g>
+  <g id="cls-Pawn" filter="url(#shadow)"><rect x="42" y="930" width="313" height="160" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="42" y="930" width="313" height="34" rx="6" fill="#D1FAE5" /><rect x="42" y="958" width="313" height="6" fill="#D1FAE5" /><line x1="42" y1="964" x2="355" y2="964" stroke="#059669" stroke-width="1.4" />
+<text x="198.5" y="952" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#064E3B">Pawn</text>
+<line x1="42" y1="974" x2="355" y2="974" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="52" y="994" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getForwardDirection(): int</text>
+<text x="52" y="1014" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getStartRow / getPromotionRow()</text>
+<text x="52" y="1034" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ possibleMoves(b): List</text>
+<text x="52" y="1054" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getSymbol(): 'p'</text>
+<text x="52" y="1074" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ createPromotionPiece(c): Piece</text>
+</g>
+  <g id="cls-Rook" filter="url(#shadow)"><rect x="400" y="930" width="245" height="100" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="400" y="930" width="245" height="34" rx="6" fill="#D1FAE5" /><rect x="400" y="958" width="245" height="6" fill="#D1FAE5" /><line x1="400" y1="964" x2="645" y2="964" stroke="#059669" stroke-width="1.4" />
+<text x="522.5" y="952" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#064E3B">Rook</text>
+<line x1="400" y1="974" x2="645" y2="974" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="410" y="994" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ possibleMoves(b): List</text>
+<text x="410" y="1014" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getSymbol(): 'R'</text>
+</g>
+  <g id="cls-Knight" filter="url(#shadow)"><rect x="695" y="930" width="245" height="100" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="695" y="930" width="245" height="34" rx="6" fill="#D1FAE5" /><rect x="695" y="958" width="245" height="6" fill="#D1FAE5" /><line x1="695" y1="964" x2="940" y2="964" stroke="#059669" stroke-width="1.4" />
+<text x="817.5" y="952" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#064E3B">Knight</text>
+<line x1="695" y1="974" x2="940" y2="974" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="705" y="994" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ possibleMoves(b): List</text>
+<text x="705" y="1014" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getSymbol(): 'N'</text>
+</g>
+  <g id="cls-Bishop" filter="url(#shadow)"><rect x="990" y="930" width="245" height="100" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="990" y="930" width="245" height="34" rx="6" fill="#D1FAE5" /><rect x="990" y="958" width="245" height="6" fill="#D1FAE5" /><line x1="990" y1="964" x2="1235" y2="964" stroke="#059669" stroke-width="1.4" />
+<text x="1112.5" y="952" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#064E3B">Bishop</text>
+<line x1="990" y1="974" x2="1235" y2="974" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="1000" y="994" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ possibleMoves(b): List</text>
+<text x="1000" y="1014" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getSymbol(): 'B'</text>
+</g>
+  <g id="cls-Queen" filter="url(#shadow)"><rect x="1285" y="930" width="245" height="100" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="1285" y="930" width="245" height="34" rx="6" fill="#D1FAE5" /><rect x="1285" y="958" width="245" height="6" fill="#D1FAE5" /><line x1="1285" y1="964" x2="1530" y2="964" stroke="#059669" stroke-width="1.4" />
+<text x="1407.5" y="952" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#064E3B">Queen</text>
+<line x1="1285" y1="974" x2="1530" y2="974" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="1295" y="994" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ possibleMoves(b): List</text>
+<text x="1295" y="1014" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getSymbol(): 'Q'</text>
+</g>
+  <g id="cls-King" filter="url(#shadow)"><rect x="1580" y="930" width="245" height="100" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="1580" y="930" width="245" height="34" rx="6" fill="#D1FAE5" /><rect x="1580" y="958" width="245" height="6" fill="#D1FAE5" /><line x1="1580" y1="964" x2="1825" y2="964" stroke="#059669" stroke-width="1.4" />
+<text x="1702.5" y="952" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#064E3B">King</text>
+<line x1="1580" y1="974" x2="1825" y2="974" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="1590" y="994" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ possibleMoves(b): List</text>
+<text x="1590" y="1014" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getSymbol(): 'K'</text>
+</g></g>
+</svg>
