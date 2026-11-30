@@ -296,6 +296,7 @@ In Phase 1, we developed the domain rules (piece movement vectors, attack detect
 - **Dev 2 (Abid) & Dev 3 (Sabid) - Peer Reviews & AI Usage Logs:**
   - [ ] Verify that all personal AI logs in `docs/ai-usage/` are up-to-date, detailed, and formatted to qualify for Extra Credit A.
   - [ ] Conduct final round of cross-peer code reviews on PRs entering `dev`.
+  - Dev 2 reviewed the current logs and PR #48 and recorded the audit in `docs/ai-usage/ajv163.md`. Team M4 updates and follow-up reviews remain pending.
 
 🧪 **Verification & Tests for Milestone 4:**
 - **Full Build Verification:** Compile clean from root with zero warnings:
