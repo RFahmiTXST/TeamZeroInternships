@@ -157,14 +157,17 @@ public final class MouseMovementTest {
         check(true, controller.isLegalMoveForSelected(c1), "Queenside castle is hinted");
         check(false, whiteRook.hasMoved(), "Hint preserves rook rights");
         click(panel, c1);
+        check(true, panel.getSquarePanel(d1).isCastlingRook(), "Queenside castling highlights rook destination");
         check(whiteKing, panel.getSquarePanel(c1).getPiece(), "Castle click moves king");
         check(whiteRook, panel.getSquarePanel(d1).getPiece(), "Castle click moves rook");
         check(null, board.getPiece(a1), "Castle vacates rook corner");
         drag(panel, e8, g8);
         check(blackKing, board.getPiece(g8), "Castle drag moves black king");
         check(blackRook, panel.getSquarePanel(f8).getPiece(), "Castle drag refreshes black rook");
+        check(true, panel.getSquarePanel(f8).isCastlingRook(), "Kingside castling highlights rook destination");
         check(2, controller.getHistory().size(), "Each castle adds one entry");
         check(true, controller.undoLastMove(), "Undo kingside castle");
+        check(false, panel.getSquarePanel(f8).isCastlingRook(), "Undo clears rook destination highlight");
         check(blackRook, board.getPiece(h8), "Undo restores rook square");
         check(false, blackRook.hasMoved(), "Undo restores rook rights");
         check(false, blackKing.hasMoved(), "Undo restores king rights");

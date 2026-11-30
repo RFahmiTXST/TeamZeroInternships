@@ -384,6 +384,9 @@ public final class Dev1M3Test {
 
                 BoardPanel panel = new BoardPanel(promoBoard);
                 GUIController controller = new GUIController(promoBoard, panel);
+                controller.setPromotionChooser(color -> {
+                    throw new AssertionError("AI promotion must not display the human promotion selector");
+                });
                 controller.setAiEngine(new MinimaxAI(AIDifficulty.INTERMEDIATE, new Random(7L)));
                 ref.set(controller);
                 panelRef.set(panel);
@@ -417,6 +420,8 @@ public final class Dev1M3Test {
                 TestUtils.assertEquals("A8", promoEntry.to(), "Promotion history records A8");
                 TestUtils.assertEquals(true, promoEntry.givesCheck(),
                         "Promotion history marks check from newly promoted Queen");
+                TestUtils.assertEquals('Q', promoEntry.promotion(), "AI promotion choice is recorded");
+                TestUtils.assertEquals("a8=Q+", promoEntry.notation(), "AI promotion and check appear in notation");
 
                 // Rejected undo when source A7 is externally occupied must leave A8 Queen intact
                 Piece blocker = new Rook(Color.BLACK, pos("A7"));
@@ -494,6 +499,8 @@ public final class Dev1M3Test {
                         "Captured White Rook recorded");
                 TestUtils.assertEquals(2, controller.getHistory().size(),
                         "Human and AI underpromotion both recorded in history");
+                TestUtils.assertEquals('N', controller.getHistory().get(1).promotion(),
+                        "AI underpromotion choice is recorded");
 
                 TestUtils.assertEquals(true, controller.undoLastMove(),
                         "Vs-AI undo reverts AI underpromotion and human move");

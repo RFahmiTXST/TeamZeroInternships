@@ -52,6 +52,11 @@ public class TestRunner {
         test.gui.Dev1M1Test.main(args);
         test.gui.MoveHintTest.main(args);
         test.gui.CheckHighlightTest.main(args);
+        try {
+            test.gui.PromotionTest.main(args);
+        } catch (Exception exception) {
+            throw new IllegalStateException("Promotion tests failed", exception);
+        }
         test.gui.CaptureAndTurnTest.main(args);
         test.gui.MouseMovementTest.main(args);
         test.gui.HistoryPanelTest.main(args);

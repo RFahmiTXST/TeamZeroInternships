@@ -258,9 +258,9 @@ In Phase 1, we developed the domain rules (piece movement vectors, attack detect
     - `AITask`: Executes search asynchronously on a background worker thread (`SwingWorker`), preventing UI hangs.
   - [x] Integrate AI game controls: menu option to play vs Computer with selectable difficulty (*Novice*, *Intermediate*, *Advanced*).
 - **Dev 2 (Abid - Promotion Dialog & Special Move Visuals):**
-  - [ ] Implement `PromotionDialog` (`JDialog`): when a Pawn reaches rank 8 (White) or rank 1 (Black), open a modal dialog displaying Queen, Rook, Bishop, and Knight vector buttons for player selection.
-  - [ ] On piece selection, substitute the promoted piece on the board and update visual icons immediately.
-  - [ ] Animate or highlight the Rook's automatic slide during castling moves.
+  - [x] Implement `PromotionDialog` (`JDialog`): when a Pawn reaches rank 8 (White) or rank 1 (Black), open a modal dialog displaying Queen, Rook, Bishop, and Knight vector buttons for player selection.
+  - [x] On piece selection, substitute the promoted piece on the board and update visual icons immediately.
+  - [x] Animate or highlight the Rook's automatic slide during castling moves.
 - **Dev 3 (Sabid - Castling & En Passant GUI Wiring):**
   - [x] Wire Kingside (`O-O`) and Queenside (`O-O-O`) castling gestures into `BoardMouseHandler`: dragging or clicking King two squares toward a qualifying Rook executes castling (moving King 2 squares and jumping Rook).
   - [x] Wire En Passant capture: moving pawn diagonally behind an opposing double-stepped pawn removes the enemy pawn from the board and updates captured racks.
