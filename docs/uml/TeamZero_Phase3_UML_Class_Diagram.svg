@@ -1,0 +1,1062 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="4900" height="3450" viewBox="0 0 4900 3450">
+  <defs>
+    <filter id="shadow" x="-3%" y="-3%" width="108%" height="108%">
+      <feDropShadow dx="1.5" dy="2.5" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.09" />
+    </filter>
+    <marker id="hollowTriangle" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M1,1 L13,7 L1,13 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.6" />
+    </marker>
+    <marker id="openArrow" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M1.5,1.5 L10.5,6 L1.5,10.5" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="filledDiamond" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="14" markerHeight="10" orient="auto">
+      <path d="M1,6 L7,1.5 L13,6 L7,10.5 Z" fill="#334155" stroke="#334155" stroke-width="1.2" />
+    </marker>
+    <marker id="hollowDiamond" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="14" markerHeight="10" orient="auto">
+      <path d="M1,6 L7,1.5 L13,6 L7,10.5 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="4900" height="3450" fill="#F8FAFC" />
+
+  <rect x="40" y="25" width="4820" height="96" rx="12" fill="#0F172A" />
+  <text x="72" y="65" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#F8FAFC">Team Zero Chess (Phase 3) — Master UML Class Diagram</text>
+  <text x="72" y="98" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#CBD5E1">Full Architecture: Java Swing Presentation Layer  ⇄  EDT Controller Mediator &amp; Async AITask Bridge  ⇄  Decoupled Domain Engine &amp; Minimax AI</text>
+  <rect x="4485" y="44" width="345" height="58" rx="8" fill="#1E293B" stroke="#475569" stroke-width="1.2" />
+  <text x="4658" y="68" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#38BDF8">CS 3354 — Phase 3 Milestone 4</text>
+  <text x="4658" y="90" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#E2E8F0">46 Top-Level Files • All 10 Packages</text>
+
+  <rect x="42" y="195" width="1465" height="2305" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.2" stroke-dasharray="10,6" />
+<rect x="42" y="195" width="523.5999999999999" height="32" rx="8" fill="#3B82F6" />
+<text x="56" y="216" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">PRESENTATION LAYER (Java Swing GUI &amp; Console UI)</text>
+<text x="579.5999999999999" y="216" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8">Depends only on Controller Mediator &amp; Model Read APIs</text>
+  <rect x="52" y="232" width="305" height="368" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.2" stroke-dasharray="10,6" />
+<rect x="52" y="232" width="220" height="32" rx="8" fill="#3B82F6" />
+<text x="66" y="253" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">root &amp; ui</text>
+  <rect x="368" y="232" width="875" height="745" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.2" stroke-dasharray="10,6" />
+<rect x="368" y="232" width="452.2" height="32" rx="8" fill="#3B82F6" />
+<text x="382" y="253" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">gui (Frames, Sidebars &amp; Event Presenters)</text>
+  <rect x="52" y="1002" width="1330" height="645" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.2" stroke-dasharray="10,6" />
+<rect x="52" y="1002" width="472.59999999999997" height="32" rx="8" fill="#3B82F6" />
+<text x="66" y="1023" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">gui.board (Grid, Squares, Captures, Themes)</text>
+  <rect x="52" y="1680" width="1330" height="265" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.2" stroke-dasharray="10,6" />
+<rect x="52" y="1680" width="442" height="32" rx="8" fill="#3B82F6" />
+<text x="66" y="1701" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">gui.pieces (Procedural Vector Rendering)</text>
+  <rect x="52" y="1968" width="935" height="515" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.2" stroke-dasharray="10,6" />
+<rect x="52" y="1968" width="513.4" height="32" rx="8" fill="#3B82F6" />
+<text x="66" y="1989" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">gui.dialogs (Modals &amp; Appearance Customization)</text>
+  <rect x="1560" y="195" width="1255" height="2305" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2" stroke-dasharray="10,6" />
+<rect x="1560" y="195" width="462.4" height="32" rx="8" fill="#D97706" />
+<text x="1574" y="216" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">CONTROLLER MEDIATOR / ARCHITECTURAL BRIDGE</text>
+<text x="2036.4" y="216" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#B45309">Strict EDT State Gatekeeper + Async AI Worker + Persistence</text>
+  <rect x="1575" y="348" width="1220" height="1295" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2" stroke-dasharray="10,6" />
+<rect x="1575" y="348" width="605.1999999999999" height="32" rx="8" fill="#D97706" />
+<text x="1589" y="369" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">gui Controller, Listeners, Adapters &amp; AITask (ai.AITask)</text>
+  <rect x="2865" y="195" width="1995" height="3205" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2" stroke-dasharray="10,6" />
+<rect x="2865" y="195" width="646" height="32" rx="8" fill="#10B981" />
+<text x="2879" y="216" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">DOMAIN MODEL &amp; AI ENGINE LAYER (0% AWT / Swing Dependencies)</text>
+<text x="3525" y="216" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#047857">Headless-verified rules, King safety &amp; Alpha-Beta AI</text>
+  <rect x="2878" y="232" width="855" height="495" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2" stroke-dasharray="10,6" />
+<rect x="2878" y="232" width="299.2" height="32" rx="8" fill="#10B981" />
+<text x="2892" y="253" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">board (Grid &amp; Coordinates)</text>
+  <rect x="3755" y="232" width="1065" height="495" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2" stroke-dasharray="10,6" />
+<rect x="3755" y="232" width="442" height="32" rx="8" fill="#10B981" />
+<text x="3769" y="253" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">core &amp; utils (Rules, Moves &amp; CLI Parser)</text>
+  <rect x="2878" y="745" width="1945" height="610" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2" stroke-dasharray="10,6" />
+<rect x="2878" y="745" width="462.4" height="32" rx="8" fill="#10B981" />
+<text x="2892" y="766" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">pieces (Polymorphic Chess Piece Hierarchy)</text>
+  <rect x="2878" y="1372" width="1945" height="765" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2" stroke-dasharray="10,6" />
+<rect x="2878" y="1372" width="544" height="32" rx="8" fill="#10B981" />
+<text x="2892" y="1393" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">ai (Pure Strategy, Alpha-Beta Search &amp; Heuristics)</text>
+  
+  <g id="legend-panel">
+    <rect x="42" y="2525" width="2795" height="875" rx="14" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" />
+    <rect x="42" y="2525" width="2795" height="44" rx="14" fill="#1E293B" />
+    <rect x="42" y="2557" width="2795" height="12" fill="#1E293B" />
+    <text x="70" y="2553" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">UML NOTATION LEGEND &amp; ARCHITECTURAL BRIDGE SPECIFICATION (PHASE 3 — REQ. 2)</text>
+
+    <text x="74" y="2607" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Standard UML 2.5 Relationship Connectors &amp; Access Specifiers</text>
+
+    <path d="M74,2643 L197,2643" stroke="#047857" stroke-width="2" marker-end="url(#hollowTriangle)" />
+    <text x="217" y="2648" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B"><tspan font-weight="700">Inheritance / Generalization (--|&gt;):</tspan> Subclass extends superclass (e.g., Pawn..King --|&gt; Piece, ChessFrame --|&gt; JFrame).</text>
+
+    <path d="M74,2683 L197,2683" stroke="#047857" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#hollowTriangle)" />
+    <text x="217" y="2688" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B"><tspan font-weight="700">Realization (..|&gt;):</tspan> Class implements interface contract (e.g., MinimaxAI, RandomAI ..|&gt; ChessAI).</text>
+
+    <path d="M74,2723 L197,2723" stroke="#B45309" stroke-width="2" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
+    <text x="217" y="2728" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B"><tspan font-weight="700">Composition (*--):</tspan> Strong lifecycle ownership (Board 1 *-- 64 Position &amp; 0..32 Piece; ChessFrame 1 *-- 1 GUIController).</text>
+
+    <path d="M74,2763 L197,2763" stroke="#2563EB" stroke-width="2" marker-start="url(#hollowDiamond)" marker-end="url(#openArrow)" />
+    <text x="217" y="2768" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B"><tspan font-weight="700">Aggregation (o--):</tspan> Shared structural container (BoardPanel 1 o-- 64 SquarePanel; Player 1 o-- 0..16 Piece).</text>
+
+    <path d="M74,2803 L197,2803" stroke="#B45309" stroke-width="2" marker-end="url(#openArrow)" />
+    <text x="217" y="2808" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B"><tspan font-weight="700">Association (--&gt;):</tspan> Structural field reference with multiplicity (GUIController 1 --&gt; 1 Board; Game 1 --&gt; 2 Player).</text>
+
+    <path d="M74,2843 L197,2843" stroke="#047857" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+    <text x="217" y="2848" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B"><tspan font-weight="700">Dependency (..&gt;):</tspan> Method-level invocation / parameter use (Board ..&gt; AttackDetector; GuiCastle ..&gt; SpecialMoveHandler).</text>
+
+    <rect x="74" y="2880" width="1300" height="125" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+    <text x="94" y="2907" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Access Specifiers &amp; Stereotypes</text>
+    <text x="94" y="2933" font-family="Consolas, monospace" font-size="13" fill="#1E293B">+ public    - private    # protected    ~ package-private</text>
+    <text x="94" y="2959" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#334155">Italic class header = Abstract class (Piece)   |   Underlined utility = Static helper class (AttackDetector, Utils, PieceIconManager, GameFileService, DialogHelper)</text>
+    <text x="94" y="2983" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#334155">«record» = Java 17 immutable data carrier (UndoEntry, HistoryEntry, GameState, GuiCastle, ScoredMove)   |   «enumeration» = Finite typed constant set</text>
+
+    <rect x="74" y="3030" width="1300" height="335" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" />
+    <text x="94" y="3060" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#92400E">Package Coverage Inventory (46 Top-Level Production Files / 59 Compiled Classes)</text>
+    <text x="94" y="3092" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">pieces (8):</tspan> Piece, Pawn, Rook, Knight, Bishop, Queen, King, Color</text>
+    <text x="94" y="3120" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">board (2):</tspan> Board, Position    |    <tspan font-weight="700">core (5):</tspan> AttackDetector, Game, Move, Player, SpecialMoveHandler    |    <tspan font-weight="700">utils (1):</tspan> Utils</text>
+    <text x="94" y="3148" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">ai (7 + 2 nested):</tspan> ChessAI, MinimaxAI (+ScoredMove, SearchAbortedException), RandomAI, EvaluationEngine, AITask, AIDifficulty, GameMode</text>
+    <text x="94" y="3176" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">gui (10 + 9 nested):</tspan> GUIController (+4 Listeners, GameOutcome, UndoEntry), ChessFrame, BoardMouseHandler, CheckmateHandler (+EndgameDialog),</text>
+    <text x="110" y="3202" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">KingCaptureHandler (+WinnerDialog), GameMenuActions, GameFileService (+GameState), HistoryPanel, HistoryEntry, GuiCastle</text>
+    <text x="94" y="3230" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">gui.board (5):</tspan> BoardPanel, SquarePanel, CapturedPiecesPanel, BoardTheme, BoardSize</text>
+    <text x="94" y="3258" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">gui.pieces (3):</tspan> PieceIconManager, PieceView, PieceStyle    |    <tspan font-weight="700">gui.dialogs (3 + 2 nested):</tspan> SettingsDialog (+2), PromotionDialog, DialogHelper</text>
+    <text x="94" y="3286" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">ui (1) &amp; root (1):</tspan> ConsoleUI, Main</text>
+
+    <!-- Architectural Bridge Diagram inside legend -->
+    <rect x="1410" y="2595" width="1395" height="770" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+    <text x="1438" y="2629" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Architectural Bridge: Presentation Layer &lt;--&gt; Controller Mediator &lt;--&gt; Domain Engine</text>
+
+    <rect x="1440" y="2658" width="380" height="190" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" />
+    <text x="1630" y="2686" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">1. PRESENTATION (Swing)</text>
+    <text x="1458" y="2714" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• ChessFrame, BoardPanel, SquarePanel</text>
+    <text x="1458" y="2738" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• HistoryPanel, CapturedPiecesPanel</text>
+    <text x="1458" y="2762" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• PromotionDialog, SettingsDialog</text>
+    <text x="1458" y="2786" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• PieceIconManager (Java2D vectors)</text>
+    <text x="1458" y="2818" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-style="italic" fill="#1D4ED8">Zero chess rule computation; renders state</text>
+    <text x="1458" y="2836" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-style="italic" fill="#1D4ED8">via Observer callbacks strictly on EDT.</text>
+
+    <rect x="1905" y="2658" width="420" height="190" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" />
+    <text x="2115" y="2686" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#78350F">2. CONTROLLER MEDIATOR</text>
+    <text x="1925" y="2714" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• GUIController (EDT-strict gateway)</text>
+    <text x="1925" y="2738" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• BoardMouseHandler &amp; GuiCastle adapter</text>
+    <text x="1925" y="2762" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• UndoEntry stack (Memento rollback)</text>
+    <text x="1925" y="2786" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• AITask (SwingWorker off-EDT AI)</text>
+    <text x="1925" y="2818" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-style="italic" fill="#B45309">Translates clicks/drags, queries legality,</text>
+    <text x="1925" y="2836" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-style="italic" fill="#B45309">orchestrates AI &amp; notifies Listeners.</text>
+
+    <rect x="2405" y="2658" width="365" height="190" rx="8" fill="#D1FAE5" stroke="#059669" stroke-width="1.8" />
+    <text x="2587" y="2686" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">3. DOMAIN ENGINE</text>
+    <text x="2425" y="2714" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• Board, Position, Piece subclasses</text>
+    <text x="2425" y="2738" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• AttackDetector &amp; King safety sim</text>
+    <text x="2425" y="2762" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• SpecialMoveHandler (O-O / Promo)</text>
+    <text x="2425" y="2786" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• MinimaxAI + EvaluationEngine</text>
+    <text x="2425" y="2818" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-style="italic" fill="#047857">0% AWT/Swing imports. 100% testable</text>
+    <text x="2425" y="2836" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-style="italic" fill="#047857">under -Djava.awt.headless=true.</text>
+
+    <path d="M1820,2728 L1905,2728" stroke="#0F172A" stroke-width="2.2" marker-end="url(#openArrow)" />
+    <path d="M1905,2778 L1820,2778" stroke="#2563EB" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#openArrow)" />
+    <path d="M2325,2728 L2405,2728" stroke="#059669" stroke-width="2.2" marker-end="url(#openArrow)" />
+    <path d="M2405,2778 L2325,2778" stroke="#D97706" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#openArrow)" />
+
+    <text x="1440" y="2894" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">Design Patterns Applied Across the Architecture</text>
+    <text x="1440" y="2924" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">Observer:</tspan> StatusListener, CaptureListener, HistoryListener, and GameEndListener decouple frame/panel updates from moves.</text>
+    <text x="1440" y="2952" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">Strategy:</tspan> ChessAI (MinimaxAI / RandomAI) and Piece polymorphic possibleMoves(Board) isolate movement &amp; AI decision policies.</text>
+    <text x="1440" y="2980" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">Memento / Command Undo:</tspan> UndoEntry captures pre-move piece, flag, capture, promotion, and GuiCastle state for lossless rollback.</text>
+    <text x="1440" y="3008" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">Mediator &amp; Adapter:</tspan> GUIController mediates clicks/drags, AI turns, promotion modals, and File I/O without leaking Swing into domain.</text>
+    <text x="1440" y="3036" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">Asynchronous Worker (Concurrency):</tspan> AITask clones Board via MinimaxAI.copyBoard() on EDT, searches off-EDT, guards session IDs.</text>
+
+    <rect x="1440" y="3068" width="1330" height="255" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <text x="1465" y="3100" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">End-to-End Move Execution &amp; AI Turn Sequence Through the Bridge</text>
+    <text x="1465" y="3132" font-family="Consolas, monospace" font-size="12.5" fill="#1E293B">1. User click/drag -&gt; BoardMouseHandler -&gt; GUIController.clickSquare() / movePiece() [EDT]</text>
+    <text x="1465" y="3162" font-family="Consolas, monospace" font-size="12.5" fill="#1E293B">2. GUIController queries Board.getLegalMoves() (wouldExposeKing -&gt; AttackDetector) + GuiCastle / En Passant</text>
+    <text x="1465" y="3192" font-family="Consolas, monospace" font-size="12.5" fill="#1E293B">3. On Pawn promotion: human prompts PromotionDialog.choose(); AI uses Move.getPromotionPiece()</text>
+    <text x="1465" y="3222" font-family="Consolas, monospace" font-size="12.5" fill="#1E293B">4. Model updates Board -&gt; pushes UndoEntry -&gt; BoardPanel.updateFromBoard() -&gt; History/Capture/Status Listeners</text>
+    <text x="1465" y="3252" font-family="Consolas, monospace" font-size="12.5" fill="#1E293B">5. determineOutcome() evaluates Board.isCheckmate() / isStalemate() -&gt; CheckmateHandler modal if terminal</text>
+    <text x="1465" y="3282" font-family="Consolas, monospace" font-size="12.5" fill="#1E293B">6. If GameMode.isAiTurn(currentTurn): scheduleAiTurnIfNeeded() launches AITask(MinimaxAI.copyBoard(board))</text>
+  </g>
+
+  
+  <g id="right-footer-notes">
+    <rect x="2878" y="2180" width="1945" height="1200" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8" />
+    <rect x="2878" y="2180" width="1945" height="44" rx="12" fill="#047857" />
+    <rect x="2878" y="2212" width="1945" height="12" fill="#047857" />
+    <text x="2908" y="2208" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">KEY DOMAIN INVARIANTS, AI ENGINE &amp; ARCHITECTURAL VERIFICATION SUMMARY</text>
+
+    <text x="2908" y="2262" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#064E3B">1. Rule Enforcement &amp; King Safety Simulation (board &amp; core)</text>
+    <text x="2908" y="2294" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B">• <tspan font-weight="700">Legal Move Filtering (Board.getLegalMoves):</tspan> Computes pseudo-legal moves via polymorphic Piece.possibleMoves(Board), rejects opponent</text>
+    <text x="2925" y="2319" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B">King captures, and filters out every candidate exposing the friendly King via Board.wouldExposeKing().</text>
+    <text x="2908" y="2352" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B">• <tspan font-weight="700">Atomic Hypothetical Simulation:</tspan> wouldExposeKing() runs an in-place trial move checked against AttackDetector.isSquareAttacked()</text>
+    <text x="2925" y="2377" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B">and restores squares, Piece positions, and moved flags inside a finally block without mutating capturedPieces.</text>
+    <text x="2908" y="2410" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B">• <tspan font-weight="700">Special Rules Integration:</tspan> SpecialMoveHandler validates and executes Pawn Promotion (Q/R/B/N) and Castling (O-O / O-O-O), verifying</text>
+    <text x="2925" y="2435" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B">unmoved King/Rook, clear path, and AttackDetector safety on origin, transit, and landing squares. En passant uses GUIController history + King-safety probe.</text>
+    <text x="2908" y="2468" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B">• <tspan font-weight="700">Checkmate &amp; Stalemate (Board.isCheckmate / isStalemate):</tspan> Combined in GUIController.determineOutcome() with special-move replies before locking game state.</text>
+
+    <line x1="2908" y1="2498" x2="4780" y2="2498" stroke="#CBD5E1" stroke-width="1.2" />
+
+    <text x="2908" y="2535" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#064E3B">2. Autonomous AI Chess Player Engine (ai package — Extra Credit B)</text>
+    <text x="2908" y="2567" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B">• <tspan font-weight="700">Difficulty Tiers (AIDifficulty):</tspan> NOVICE (1-ply), INTERMEDIATE (2-ply), and ADVANCED (up to 4-ply iterative deepening within 900 ms time budget).</text>
+    <text x="2908" y="2600" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B">• <tspan font-weight="700">Search Optimizations (MinimaxAI):</tspan> Negamax Alpha-Beta pruning, MVV-LVA capture + promotion + PST move ordering, terminal mate-distance scoring,</text>
+    <text x="2925" y="2625" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B">isolated Board deep-copying (copyBoard) so live UI boards are never mutated, and cooperative interruption on task cancellation.</text>
+    <text x="2908" y="2658" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B">• <tspan font-weight="700">Evaluation Heuristic (EvaluationEngine):</tspan> Balanced piece weights (P=100, N=320, B=330, R=500, Q=900, K=20000) + color-mirrored 8x8 PST tables.</text>
+    <text x="2908" y="2691" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B">• <tspan font-weight="700">Thread-Safe GUI Integration (AITask &amp; GUIController):</tspan> Snapshots Board on EDT, executes search on SwingWorker background thread, animates status bar</text>
+    <text x="2925" y="2716" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B">("AI is thinking..." preserving active Check warning), rejects stale session generations on reset/mode change, and validates promoted Undo atomically.</text>
+
+    <line x1="2908" y1="2748" x2="4780" y2="2748" stroke="#CBD5E1" stroke-width="1.2" />
+
+    <text x="2908" y="2785" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#064E3B">3. Persistence, Appearance Customization &amp; Build Verification</text>
+    <text x="2908" y="2817" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B">• <tspan font-weight="700">Versioned Save/Load (GameFileService):</tspan> Serializes Board squares, moved flags, captures, turn, check (+), and promotion (=Q/R/B/N) history to .chess files</text>
+    <text x="2925" y="2842" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B">with strict regex/bounds validation, atomic file move fallback, and clean rollback on malformed input.</text>
+    <text x="2908" y="2875" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B">• <tspan font-weight="700">Procedural Vector Styling (PieceIconManager):</tspan> Renders resolution-independent Java2D icons across 3 styles (Classic, Minimalist, High-Contrast)</text>
+    <text x="2925" y="2900" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B">and 4 board themes (Classic Wood, Modern Gray, Slate Blue, Forest Green) across Small (480px), Medium (640px), and Large (800px) presets.</text>
+
+    <rect x="2908" y="2938" width="1880" height="190" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.3" />
+    <text x="2930" y="2970" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#064E3B">Phase 3 Verified Quality Gate Summary (dev @ 7626816)</text>
+    <text x="2930" y="3002" font-family="Consolas, monospace" font-size="13" fill="#1E293B">• Compilation       : javac --release 17 -Xlint:all  -&gt;  0 errors, 0 new warnings</text>
+    <text x="2930" y="3030" font-family="Consolas, monospace" font-size="13" fill="#1E293B">• Strict Javadoc    : javadoc -private -Xdoclint:all -Werror (all 46 src files) -&gt; 0 warnings, 0 errors</text>
+    <text x="2930" y="3058" font-family="Consolas, monospace" font-size="13" fill="#1E293B">• Central TestRunner: 1,685 assertions (headless) / 1,770 assertions (desktop) -&gt; 0 failed</text>
+    <text x="2930" y="3086" font-family="Consolas, monospace" font-size="13" fill="#1E293B">• Standalone QA     : Castling QA (3,095), AI Stress (100 plies / 1,005), Endgame (47+55), Sabid M4 (172), M1 (54+34) -&gt; PASS</text>
+    <text x="2930" y="3114" font-family="Consolas, monospace" font-size="13" fill="#1E293B">• Domain Decoupling : 0 AWT/Swing imports in board, pieces, core, utils, and pure ai classes</text>
+
+    <text x="2908" y="3168" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#064E3B">Multiplicity Key</text>
+    <text x="2908" y="3198" font-family="Consolas, monospace" font-size="13" fill="#1E293B">1      Exact single instance            0..1   Optional single instance (e.g., active AITask, SettingsDialog)</text>
+    <text x="2908" y="3226" font-family="Consolas, monospace" font-size="13" fill="#1E293B">2      Pair of Player objects           64     Fixed 8x8 grid of Position / SquarePanel instances</text>
+    <text x="2908" y="3254" font-family="Consolas, monospace" font-size="13" fill="#1E293B">0..16  Pieces assigned to one Player    0..32  Active &amp; captured pieces owned by Board</text>
+    <text x="2908" y="3282" font-family="Consolas, monospace" font-size="13" fill="#1E293B">0..*   Zero or more elements (UndoEntry, HistoryEntry, Listener observers, ScoredMove candidates)</text>
+    <text x="2908" y="3348" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#475569">Authored for CS 3354 Phase 3 Milestone 4 (Team Zero — Rayed Fahmi, Dev 1 / Architecture Lead) • Vector SVG &amp; 300+ DPI PNG</text>
+  </g>
+
+
+  <g id="uml-edges">
+    <path d="M3603,1105 L3603,1058" fill="none" stroke="#047857" stroke-width="1.8" marker-end="url(#hollowTriangle)" />
+<g transform="translate(3641,1082)"><rect x="-28.8" y="-8.5" width="57.6" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">extends</text></g>
+    <path d="M3065,1150 L3065,1105 L3603,1105" fill="none" stroke="#047857" stroke-width="1.8" />
+    <path d="M3412,1150 L3412,1105 L3603,1105" fill="none" stroke="#047857" stroke-width="1.8" />
+    <path d="M3727,1150 L3727,1105 L3603,1105" fill="none" stroke="#047857" stroke-width="1.8" />
+    <path d="M4042,1150 L4042,1105 L3603,1105" fill="none" stroke="#047857" stroke-width="1.8" />
+    <path d="M4357,1150 L4357,1105 L3603,1105" fill="none" stroke="#047857" stroke-width="1.8" />
+    <path d="M4672,1150 L4672,1105 L3603,1105" fill="none" stroke="#047857" stroke-width="1.8" />
+    <path d="M792,310 L1260,310 L1260,284 L1290,289" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#hollowTriangle)" />
+    <path d="M1220,358 L1290,374" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#hollowTriangle)" />
+    <path d="M1285,1058 L1370,1061 L1370,398 L1369,408" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#hollowTriangle)" />
+    <path d="M468,1055 L485,1058 L485,995 L1390,995 L1390,398 L1392,408" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#hollowTriangle)" />
+    <path d="M851,1030 L851,978 L1410,978 L1410,398 L1416,408" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#hollowTriangle)" />
+    <path d="M1758,375 L1757,340 L1722,340 L1723,323" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#hollowTriangle)" />
+    <path d="M2602,375 L2601,340 L2625,340 L2625,323" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#hollowTriangle)" />
+    <path d="M955,2042 L1435,2044 L1435,483 L1404,493" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#hollowTriangle)" />
+    <path d="M508,2049 L528,2053 L528,1982 L1455,1982 L1455,454 L1465,459" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#hollowTriangle)" />
+    <path d="M3536,1530 L3535,1496" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#hollowTriangle)" />
+<g transform="translate(3536,1513)"><rect x="-39" y="-8.5" width="78" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">implements</text></g>
+    <path d="M3295,1761 L3317,1752 L3317,1450 L3340,1457" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#hollowTriangle)" />
+<g transform="translate(3317,1580)"><rect x="-39" y="-8.5" width="78" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">implements</text></g>
+    <path d="M3915,1656 L3960,1616" fill="none" stroke="#047857" stroke-width="1.8" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(3931,1644)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(3942,1604)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(3938,1636)"><rect x="-35.599999999999994" y="-8.5" width="71.19999999999999" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">evaluates</text></g>
+    <path d="M3340,1608 L3295,1471" fill="none" stroke="#047857" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(3324,1596)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(3315,1459)"><rect x="-18.6" y="-8.5" width="37.2" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">0..1</text></g>
+    <path d="M3478,1810 L3480,1834" fill="none" stroke="#047857" stroke-width="1.8" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(3464,1824)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(3458,1820)"><rect x="-18.6" y="-8.5" width="37.2" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">0..*</text></g>
+    <path d="M3789,1810 L3794,1834" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+<g transform="translate(3792,1822)"><rect x="-25.4" y="-8.5" width="50.8" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">throws</text></g>
+    <path d="M3197,650 L3197,740 L3505,740 L3503,780" fill="none" stroke="#047857" stroke-width="1.8" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(3183,664)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(3475,766)"><rect x="-22" y="-8.5" width="44" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">0..32</text></g>
+<g transform="translate(3326,740)"><rect x="-73" y="-8.5" width="146" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">owns grid &amp; captures</text></g>
+    <path d="M3385,357 L3420,339" fill="none" stroke="#047857" stroke-width="1.8" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(3401,345)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(3402,327)"><rect x="-11.8" y="-8.5" width="23.6" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">64</text></g>
+    <path d="M3340,891 L3130,857" fill="none" stroke="#047857" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(3326,879)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(3146,845)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">1</text></g>
+    <path d="M3603,780 L3602,710 L3602,475 L3600,475" fill="none" stroke="#047857" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(3617,768)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(3614,489)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">1</text></g>
+    <path d="M3286,265 L3286,174 L4515,174 L4515,265" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+<g transform="translate(3901,174)"><rect x="-103.6" y="-8.5" width="207.2" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">isCheck / wouldExposeKing ..&gt;</text></g>
+    <path d="M3820,547 L3800,538 L3800,455 L3400,455 L3385,477" fill="none" stroke="#047857" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(3804,535)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(3401,465)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">1</text></g>
+    <path d="M3820,612 L3765,589" fill="none" stroke="#047857" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(3806,600)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(3781,577)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">2</text></g>
+    <path d="M3610,660 L3750,780" fill="none" stroke="#047857" stroke-width="1.8" marker-start="url(#hollowDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(3624,674)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(3774,766)"><rect x="-22" y="-8.5" width="44" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">0..16</text></g>
+    <path d="M3696,503 L3696,380 L3785,370" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+<g transform="translate(3696,397)"><rect x="-28.8" y="-8.5" width="57.6" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">applies</text></g>
+    <path d="M4235,487 L4195,412" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+<g transform="translate(4215,450)"><rect x="-35.599999999999994" y="-8.5" width="71.19999999999999" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">validates</text></g>
+    <path d="M4683,445 L4683,421" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+<g transform="translate(4683,433)"><rect x="-49.199999999999996" y="-8.5" width="98.39999999999999" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">transit check</text></g>
+    <path d="M4347,590 L4212,520 L4134,475" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+<g transform="translate(4240,534)"><rect x="-25.4" y="-8.5" width="50.8" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">parses</text></g>
+    <path d="M439,602 L439,635 L225,635 L228,1030" fill="none" stroke="#2563EB" stroke-width="1.8" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(453,616)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">1</text></g>
+<g transform="translate(242,1016)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">1</text></g>
+    <path d="M792,383 L830,358" fill="none" stroke="#2563EB" stroke-width="1.8" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(808,371)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">1</text></g>
+<g transform="translate(814,346)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">1</text></g>
+    <path d="M759,602 L759,995 L1085,995 L1087,1030" fill="none" stroke="#2563EB" stroke-width="1.8" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(773,616)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">1</text></g>
+<g transform="translate(1101,1016)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">1</text></g>
+    <path d="M468,1172 L500,1179" fill="none" stroke="#2563EB" stroke-width="1.8" marker-start="url(#hollowDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(484,1160)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">1</text></g>
+<g transform="translate(482,1167)"><rect x="-11.8" y="-8.5" width="23.6" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">64</text></g>
+<g transform="translate(484,1176)"><rect x="-45.8" y="-8.5" width="91.6" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">grid squares</text></g>
+    <path d="M468,1282 L482,1343 L482,1515 L905,1515 L905,1340 L925,1302" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(482,1272)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">1</text></g>
+<g transform="translate(939,1292)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">1</text></g>
+    <path d="M408,1345 L408,1565 L925,1565" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(422,1335)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">1</text></g>
+<g transform="translate(939,1555)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">1</text></g>
+<g transform="translate(557,1565)"><rect x="-42.4" y="-8.5" width="84.8" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">size preset</text></g>
+    <path d="M578,1362 L578,1665 L340,1665 L341,1715" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+<g transform="translate(578,1658)"><rect x="-49.199999999999996" y="-8.5" width="98.39999999999999" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">renders icons</text></g>
+    <path d="M464,1941 L464,1958 L1095,1958 L1096,1871" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(478,1955)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">1</text></g>
+<g transform="translate(1112,1885)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">1</text></g>
+    <path d="M540,1794 L508,1828" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+    <path d="M382,486 L358,485 L358,1972 L250,1972 L253,2005" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(366,500)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">1</text></g>
+<g transform="translate(271,1991)"><rect x="-18.6" y="-8.5" width="37.2" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">0..1</text></g>
+<g transform="translate(358,1690)"><rect x="-22" y="-8.5" width="44" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">opens</text></g>
+    <path d="M222,2320 L222,2344" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(236,2310)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">1</text></g>
+<g transform="translate(236,2334)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">1</text></g>
+    <path d="M508,2388 L545,2405" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+<g transform="translate(527,2397)"><rect x="-28.8" y="-8.5" width="57.6" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">creates</text></g>
+    <path d="M203,443 L203,471" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+<g transform="translate(203,457)"><rect x="-35.599999999999994" y="-8.5" width="71.19999999999999" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">--console</text></g>
+    <path d="M338,357 L382,323" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(360,340)"><rect x="-45.8" y="-8.5" width="91.6" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">launches GUI</text></g>
+    <path d="M792,552 L810,575 L1545,575 L1650,658" fill="none" stroke="#B45309" stroke-width="1.8" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(808,540)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(1632,646)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(1230,575)"><rect x="-56" y="-8.5" width="112" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">owns controller</text></g>
+    <path d="M1650,1080 L1525,1025 L1525,1975 L490,1975 L490,1595 L468,1332" fill="none" stroke="#B45309" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(1664,1070)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(482,1322)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(1229,1975)"><rect x="-66.19999999999999" y="-8.5" width="132.39999999999998" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">syncs view &amp; hints</text></g>
+    <path d="M1744,615 L1758,585" fill="none" stroke="#B45309" stroke-width="1.8" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(1758,601)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(1772,599)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+    <path d="M2165,615 L2165,590 L2385,590 L2384,583" fill="none" stroke="#B45309" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(2179,601)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(2404,597)"><rect x="-18.6" y="-8.5" width="37.2" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">0..1</text></g>
+<g transform="translate(2266,590)"><rect x="-45.8" y="-8.5" width="91.6" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">spawns async</text></g>
+    <path d="M2775,469 L2825,455 L2825,1385 L3535,1385 L3535,1410" fill="none" stroke="#047857" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(2791,457)"><rect x="-18.6" y="-8.5" width="37.2" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">0..*</text></g>
+<g transform="translate(3519,1396)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(2825,1262)"><rect x="-59.4" y="-8.5" width="118.8" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">executes off-EDT</text></g>
+    <path d="M2235,651 L2280,658" fill="none" stroke="#B45309" stroke-width="1.8" marker-start="url(#hollowDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(2249,641)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(2258,648)"><rect x="-18.6" y="-8.5" width="37.2" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">0..*</text></g>
+    <path d="M2235,744 L2280,764" fill="none" stroke="#B45309" stroke-width="1.8" marker-start="url(#hollowDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(2249,734)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(2258,754)"><rect x="-18.6" y="-8.5" width="37.2" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">0..*</text></g>
+    <path d="M2235,837 L2280,870" fill="none" stroke="#B45309" stroke-width="1.8" marker-start="url(#hollowDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(2249,827)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(2258,860)"><rect x="-18.6" y="-8.5" width="37.2" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">0..*</text></g>
+    <path d="M2235,937 L2280,976" fill="none" stroke="#B45309" stroke-width="1.8" marker-start="url(#hollowDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(2249,927)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(2258,966)"><rect x="-18.6" y="-8.5" width="37.2" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">0..*</text></g>
+    <path d="M2235,1030 L2280,1082" fill="none" stroke="#B45309" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(2249,1020)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(2294,1072)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+    <path d="M2235,1173 L2280,1215" fill="none" stroke="#B45309" stroke-width="1.8" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(2249,1163)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(2258,1205)"><rect x="-18.6" y="-8.5" width="37.2" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">0..*</text></g>
+<g transform="translate(2258,1194)"><rect x="-49.199999999999996" y="-8.5" width="98.39999999999999" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Memento stack</text></g>
+    <path d="M1744,1331 L1746,1410" fill="none" stroke="#B45309" stroke-width="1.8" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(1758,1345)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(1766,1396)"><rect x="-18.6" y="-8.5" width="37.2" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">0..*</text></g>
+    <path d="M2030,615 L2103,548" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+<g transform="translate(2067,582)"><rect x="-59.4" y="-8.5" width="118.8" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">castling adapter</text></g>
+    <path d="M1650,1224 L1500,1205 L1500,2058 L955,2063" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+<g transform="translate(1500,1828)"><rect x="-56" y="-8.5" width="112" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">prompts Q/R/B/N</text></g>
+    <path d="M792,707 L1540,710 L1650,715" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(1221,709)"><rect x="-59.4" y="-8.5" width="118.8" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">observes GameEnd</text></g>
+    <path d="M1220,587 L1475,548 L1475,645 L1650,644" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#openArrow)" />
+    <path d="M1220,622 L1470,575 L1470,1660 L2250,1660 L2265,1618" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+<g transform="translate(1470,1403)"><rect x="-42.4" y="-8.5" width="84.8" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">save / load</text></g>
+    <path d="M2499,1514 L2500,1471" fill="none" stroke="#B45309" stroke-width="1.8" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(2513,1504)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(2514,1461)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+    <path d="M1884,615 L1884,170 L3137,170 L3138,265" fill="none" stroke="#B45309" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(1898,601)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(3152,251)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(2336,170)"><rect x="-110.39999999999999" y="-8.5" width="220.79999999999998" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">BRIDGE: mutates &amp; queries Board</text></g>
+    <path d="M2235,1288 L2845,1265 L2845,1470 L2890,1471" fill="none" stroke="#B45309" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(2249,1278)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(2904,1461)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+    <path d="M2235,1302 L2815,1280 L2815,1630 L2890,1629" fill="none" stroke="#B45309" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(2249,1292)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(2904,1619)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+    <path d="M2188,1331 L2188,1685 L2795,1685 L2795,2150 L3627,2150 L3628,1810" fill="none" stroke="#B45309" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(2202,1321)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(3642,1800)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(2795,2023)"><rect x="-103.6" y="-8.5" width="207.2" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">holds active ChessAI strategy</text></g>
+    <path d="M2162,375 L2161,146 L4862,146 L4862,470 L4795,506" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+<g transform="translate(3597,146)"><rect x="-76.39999999999999" y="-8.5" width="152.79999999999998" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">delegates O-O / O-O-O</text></g>
+    <path d="M203,663 L203,620 L24,620 L24,2480 L4002,2480 L4002,700 L4003,678" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+<g transform="translate(190,1550)"><rect x="-83.2" y="-8.5" width="166.4" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Console Mode (headless)</text></g>
+  </g>
+
+  <g id="uml-classes">
+    <g id="cls-JFrame" filter="url(#shadow)"><rect x="1290" y="255" width="175" height="68" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8" /><rect x="1290" y="255" width="175" height="44" rx="6" fill="#F1F5F9" /><rect x="1290" y="293" width="175" height="6" fill="#F1F5F9" /><line x1="1290" y1="299" x2="1465" y2="299" stroke="#94A3B8" stroke-width="1.4" />
+<text x="1377.5" y="271" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#475569">«javax.swing»</text>
+<text x="1377.5" y="289" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#475569">JFrame</text>
+<line x1="1290" y1="309" x2="1465" y2="309" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.65" />
+</g>
+    <g id="cls-JPanel" filter="url(#shadow)"><rect x="1290" y="340" width="175" height="68" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8" /><rect x="1290" y="340" width="175" height="44" rx="6" fill="#F1F5F9" /><rect x="1290" y="378" width="175" height="6" fill="#F1F5F9" /><line x1="1290" y1="384" x2="1465" y2="384" stroke="#94A3B8" stroke-width="1.4" />
+<text x="1377.5" y="356" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#475569">«javax.swing»</text>
+<text x="1377.5" y="374" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#475569">JPanel</text>
+<line x1="1290" y1="394" x2="1465" y2="394" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.65" />
+</g>
+    <g id="cls-JDialog" filter="url(#shadow)"><rect x="1290" y="425" width="175" height="68" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8" /><rect x="1290" y="425" width="175" height="44" rx="6" fill="#F1F5F9" /><rect x="1290" y="463" width="175" height="6" fill="#F1F5F9" /><line x1="1290" y1="469" x2="1465" y2="469" stroke="#94A3B8" stroke-width="1.4" />
+<text x="1377.5" y="441" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#475569">«javax.swing»</text>
+<text x="1377.5" y="459" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#475569">JDialog</text>
+<line x1="1290" y1="479" x2="1465" y2="479" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.65" />
+</g>
+    <g id="cls-Main" filter="url(#shadow)"><rect x="68" y="270" width="270" height="173" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="68" y="270" width="270" height="44" rx="6" fill="#DBEAFE" /><rect x="68" y="308" width="270" height="6" fill="#DBEAFE" /><line x1="68" y1="314" x2="338" y2="314" stroke="#2563EB" stroke-width="1.4" />
+<text x="203" y="286" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#1E3A8A">«entry point»</text>
+<text x="203" y="304" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">Main</text>
+<text x="78" y="331" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">+ CONSOLE_FLAG: String</text>
+<text x="78" y="348.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">+ CONSOLE_SHORT_FLAG: String</text>
+<line x1="68" y1="359" x2="338" y2="359" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="78" y="376" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- Main()</text>
+<text x="78" y="393.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ main(args: String[]): void</text>
+<text x="78" y="411" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ startGuiGame(): void</text>
+<text x="78" y="428.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ startConsoleGame(): void</text>
+</g>
+    <g id="cls-ConsoleUI" filter="url(#shadow)"><rect x="68" y="471" width="270" height="192" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="68" y="471" width="270" height="28" rx="6" fill="#DBEAFE" /><rect x="68" y="493" width="270" height="6" fill="#DBEAFE" /><line x1="68" y1="499" x2="338" y2="499" stroke="#2563EB" stroke-width="1.4" />
+<text x="203" y="490" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">ConsoleUI</text>
+<text x="78" y="516" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- scanner: Scanner</text>
+<line x1="68" y1="526.5" x2="338" y2="526.5" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="78" y="543.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ ConsoleUI(scanner: Scanner)</text>
+<text x="78" y="561" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ showWelcome(): void</text>
+<text x="78" y="578.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ showBoard(board: Board): void</text>
+<text x="78" y="596" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ showTurn(color: Color): void</text>
+<text x="78" y="613.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ promptMove(color: Color): String</text>
+<text x="78" y="631" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ showError(msg: String): void</text>
+<text x="78" y="648.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ showResult(msg: String): void</text>
+</g>
+    <g id="cls-ChessFrame" filter="url(#shadow)"><rect x="382" y="270" width="410" height="332" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="382" y="270" width="410" height="28" rx="6" fill="#DBEAFE" /><rect x="382" y="292" width="410" height="6" fill="#DBEAFE" /><line x1="382" y1="298" x2="792" y2="298" stroke="#2563EB" stroke-width="1.4" />
+<text x="587" y="289" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">ChessFrame</text>
+<text x="392" y="315" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">+ DEFAULT_TITLE: String</text>
+<text x="392" y="332.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">+ MIN_WIDTH: int, MIN_HEIGHT: int</text>
+<text x="392" y="350" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- controller: GUIController</text>
+<text x="392" y="367.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- boardPanel: BoardPanel</text>
+<text x="392" y="385" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- historyPanel: HistoryPanel</text>
+<text x="392" y="402.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- capturedPanel: CapturedPiecesPanel</text>
+<text x="392" y="420" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- statusLabel: JLabel</text>
+<text x="392" y="437.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- undoButton: JButton, settingsButton: JButton</text>
+<text x="392" y="455" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- settingsDialog: SettingsDialog</text>
+<line x1="382" y1="465.5" x2="792" y2="465.5" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="392" y="482.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ ChessFrame(), + ChessFrame(board: Board)</text>
+<text x="392" y="500" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getController(): GUIController</text>
+<text x="392" y="517.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getBoardPanel(): BoardPanel</text>
+<text x="392" y="535" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ setStatusMessage(msg: String): void</text>
+<text x="392" y="552.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ openSettingsDialog(): void</text>
+<text x="392" y="570" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ applyBoardSize(size: BoardSize): void</text>
+<text x="392" y="587.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ dispose(): void</text>
+</g>
+    <g id="cls-CheckmateHandler" filter="url(#shadow)"><rect x="382" y="636" width="410" height="157" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="382" y="636" width="410" height="28" rx="6" fill="#DBEAFE" /><rect x="382" y="658" width="410" height="6" fill="#DBEAFE" /><line x1="382" y1="664" x2="792" y2="664" stroke="#2563EB" stroke-width="1.4" />
+<text x="587" y="655" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">CheckmateHandler</text>
+<text x="392" y="681" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- parent: Component</text>
+<text x="392" y="698.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- dialog: EndgameDialog</text>
+<line x1="382" y1="709" x2="792" y2="709" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="392" y="726" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ CheckmateHandler(parent, controller)</text>
+<text x="392" y="743.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ CheckmateHandler(parent, ctrl, dlg)</text>
+<text x="392" y="761" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ resultMessage(outcome, winner): String</text>
+<text x="392" y="778.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- onGameEnded(outcome, winner): void</text>
+</g>
+    <g id="cls-EndgameDialog" filter="url(#shadow)"><rect x="382" y="815" width="410" height="86" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="382" y="815" width="410" height="44" rx="6" fill="#DBEAFE" /><rect x="382" y="853" width="410" height="6" fill="#DBEAFE" /><line x1="382" y1="859" x2="792" y2="859" stroke="#2563EB" stroke-width="1.4" />
+<text x="587" y="831" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#1E3A8A">«interface»</text>
+<text x="587" y="849" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">CheckmateHandler.EndgameDialog</text>
+<line x1="382" y1="869" x2="792" y2="869" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="392" y="886" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ show(parent: Component, msg: String): void</text>
+</g>
+    <g id="cls-HistoryPanel" filter="url(#shadow)"><rect x="830" y="270" width="390" height="175" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="830" y="270" width="390" height="28" rx="6" fill="#DBEAFE" /><rect x="830" y="292" width="390" height="6" fill="#DBEAFE" /><line x1="830" y1="298" x2="1220" y2="298" stroke="#2563EB" stroke-width="1.4" />
+<text x="1025" y="289" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">HistoryPanel</text>
+<text x="840" y="315" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">+ PANEL_WIDTH: int</text>
+<text x="840" y="332.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- model: DefaultTableModel</text>
+<text x="840" y="350" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- table: JTable</text>
+<line x1="830" y1="360.5" x2="1220" y2="360.5" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="840" y="377.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ HistoryPanel()</text>
+<text x="840" y="395" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ setHistory(entries: List&lt;HistoryEntry&gt;): void</text>
+<text x="840" y="412.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- scrollToLatest(): void</text>
+<text x="840" y="430" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getTable(): JTable</text>
+</g>
+    <g id="cls-GameMenuActions" filter="url(#shadow)"><rect x="830" y="473" width="390" height="175" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="830" y="473" width="390" height="28" rx="6" fill="#DBEAFE" /><rect x="830" y="495" width="390" height="6" fill="#DBEAFE" /><line x1="830" y1="501" x2="1220" y2="501" stroke="#2563EB" stroke-width="1.4" />
+<text x="1025" y="492" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">GameMenuActions</text>
+<text x="840" y="518" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- frame: ChessFrame</text>
+<text x="840" y="535.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- controller: GUIController</text>
+<line x1="830" y1="546" x2="1220" y2="546" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="840" y="563" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ GameMenuActions(frame, controller)</text>
+<text x="840" y="580.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ createFileMenu(): JMenu</text>
+<text x="840" y="598" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ createNewGameItem(): JMenuItem</text>
+<text x="840" y="615.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ newGame(): void</text>
+<text x="840" y="633" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ saveGame(): void, + loadGame(): void</text>
+</g>
+    <g id="cls-KingCaptureHandler" filter="url(#shadow)"><rect x="830" y="676" width="390" height="192" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="830" y="676" width="390" height="28" rx="6" fill="#DBEAFE" /><rect x="830" y="698" width="390" height="6" fill="#DBEAFE" /><line x1="830" y1="704" x2="1220" y2="704" stroke="#2563EB" stroke-width="1.4" />
+<text x="1025" y="695" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">KingCaptureHandler</text>
+<text x="840" y="721" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- parent: Component</text>
+<text x="840" y="738.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- dialog: WinnerDialog, - onExit: Runnable</text>
+<text x="840" y="756" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- ended: boolean</text>
+<line x1="830" y1="766.5" x2="1220" y2="766.5" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="840" y="783.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ KingCaptureHandler(parent: Component)</text>
+<text x="840" y="801" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ handleCapture(captured: Piece): boolean</text>
+<text x="840" y="818.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ onPieceCaptured(piece, pos): void</text>
+<text x="840" y="836" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ isKingCapture(piece: Piece): boolean</text>
+<text x="840" y="853.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ winnerMessage(winner: Piece): String</text>
+</g>
+    <g id="cls-WinnerDialog" filter="url(#shadow)"><rect x="830" y="890" width="390" height="86" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="830" y="890" width="390" height="44" rx="6" fill="#DBEAFE" /><rect x="830" y="928" width="390" height="6" fill="#DBEAFE" /><line x1="830" y1="934" x2="1220" y2="934" stroke="#2563EB" stroke-width="1.4" />
+<text x="1025" y="906" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#1E3A8A">«interface»</text>
+<text x="1025" y="924" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">KingCaptureHandler.WinnerDialog</text>
+<line x1="830" y1="944" x2="1220" y2="944" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="840" y="961" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ show(parent, msg: String, onExit): void</text>
+</g>
+    <g id="cls-BoardPanel" filter="url(#shadow)"><rect x="68" y="1030" width="400" height="315" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="68" y="1030" width="400" height="28" rx="6" fill="#DBEAFE" /><rect x="68" y="1052" width="400" height="6" fill="#DBEAFE" /><line x1="68" y1="1058" x2="468" y2="1058" stroke="#2563EB" stroke-width="1.4" />
+<text x="268" y="1049" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">BoardPanel</text>
+<text x="78" y="1075" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">+ BOARD_SIZE: int = 8</text>
+<text x="78" y="1092.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- squarePanels: SquarePanel[][]</text>
+<text x="78" y="1110" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- board: Board</text>
+<text x="78" y="1127.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- castleTimer: Timer</text>
+<text x="78" y="1145" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- currentTheme: BoardTheme</text>
+<text x="78" y="1162.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- currentBoardSize: BoardSize</text>
+<line x1="68" y1="1173" x2="468" y2="1173" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="78" y="1190" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ BoardPanel(board: Board)</text>
+<text x="78" y="1207.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ setBoard(board: Board): void</text>
+<text x="78" y="1225" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ updateFromBoard(): void</text>
+<text x="78" y="1242.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ updateSquare(pos: Position): void</text>
+<text x="78" y="1260" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- updateCheckHighlights(): void</text>
+<text x="78" y="1277.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ clearHighlights(): void</text>
+<text x="78" y="1295" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ showMoveHints(targets: List&lt;Position&gt;): void</text>
+<text x="78" y="1312.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ setTheme(theme: BoardTheme): void</text>
+<text x="78" y="1330" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ setBoardSize(size: BoardSize): void</text>
+</g>
+    <g id="cls-SquarePanel" filter="url(#shadow)"><rect x="500" y="1030" width="390" height="332" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="500" y="1030" width="390" height="28" rx="6" fill="#DBEAFE" /><rect x="500" y="1052" width="390" height="6" fill="#DBEAFE" /><line x1="500" y1="1058" x2="890" y2="1058" stroke="#2563EB" stroke-width="1.4" />
+<text x="695" y="1049" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">SquarePanel</text>
+<text x="510" y="1075" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- position: Position</text>
+<text x="510" y="1092.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- lightSquare: boolean</text>
+<text x="510" y="1110" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- currentPiece: Piece</text>
+<text x="510" y="1127.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- selected: boolean, - highlighted: boolean</text>
+<text x="510" y="1145" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- moveHint: boolean, - kingInCheck: boolean</text>
+<text x="510" y="1162.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- castlingRook: boolean</text>
+<text x="510" y="1180" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- lightColor: Color, - darkColor: Color</text>
+<line x1="500" y1="1190.5" x2="890" y2="1190.5" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="510" y="1207.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ SquarePanel(position: Position)</text>
+<text x="510" y="1225" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ setPiece(piece: Piece): void</text>
+<text x="510" y="1242.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ setSelected(b: boolean): void</text>
+<text x="510" y="1260" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ setMoveHint(b: boolean): void</text>
+<text x="510" y="1277.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ setKingInCheck(b: boolean): void</text>
+<text x="510" y="1295" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ setCastlingRook(b: boolean): void</text>
+<text x="510" y="1312.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A"># paintComponent(g: Graphics): void</text>
+<text x="510" y="1330" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A"># paintChildren(g: Graphics): void</text>
+<text x="510" y="1347.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ refreshAppearance(): void</text>
+</g>
+    <g id="cls-CapturedPiecesPanel" filter="url(#shadow)"><rect x="925" y="1030" width="360" height="140" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="925" y="1030" width="360" height="28" rx="6" fill="#DBEAFE" /><rect x="925" y="1052" width="360" height="6" fill="#DBEAFE" /><line x1="925" y1="1058" x2="1285" y2="1058" stroke="#2563EB" stroke-width="1.4" />
+<text x="1105" y="1049" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">CapturedPiecesPanel</text>
+<text x="935" y="1075" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- whiteRack: JPanel, - blackRack: JPanel</text>
+<text x="935" y="1092.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- whiteCount: JLabel, - blackCount: JLabel</text>
+<line x1="925" y1="1103" x2="1285" y2="1103" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="935" y="1120" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ CapturedPiecesPanel()</text>
+<text x="935" y="1137.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ refresh(board: Board): void</text>
+<text x="935" y="1155" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- refreshRack(...): void</text>
+</g>
+    <g id="cls-BoardTheme" filter="url(#shadow)"><rect x="925" y="1198" width="360" height="208" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="925" y="1198" width="360" height="44" rx="6" fill="#DBEAFE" /><rect x="925" y="1236" width="360" height="6" fill="#DBEAFE" /><line x1="925" y1="1242" x2="1285" y2="1242" stroke="#2563EB" stroke-width="1.4" />
+<text x="1105" y="1214" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#1E3A8A">«enumeration»</text>
+<text x="1105" y="1232" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">BoardTheme</text>
+<text x="935" y="1259" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">CLASSIC_WOOD, MODERN_GRAY,</text>
+<text x="935" y="1276.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">SLATE_BLUE, FOREST_GREEN</text>
+<text x="935" y="1294" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- displayName: String</text>
+<text x="935" y="1311.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- lightColor: Color, - darkColor: Color</text>
+<line x1="925" y1="1322" x2="1285" y2="1322" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="935" y="1339" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getDisplayName(): String</text>
+<text x="935" y="1356.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getLightColor(): Color</text>
+<text x="935" y="1374" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getDarkColor(): Color</text>
+<text x="935" y="1391.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ fromDisplayName(s: String): BoardTheme</text>
+</g>
+    <g id="cls-BoardSize" filter="url(#shadow)"><rect x="925" y="1434" width="360" height="156" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="925" y="1434" width="360" height="44" rx="6" fill="#DBEAFE" /><rect x="925" y="1472" width="360" height="6" fill="#DBEAFE" /><line x1="925" y1="1478" x2="1285" y2="1478" stroke="#2563EB" stroke-width="1.4" />
+<text x="1105" y="1450" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#1E3A8A">«enumeration»</text>
+<text x="1105" y="1468" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">BoardSize</text>
+<text x="935" y="1495" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">SMALL(480), MEDIUM(640), LARGE(800)</text>
+<text x="935" y="1512.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- displayName: String, - dimension: int</text>
+<line x1="925" y1="1523" x2="1285" y2="1523" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="935" y="1540" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getDisplayName(): String</text>
+<text x="935" y="1557.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getDimension(): int</text>
+<text x="935" y="1575" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ fromDisplayName(s: String): BoardSize</text>
+</g>
+    <g id="cls-PieceIconManager" filter="url(#shadow)"><rect x="68" y="1715" width="440" height="226" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="68" y="1715" width="440" height="44" rx="6" fill="#DBEAFE" /><rect x="68" y="1753" width="440" height="6" fill="#DBEAFE" /><line x1="68" y1="1759" x2="508" y2="1759" stroke="#2563EB" stroke-width="1.4" />
+<text x="288" y="1731" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#1E3A8A">«utility»</text>
+<text x="288" y="1749" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#1E3A8A">PieceIconManager</text>
+<text x="78" y="1776" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">+ DEFAULT_SIZE: int</text>
+<text x="78" y="1793.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- ICON_CACHE: Map&lt;String, ImageIcon&gt;</text>
+<text x="78" y="1811" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- currentPieceStyle: PieceStyle</text>
+<line x1="68" y1="1821.5" x2="508" y2="1821.5" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="78" y="1838.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getPieceStyle(): PieceStyle</text>
+<text x="78" y="1856" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ setPieceStyle(style: PieceStyle): void</text>
+<text x="78" y="1873.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getPieceIcon(piece: Piece): Icon</text>
+<text x="78" y="1891" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getPieceIcon(color, sym, size, style): Icon</text>
+<text x="78" y="1908.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ renderPieceImage(color, sym, size, style): BufferedImage</text>
+<text x="78" y="1926" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ clearCache(): void</text>
+</g>
+    <g id="cls-PieceView" filter="url(#shadow)"><rect x="540" y="1715" width="350" height="157" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="540" y="1715" width="350" height="28" rx="6" fill="#DBEAFE" /><rect x="540" y="1737" width="350" height="6" fill="#DBEAFE" /><line x1="540" y1="1743" x2="890" y2="1743" stroke="#2563EB" stroke-width="1.4" />
+<text x="715" y="1734" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">PieceView</text>
+<text x="550" y="1760" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- piece: Piece</text>
+<line x1="540" y1="1770.5" x2="890" y2="1770.5" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="550" y="1787.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ PieceView(piece: Piece)</text>
+<text x="550" y="1805" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getPiece(): Piece</text>
+<text x="550" y="1822.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getColor(): Color, + getSymbol(): char</text>
+<text x="550" y="1840" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getDisplayName(): String</text>
+<text x="550" y="1857.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getIcon(): Icon, + getIcon(size: int): Icon</text>
+</g>
+    <g id="cls-PieceStyle" filter="url(#shadow)"><rect x="925" y="1715" width="380" height="156" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="925" y="1715" width="380" height="44" rx="6" fill="#DBEAFE" /><rect x="925" y="1753" width="380" height="6" fill="#DBEAFE" /><line x1="925" y1="1759" x2="1305" y2="1759" stroke="#2563EB" stroke-width="1.4" />
+<text x="1115" y="1731" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#1E3A8A">«enumeration»</text>
+<text x="1115" y="1749" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">PieceStyle</text>
+<text x="935" y="1776" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">CLASSIC_VECTOR, MINIMALIST, HIGH_CONTRAST</text>
+<text x="935" y="1793.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- displayName: String, - description: String</text>
+<line x1="925" y1="1804" x2="1305" y2="1804" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="935" y="1821" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getDisplayName(): String</text>
+<text x="935" y="1838.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getDescription(): String</text>
+<text x="935" y="1856" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ fromDisplayName(s: String): PieceStyle</text>
+</g>
+    <g id="cls-SettingsDialog" filter="url(#shadow)"><rect x="68" y="2005" width="440" height="315" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="68" y="2005" width="440" height="28" rx="6" fill="#DBEAFE" /><rect x="68" y="2027" width="440" height="6" fill="#DBEAFE" /><line x1="68" y1="2033" x2="508" y2="2033" stroke="#2563EB" stroke-width="1.4" />
+<text x="288" y="2024" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">SettingsDialog</text>
+<text x="78" y="2050" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">+ DIALOG_TITLE: String</text>
+<text x="78" y="2067.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- boardPanel: BoardPanel, - ownerWindow: Window</text>
+<text x="78" y="2085" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- themeComboBox: JComboBox&lt;BoardTheme&gt;</text>
+<text x="78" y="2102.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- pieceStyleComboBox: JComboBox&lt;PieceStyle&gt;</text>
+<text x="78" y="2120" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- boardSizeComboBox: JComboBox&lt;BoardSize&gt;</text>
+<text x="78" y="2137.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- applyButton, okButton, cancelButton, resetButton: JButton</text>
+<text x="78" y="2155" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- previewSquares: JPanel[][]</text>
+<line x1="68" y1="2165.5" x2="508" y2="2165.5" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="78" y="2182.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ SettingsDialog(frame: ChessFrame)</text>
+<text x="78" y="2200" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ SettingsDialog(owner, boardPanel, modal)</text>
+<text x="78" y="2217.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- initUI(): void, - updatePreview(): void</text>
+<text x="78" y="2235" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ applySettings(): void</text>
+<text x="78" y="2252.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ resetToDefaults(): void</text>
+<text x="78" y="2270" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getSelectedTheme(): BoardTheme</text>
+<text x="78" y="2287.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getSelectedPieceStyle(): PieceStyle</text>
+<text x="78" y="2305" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getSelectedBoardSize(): BoardSize</text>
+</g>
+    <g id="cls-ThemeCellRenderer" filter="url(#shadow)"><rect x="68" y="2344" width="440" height="87" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="68" y="2344" width="440" height="28" rx="6" fill="#DBEAFE" /><rect x="68" y="2366" width="440" height="6" fill="#DBEAFE" /><line x1="68" y1="2372" x2="508" y2="2372" stroke="#2563EB" stroke-width="1.4" />
+<text x="288" y="2363" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">SettingsDialog.ThemeCellRenderer</text>
+<line x1="68" y1="2382" x2="508" y2="2382" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="78" y="2399" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">~ ThemeCellRenderer()</text>
+<text x="78" y="2416.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getListCellRendererComponent(...): Component</text>
+</g>
+    <g id="cls-ThemeColorSwatch" filter="url(#shadow)"><rect x="545" y="2344" width="380" height="121" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="545" y="2344" width="380" height="44" rx="6" fill="#DBEAFE" /><rect x="545" y="2382" width="380" height="6" fill="#DBEAFE" /><line x1="545" y1="2388" x2="925" y2="2388" stroke="#2563EB" stroke-width="1.4" />
+<text x="735" y="2360" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#1E3A8A">«implements Icon»</text>
+<text x="735" y="2378" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">SettingsDialog.ThemeColorSwatch</text>
+<text x="555" y="2405" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- light: Color, - dark: Color</text>
+<line x1="545" y1="2415.5" x2="925" y2="2415.5" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="555" y="2432.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getIconWidth(): int, + getIconHeight(): int</text>
+<text x="555" y="2450" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ paintIcon(c, g, x, y): void</text>
+</g>
+    <g id="cls-PromotionDialog" filter="url(#shadow)"><rect x="545" y="2005" width="410" height="105" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="545" y="2005" width="410" height="28" rx="6" fill="#DBEAFE" /><rect x="545" y="2027" width="410" height="6" fill="#DBEAFE" /><line x1="545" y1="2033" x2="955" y2="2033" stroke="#2563EB" stroke-width="1.4" />
+<text x="750" y="2024" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">PromotionDialog</text>
+<text x="555" y="2050" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- choice: Character</text>
+<line x1="545" y1="2060.5" x2="955" y2="2060.5" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="555" y="2077.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- PromotionDialog(owner: Window, color: Color)</text>
+<text x="555" y="2095" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ choose(parent: Component, color: Color): Character</text>
+</g>
+    <g id="cls-DialogHelper" filter="url(#shadow)"><rect x="545" y="2134" width="410" height="156" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="545" y="2134" width="410" height="44" rx="6" fill="#DBEAFE" /><rect x="545" y="2172" width="410" height="6" fill="#DBEAFE" /><line x1="545" y1="2178" x2="955" y2="2178" stroke="#2563EB" stroke-width="1.4" />
+<text x="750" y="2150" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#1E3A8A">«utility»</text>
+<text x="750" y="2168" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#1E3A8A">DialogHelper</text>
+<line x1="545" y1="2188" x2="955" y2="2188" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="555" y="2205" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- DialogHelper()</text>
+<text x="555" y="2222.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ showEndgameDialog(parent, msg, onExit): void</text>
+<text x="555" y="2240" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ showConfirmDialog(parent, msg, title): boolean</text>
+<text x="555" y="2257.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ showInfoDialog(parent, msg, title): void</text>
+<text x="555" y="2275" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ showErrorDialog(parent, msg, title): void</text>
+</g>
+    <g id="cls-MouseAdapter" filter="url(#shadow)"><rect x="1620" y="255" width="205" height="68" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8" /><rect x="1620" y="255" width="205" height="44" rx="6" fill="#F1F5F9" /><rect x="1620" y="293" width="205" height="6" fill="#F1F5F9" /><line x1="1620" y1="299" x2="1825" y2="299" stroke="#94A3B8" stroke-width="1.4" />
+<text x="1722.5" y="271" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#475569">«java.awt.event»</text>
+<text x="1722.5" y="289" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#475569">MouseAdapter</text>
+<line x1="1620" y1="309" x2="1825" y2="309" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.65" />
+</g>
+    <g id="cls-SwingWorker" filter="url(#shadow)"><rect x="2500" y="255" width="250" height="68" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8" /><rect x="2500" y="255" width="250" height="44" rx="6" fill="#F1F5F9" /><rect x="2500" y="293" width="250" height="6" fill="#F1F5F9" /><line x1="2500" y1="299" x2="2750" y2="299" stroke="#94A3B8" stroke-width="1.4" />
+<text x="2625" y="271" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#475569">«javax.swing»</text>
+<text x="2625" y="289" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#475569">SwingWorker&lt;Move, Void&gt;</text>
+<line x1="2500" y1="309" x2="2750" y2="309" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.65" />
+</g>
+    <g id="cls-BoardMouseHandler" filter="url(#shadow)"><rect x="1590" y="375" width="335" height="210" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><rect x="1590" y="375" width="335" height="28" rx="6" fill="#FEF3C7" /><rect x="1590" y="397" width="335" height="6" fill="#FEF3C7" /><line x1="1590" y1="403" x2="1925" y2="403" stroke="#D97706" stroke-width="1.4" />
+<text x="1757.5" y="394" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#78350F">BoardMouseHandler</text>
+<text x="1600" y="420" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- controller: GUIController</text>
+<text x="1600" y="437.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- panel: BoardPanel</text>
+<text x="1600" y="455" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- pressed: Point, - origin: Position</text>
+<text x="1600" y="472.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- dragging: boolean, - ghost: JLabel</text>
+<line x1="1590" y1="483" x2="1925" y2="483" stroke="#D97706" stroke-width="1" stroke-opacity="0.65" />
+<text x="1600" y="500" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">~ BoardMouseHandler(controller)</text>
+<text x="1600" y="517.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ mousePressed(e: MouseEvent): void</text>
+<text x="1600" y="535" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ mouseDragged(e: MouseEvent): void</text>
+<text x="1600" y="552.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ mouseReleased(e: MouseEvent): void</text>
+<text x="1600" y="570" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">~ cancel(): void</text>
+</g>
+    <g id="cls-GuiCastle" filter="url(#shadow)"><rect x="1955" y="375" width="295" height="173" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><rect x="1955" y="375" width="295" height="44" rx="6" fill="#FEF3C7" /><rect x="1955" y="413" width="295" height="6" fill="#FEF3C7" /><line x1="1955" y1="419" x2="2250" y2="419" stroke="#D97706" stroke-width="1.4" />
+<text x="2102.5" y="391" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#78350F">«record»</text>
+<text x="2102.5" y="409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#78350F">GuiCastle</text>
+<text x="1965" y="436" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- kingFrom: Position</text>
+<text x="1965" y="453.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- kingside: boolean</text>
+<line x1="1955" y1="464" x2="2250" y2="464" stroke="#D97706" stroke-width="1" stroke-opacity="0.65" />
+<text x="1965" y="481" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">~ kingTo(): Position</text>
+<text x="1965" y="498.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">~ isAvailable(board, color): boolean</text>
+<text x="1965" y="516" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">~ execute(board, color): boolean</text>
+<text x="1965" y="533.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">~ undoRook(board: Board): void</text>
+</g>
+    <g id="cls-AITask" filter="url(#shadow)"><rect x="2280" y="375" width="495" height="208" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><rect x="2280" y="375" width="495" height="44" rx="6" fill="#FEF3C7" /><rect x="2280" y="413" width="495" height="6" fill="#FEF3C7" /><line x1="2280" y1="419" x2="2775" y2="419" stroke="#D97706" stroke-width="1.4" />
+<text x="2527.5" y="391" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#78350F">«async SwingWorker»</text>
+<text x="2527.5" y="409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#78350F">AITask</text>
+<text x="2290" y="436" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- boardSnapshot: Board</text>
+<text x="2290" y="453.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- aiColor: Color</text>
+<text x="2290" y="471" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- engine: ChessAI</text>
+<text x="2290" y="488.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- onComplete: Consumer&lt;Move&gt;</text>
+<text x="2290" y="506" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- onFailure: Consumer&lt;Throwable&gt;</text>
+<line x1="2280" y1="516.5" x2="2775" y2="516.5" stroke="#D97706" stroke-width="1" stroke-opacity="0.65" />
+<text x="2290" y="533.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ AITask(board, color, engine, onComplete, onFailure)</text>
+<text x="2290" y="551" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A"># doInBackground(): Move</text>
+<text x="2290" y="568.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A"># done(): void</text>
+</g>
+    <g id="cls-GUIController" filter="url(#shadow)"><rect x="1650" y="615" width="585" height="716" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><rect x="1650" y="615" width="585" height="44" rx="6" fill="#FEF3C7" /><rect x="1650" y="653" width="585" height="6" fill="#FEF3C7" /><line x1="1650" y1="659" x2="2235" y2="659" stroke="#D97706" stroke-width="1.4" />
+<text x="1942.5" y="631" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#78350F">«Controller Mediator / Bridge»</text>
+<text x="1942.5" y="649" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#78350F">GUIController</text>
+<text x="1660" y="676" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- board: Board</text>
+<text x="1660" y="693.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- boardPanel: BoardPanel</text>
+<text x="1660" y="711" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- mouseHandler: BoardMouseHandler</text>
+<text x="1660" y="728.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- undoEntries: Deque&lt;UndoEntry&gt;</text>
+<text x="1660" y="746" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- history: List&lt;HistoryEntry&gt;</text>
+<text x="1660" y="763.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- statusListeners: List&lt;StatusListener&gt;</text>
+<text x="1660" y="781" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- captureListeners: List&lt;CaptureListener&gt;</text>
+<text x="1660" y="798.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- historyListeners: List&lt;HistoryListener&gt;</text>
+<text x="1660" y="816" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- gameEndListeners: List&lt;GameEndListener&gt;</text>
+<text x="1660" y="833.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- promotionChooser: Function&lt;Color, Character&gt;</text>
+<text x="1660" y="851" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- selected: Position, - currentTurn: Color</text>
+<text x="1660" y="868.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- gameOutcome: GameOutcome, - lastCapturedPiece: Piece</text>
+<text x="1660" y="886" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- gameMode: GameMode, - aiDifficulty: AIDifficulty</text>
+<text x="1660" y="903.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- aiEngine: ChessAI, - activeAiTask: AITask</text>
+<text x="1660" y="921" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- aiThinking: boolean, - aiSessionGeneration: long</text>
+<text x="1660" y="938.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- thinkingTimer: Timer</text>
+<line x1="1650" y1="949" x2="2235" y2="949" stroke="#D97706" stroke-width="1" stroke-opacity="0.65" />
+<text x="1660" y="966" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ GUIController(board: Board, boardPanel: BoardPanel)</text>
+<text x="1660" y="983.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ startNewGame(): void, + setBoard(board: Board): void</text>
+<text x="1660" y="1001" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ refreshBoard(): void, + clickSquare(target: Position): void</text>
+<text x="1660" y="1018.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ selectSquare(target: Position): void, + cancelSelection(): void</text>
+<text x="1660" y="1036" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- legalDestinations(from: Position): List&lt;Position&gt;</text>
+<text x="1660" y="1053.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getLegalMovesForSelected(): List&lt;Position&gt;</text>
+<text x="1660" y="1071" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ movePiece(from: Position, to: Position): boolean</text>
+<text x="1660" y="1088.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- movePieceInternal(from, to, promotionPiece: char): boolean</text>
+<text x="1660" y="1106" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ capturePiece(target: Position): Piece</text>
+<text x="1660" y="1123.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ canUndo(): boolean, + undoLastMove(): boolean</text>
+<text x="1660" y="1141" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- undoSingleEntry(): void</text>
+<text x="1660" y="1158.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- validatePromotedUndoPreconditions(entry: UndoEntry): void</text>
+<text x="1660" y="1176" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ restoreSession(board, turn, history): void</text>
+<text x="1660" y="1193.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ setGameMode(mode: GameMode): void</text>
+<text x="1660" y="1211" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ setAiDifficulty(diff: AIDifficulty): void</text>
+<text x="1660" y="1228.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ setAiEngine(engine: ChessAI): void</text>
+<text x="1660" y="1246" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ cancelPendingAi(): void</text>
+<text x="1660" y="1263.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- scheduleAiTurnIfNeeded(): void</text>
+<text x="1660" y="1281" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- onAiMoveComputed(gen: long, color: Color, move: Move): void</text>
+<text x="1660" y="1298.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- determineOutcome(): GameOutcome, - completeMoveIfGameOver(): void</text>
+<text x="1660" y="1316" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- requireEventDispatchThread(): void</text>
+</g>
+    <g id="cls-StatusListener" filter="url(#shadow)"><rect x="2280" y="615" width="495" height="86" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><rect x="2280" y="615" width="495" height="44" rx="6" fill="#FEF3C7" /><rect x="2280" y="653" width="495" height="6" fill="#FEF3C7" /><line x1="2280" y1="659" x2="2775" y2="659" stroke="#D97706" stroke-width="1.4" />
+<text x="2527.5" y="631" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#78350F">«interface»</text>
+<text x="2527.5" y="649" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#78350F">GUIController.StatusListener</text>
+<line x1="2280" y1="669" x2="2775" y2="669" stroke="#D97706" stroke-width="1" stroke-opacity="0.65" />
+<text x="2290" y="686" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ onStatusChanged(statusMessage: String): void</text>
+</g>
+    <g id="cls-CaptureListener" filter="url(#shadow)"><rect x="2280" y="721" width="495" height="86" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><rect x="2280" y="721" width="495" height="44" rx="6" fill="#FEF3C7" /><rect x="2280" y="759" width="495" height="6" fill="#FEF3C7" /><line x1="2280" y1="765" x2="2775" y2="765" stroke="#D97706" stroke-width="1.4" />
+<text x="2527.5" y="737" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#78350F">«interface»</text>
+<text x="2527.5" y="755" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#78350F">GUIController.CaptureListener</text>
+<line x1="2280" y1="775" x2="2775" y2="775" stroke="#D97706" stroke-width="1" stroke-opacity="0.65" />
+<text x="2290" y="792" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ onPieceCaptured(captured: Piece, pos: Position): void</text>
+</g>
+    <g id="cls-HistoryListener" filter="url(#shadow)"><rect x="2280" y="827" width="495" height="86" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><rect x="2280" y="827" width="495" height="44" rx="6" fill="#FEF3C7" /><rect x="2280" y="865" width="495" height="6" fill="#FEF3C7" /><line x1="2280" y1="871" x2="2775" y2="871" stroke="#D97706" stroke-width="1.4" />
+<text x="2527.5" y="843" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#78350F">«interface»</text>
+<text x="2527.5" y="861" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#78350F">GUIController.HistoryListener</text>
+<line x1="2280" y1="881" x2="2775" y2="881" stroke="#D97706" stroke-width="1" stroke-opacity="0.65" />
+<text x="2290" y="898" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ onHistoryChanged(entries: List&lt;HistoryEntry&gt;): void</text>
+</g>
+    <g id="cls-GameEndListener" filter="url(#shadow)"><rect x="2280" y="933" width="495" height="86" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><rect x="2280" y="933" width="495" height="44" rx="6" fill="#FEF3C7" /><rect x="2280" y="971" width="495" height="6" fill="#FEF3C7" /><line x1="2280" y1="977" x2="2775" y2="977" stroke="#D97706" stroke-width="1.4" />
+<text x="2527.5" y="949" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#78350F">«interface»</text>
+<text x="2527.5" y="967" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#78350F">GUIController.GameEndListener</text>
+<line x1="2280" y1="987" x2="2775" y2="987" stroke="#D97706" stroke-width="1" stroke-opacity="0.65" />
+<text x="2290" y="1004" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ onGameEnded(outcome: GameOutcome, winner: Color): void</text>
+</g>
+    <g id="cls-GameOutcome" filter="url(#shadow)"><rect x="2280" y="1039" width="495" height="86" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><rect x="2280" y="1039" width="495" height="44" rx="6" fill="#FEF3C7" /><rect x="2280" y="1077" width="495" height="6" fill="#FEF3C7" /><line x1="2280" y1="1083" x2="2775" y2="1083" stroke="#D97706" stroke-width="1.4" />
+<text x="2527.5" y="1055" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#78350F">«enumeration»</text>
+<text x="2527.5" y="1073" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#78350F">GUIController.GameOutcome</text>
+<text x="2290" y="1100" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">ONGOING, CHECKMATE, STALEMATE</text>
+<line x1="2280" y1="1110.5" x2="2775" y2="1110.5" stroke="#D97706" stroke-width="1" stroke-opacity="0.65" />
+</g>
+    <g id="cls-UndoEntry" filter="url(#shadow)"><rect x="2280" y="1145" width="495" height="156" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><rect x="2280" y="1145" width="495" height="44" rx="6" fill="#FEF3C7" /><rect x="2280" y="1183" width="495" height="6" fill="#FEF3C7" /><line x1="2280" y1="1189" x2="2775" y2="1189" stroke="#D97706" stroke-width="1.4" />
+<text x="2527.5" y="1161" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#78350F">«record»</text>
+<text x="2527.5" y="1179" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#78350F">GUIController.UndoEntry</text>
+<text x="2290" y="1206" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- from: Position, - to: Position</text>
+<text x="2290" y="1223.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- moving: Piece, - captured: Piece</text>
+<text x="2290" y="1241" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- movedBefore: boolean, - turnBefore: Color</text>
+<text x="2290" y="1258.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- lastCapturedBefore: Piece</text>
+<text x="2290" y="1276" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- promoted: Piece, - castle: GuiCastle</text>
+<line x1="2280" y1="1286.5" x2="2775" y2="1286.5" stroke="#D97706" stroke-width="1" stroke-opacity="0.65" />
+</g>
+    <g id="cls-HistoryEntry" filter="url(#shadow)"><rect x="1590" y="1410" width="410" height="138" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><rect x="1590" y="1410" width="410" height="44" rx="6" fill="#FEF3C7" /><rect x="1590" y="1448" width="410" height="6" fill="#FEF3C7" /><line x1="1590" y1="1454" x2="2000" y2="1454" stroke="#D97706" stroke-width="1.4" />
+<text x="1795" y="1426" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#78350F">«record»</text>
+<text x="1795" y="1444" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#78350F">HistoryEntry</text>
+<text x="1600" y="1471" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- number: int, - side: String, - piece: String</text>
+<text x="1600" y="1488.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- from: String, - to: String, - captured: String</text>
+<text x="1600" y="1506" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- givesCheck: boolean, - promotion: char</text>
+<line x1="1590" y1="1516.5" x2="2000" y2="1516.5" stroke="#D97706" stroke-width="1" stroke-opacity="0.65" />
+<text x="1600" y="1533.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ notation(): String</text>
+</g>
+    <g id="cls-GameFileService" filter="url(#shadow)"><rect x="2030" y="1410" width="469" height="208" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><rect x="2030" y="1410" width="469" height="44" rx="6" fill="#FEF3C7" /><rect x="2030" y="1448" width="469" height="6" fill="#FEF3C7" /><line x1="2030" y1="1454" x2="2499" y2="1454" stroke="#D97706" stroke-width="1.4" />
+<text x="2264.5" y="1426" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#78350F">«utility»</text>
+<text x="2264.5" y="1444" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#78350F">GameFileService</text>
+<text x="2040" y="1471" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- FORMAT: String</text>
+<text x="2040" y="1488.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- MAX_FILE_BYTES: long</text>
+<text x="2040" y="1506" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- MAX_HISTORY: int, - MAX_CAPTURED: int</text>
+<line x1="2030" y1="1516.5" x2="2499" y2="1516.5" stroke="#D97706" stroke-width="1" stroke-opacity="0.65" />
+<text x="2040" y="1533.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ snapshot(controller: GUIController): GameState</text>
+<text x="2040" y="1551" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ save(file: Path, state: GameState): void</text>
+<text x="2040" y="1568.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ load(file: Path): GameState</text>
+<text x="2040" y="1586" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- toProperties(state: GameState): Properties</text>
+<text x="2040" y="1603.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- encodePiece(p: Piece): String, - parsePiece(s: String): Piece</text>
+</g>
+    <g id="cls-GameState" filter="url(#shadow)"><rect x="2500" y="1410" width="275" height="121" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><rect x="2500" y="1410" width="275" height="44" rx="6" fill="#FEF3C7" /><rect x="2500" y="1448" width="275" height="6" fill="#FEF3C7" /><line x1="2500" y1="1454" x2="2775" y2="1454" stroke="#D97706" stroke-width="1.4" />
+<text x="2637.5" y="1426" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#78350F">«record»</text>
+<text x="2637.5" y="1444" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#78350F">GameFileService.GameState</text>
+<text x="2510" y="1471" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- board: Board</text>
+<text x="2510" y="1488.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- turn: Color</text>
+<text x="2510" y="1506" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- history: List&lt;HistoryEntry&gt;</text>
+<line x1="2500" y1="1516.5" x2="2775" y2="1516.5" stroke="#D97706" stroke-width="1" stroke-opacity="0.65" />
+</g>
+    <g id="cls-Board" filter="url(#shadow)"><rect x="2890" y="265" width="495" height="385" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="2890" y="265" width="495" height="28" rx="6" fill="#D1FAE5" /><rect x="2890" y="287" width="495" height="6" fill="#D1FAE5" /><line x1="2890" y1="293" x2="3385" y2="293" stroke="#059669" stroke-width="1.4" />
+<text x="3137.5" y="284" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">Board</text>
+<text x="2900" y="310" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- SIZE: int = 8</text>
+<text x="2900" y="327.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- squares: Piece[][]</text>
+<text x="2900" y="345" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- capturedPieces: List&lt;Piece&gt;</text>
+<line x1="2890" y1="355.5" x2="3385" y2="355.5" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="2900" y="372.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ Board(), + initialize(): void</text>
+<text x="2900" y="390" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getPiece(pos: Position): Piece</text>
+<text x="2900" y="407.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ setPiece(pos: Position, p: Piece): void</text>
+<text x="2900" y="425" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ isEmpty(pos: Position): boolean</text>
+<text x="2900" y="442.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ movePiece(from: Position, to: Position): Piece</text>
+<text x="2900" y="460" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ undoMove(from, to, moving, captured, prevMoved): void</text>
+<text x="2900" y="477.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ recordCapture(piece: Piece): void</text>
+<text x="2900" y="495" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getCapturedPieces(): List&lt;Piece&gt;</text>
+<text x="2900" y="512.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getPieces(color: Color): List&lt;Piece&gt;</text>
+<text x="2900" y="530" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- findKingPosition(color: Color): Position</text>
+<text x="2900" y="547.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ isCheck(color: Color): boolean</text>
+<text x="2900" y="565" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ wouldExposeKing(from, to, color): boolean</text>
+<text x="2900" y="582.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getLegalMoves(pos: Position, color: Color): List&lt;Position&gt;</text>
+<text x="2900" y="600" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ isCheckmate(color: Color): boolean</text>
+<text x="2900" y="617.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ isStalemate(color: Color): boolean</text>
+<text x="2900" y="635" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ render(): String</text>
+</g>
+    <g id="cls-Position" filter="url(#shadow)"><rect x="3420" y="265" width="300" height="210" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="3420" y="265" width="300" height="28" rx="6" fill="#D1FAE5" /><rect x="3420" y="287" width="300" height="6" fill="#D1FAE5" /><line x1="3420" y1="293" x2="3720" y2="293" stroke="#059669" stroke-width="1.4" />
+<text x="3570" y="284" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">Position</text>
+<text x="3430" y="310" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- BOARD_SIZE: int = 8</text>
+<text x="3430" y="327.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- row: int</text>
+<text x="3430" y="345" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- column: int</text>
+<line x1="3420" y1="355.5" x2="3720" y2="355.5" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="3430" y="372.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ Position(row: int, col: int)</text>
+<text x="3430" y="390" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getRow(): int, + getColumn(): int</text>
+<text x="3430" y="407.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ isOnBoard(): boolean</text>
+<text x="3430" y="425" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ toString(): String</text>
+<text x="3430" y="442.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ equals(obj: Object): boolean</text>
+<text x="3430" y="460" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ hashCode(): int</text>
+</g>
+    <g id="cls-Move" filter="url(#shadow)"><rect x="3785" y="265" width="410" height="210" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="3785" y="265" width="410" height="28" rx="6" fill="#D1FAE5" /><rect x="3785" y="287" width="410" height="6" fill="#D1FAE5" /><line x1="3785" y1="293" x2="4195" y2="293" stroke="#059669" stroke-width="1.4" />
+<text x="3990" y="284" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">Move</text>
+<text x="3795" y="310" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- from: Position, - to: Position</text>
+<text x="3795" y="327.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- promotionPiece: char</text>
+<text x="3795" y="345" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- isCastling: boolean, - isKingsideCastle: boolean</text>
+<line x1="3785" y1="355.5" x2="4195" y2="355.5" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="3795" y="372.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ Move(from, to), + Move(from, to, promo)</text>
+<text x="3795" y="390" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ castle(kingside: boolean): Move</text>
+<text x="3795" y="407.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getFrom(): Position, + getTo(): Position</text>
+<text x="3795" y="425" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getPromotionPiece(): char</text>
+<text x="3795" y="442.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ isCastling(): boolean, + isKingsideCastle(): boolean</text>
+<text x="3795" y="460" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ toString(): String</text>
+</g>
+    <g id="cls-AttackDetector" filter="url(#shadow)"><rect x="4235" y="265" width="560" height="156" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="4235" y="265" width="560" height="44" rx="6" fill="#D1FAE5" /><rect x="4235" y="303" width="560" height="6" fill="#D1FAE5" /><line x1="4235" y1="309" x2="4795" y2="309" stroke="#059669" stroke-width="1.4" />
+<text x="4515" y="281" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#064E3B">«utility»</text>
+<text x="4515" y="299" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#064E3B">AttackDetector</text>
+<text x="4245" y="326" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- KNIGHT_OFFSETS: int[][]</text>
+<text x="4245" y="343.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- STRAIGHT: int[][], - DIAGONAL: int[][]</text>
+<line x1="4235" y1="354" x2="4795" y2="354" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="4245" y="371" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- AttackDetector()</text>
+<text x="4245" y="388.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ isSquareAttacked(board, target, byColor): boolean</text>
+<text x="4245" y="406" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- attackedBySlidingPiece(...): boolean</text>
+</g>
+    <g id="cls-SpecialMoveHandler" filter="url(#shadow)"><rect x="4235" y="445" width="560" height="121" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="4235" y="445" width="560" height="44" rx="6" fill="#D1FAE5" /><rect x="4235" y="483" width="560" height="6" fill="#D1FAE5" /><line x1="4235" y1="489" x2="4795" y2="489" stroke="#059669" stroke-width="1.4" />
+<text x="4515" y="461" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#064E3B">«utility»</text>
+<text x="4515" y="479" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#064E3B">SpecialMoveHandler</text>
+<line x1="4235" y1="499" x2="4795" y2="499" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="4245" y="516" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- SpecialMoveHandler()</text>
+<text x="4245" y="533.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ executePromotion(board, move, color): boolean</text>
+<text x="4245" y="551" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ executeCastling(board, move, color): boolean</text>
+</g>
+    <g id="cls-Player" filter="url(#shadow)"><rect x="3420" y="503" width="345" height="157" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="3420" y="503" width="345" height="28" rx="6" fill="#D1FAE5" /><rect x="3420" y="525" width="345" height="6" fill="#D1FAE5" /><line x1="3420" y1="531" x2="3765" y2="531" stroke="#059669" stroke-width="1.4" />
+<text x="3592.5" y="522" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">Player</text>
+<text x="3430" y="548" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- color: Color</text>
+<text x="3430" y="565.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- availablePieces: List&lt;Piece&gt;</text>
+<line x1="3420" y1="576" x2="3765" y2="576" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="3430" y="593" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ Player(color: Color)</text>
+<text x="3430" y="610.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ setAvailablePieces(pieces): void</text>
+<text x="3430" y="628" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ makeMove(board: Board, move: Move): boolean</text>
+<text x="3430" y="645.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getColor(): Color</text>
+</g>
+    <g id="cls-Game" filter="url(#shadow)"><rect x="3820" y="503" width="365" height="175" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="3820" y="503" width="365" height="28" rx="6" fill="#D1FAE5" /><rect x="3820" y="525" width="365" height="6" fill="#D1FAE5" /><line x1="3820" y1="531" x2="4185" y2="531" stroke="#059669" stroke-width="1.4" />
+<text x="4002.5" y="522" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">Game</text>
+<text x="3830" y="548" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- board: Board, - ui: ConsoleUI</text>
+<text x="3830" y="565.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- playerWhite: Player, - playerBlack: Player</text>
+<text x="3830" y="583" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- currentTurn: Color, - running: boolean</text>
+<line x1="3820" y1="593.5" x2="4185" y2="593.5" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="3830" y="610.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ Game(ui: ConsoleUI)</text>
+<text x="3830" y="628" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ start(): void, + play(): void</text>
+<text x="3830" y="645.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ end(result: String): void</text>
+<text x="3830" y="663" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- switchTurn(): void</text>
+</g>
+    <g id="cls-Utils" filter="url(#shadow)"><rect x="4235" y="590" width="560" height="138" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="4235" y="590" width="560" height="44" rx="6" fill="#D1FAE5" /><rect x="4235" y="628" width="560" height="6" fill="#D1FAE5" /><line x1="4235" y1="634" x2="4795" y2="634" stroke="#059669" stroke-width="1.4" />
+<text x="4515" y="606" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#064E3B">«utility»</text>
+<text x="4515" y="624" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#064E3B">Utils</text>
+<line x1="4235" y1="644" x2="4795" y2="644" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="4245" y="661" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ normalize(input: String): String</text>
+<text x="4245" y="678.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ isValidMoveFormat(input: String): boolean</text>
+<text x="4245" y="696" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ parsePosition(pos: String): Position</text>
+<text x="4245" y="713.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ parseMove(input: String): Move</text>
+</g>
+    <g id="cls-Color" filter="url(#shadow)"><rect x="2890" y="805" width="240" height="103" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="2890" y="805" width="240" height="44" rx="6" fill="#D1FAE5" /><rect x="2890" y="843" width="240" height="6" fill="#D1FAE5" /><line x1="2890" y1="849" x2="3130" y2="849" stroke="#059669" stroke-width="1.4" />
+<text x="3010" y="821" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#064E3B">«enumeration»</text>
+<text x="3010" y="839" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">Color</text>
+<text x="2900" y="866" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">WHITE, BLACK</text>
+<line x1="2890" y1="876.5" x2="3130" y2="876.5" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="2900" y="893.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getPrefix(): char</text>
+</g>
+    <g id="cls-Piece" filter="url(#shadow)"><rect x="3340" y="780" width="525" height="278" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="3340" y="780" width="525" height="44" rx="6" fill="#D1FAE5" /><rect x="3340" y="818" width="525" height="6" fill="#D1FAE5" /><line x1="3340" y1="824" x2="3865" y2="824" stroke="#059669" stroke-width="1.4" />
+<text x="3602.5" y="796" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#064E3B">«abstract»</text>
+<text x="3602.5" y="814" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" font-style="italic" fill="#064E3B">Piece</text>
+<text x="3350" y="841" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B"># color: Color</text>
+<text x="3350" y="858.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B"># position: Position</text>
+<text x="3350" y="876" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B"># moved: boolean</text>
+<line x1="3340" y1="886.5" x2="3865" y2="886.5" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="3350" y="903.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ Piece(color: Color, position: Position)</text>
+<text x="3350" y="921" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ possibleMoves(board: Board): List&lt;Position&gt; {abstract}</text>
+<text x="3350" y="938.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getSymbol(): char {abstract}</text>
+<text x="3350" y="956" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ move(newPos: Position): void</text>
+<text x="3350" y="973.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ restoreState(pos: Position, prevMoved: boolean): void</text>
+<text x="3350" y="991" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ isOpponent(other: Piece): boolean</text>
+<text x="3350" y="1008.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ canMoveTo(board: Board, target: Position): boolean</text>
+<text x="3350" y="1026" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A"># slide(board: Board, dirs: int[][]): List&lt;Position&gt;</text>
+<text x="3350" y="1043.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getColor(): Color, + getPosition(): Position, + hasMoved(): boolean</text>
+</g>
+    <g id="cls-Pawn" filter="url(#shadow)"><rect x="2890" y="1150" width="349" height="140" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="2890" y="1150" width="349" height="28" rx="6" fill="#D1FAE5" /><rect x="2890" y="1172" width="349" height="6" fill="#D1FAE5" /><line x1="2890" y1="1178" x2="3239" y2="1178" stroke="#059669" stroke-width="1.4" />
+<text x="3064.5" y="1169" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">Pawn</text>
+<line x1="2890" y1="1188" x2="3239" y2="1188" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="2900" y="1205" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getForwardDirection(): int</text>
+<text x="2900" y="1222.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getStartRow(): int, + getPromotionRow(): int</text>
+<text x="2900" y="1240" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ possibleMoves(b: Board): List&lt;Position&gt;</text>
+<text x="2900" y="1257.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getSymbol(): char = 'p'</text>
+<text x="2900" y="1275" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ createPromotionPiece(code: char): Piece</text>
+</g>
+    <g id="cls-Rook" filter="url(#shadow)"><rect x="3255" y="1150" width="314" height="87" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="3255" y="1150" width="314" height="28" rx="6" fill="#D1FAE5" /><rect x="3255" y="1172" width="314" height="6" fill="#D1FAE5" /><line x1="3255" y1="1178" x2="3569" y2="1178" stroke="#059669" stroke-width="1.4" />
+<text x="3412" y="1169" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">Rook</text>
+<line x1="3255" y1="1188" x2="3569" y2="1188" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="3265" y="1205" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ possibleMoves(b: Board): List&lt;Position&gt;</text>
+<text x="3265" y="1222.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getSymbol(): char = 'R'</text>
+</g>
+    <g id="cls-Knight" filter="url(#shadow)"><rect x="3570" y="1150" width="314" height="87" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="3570" y="1150" width="314" height="28" rx="6" fill="#D1FAE5" /><rect x="3570" y="1172" width="314" height="6" fill="#D1FAE5" /><line x1="3570" y1="1178" x2="3884" y2="1178" stroke="#059669" stroke-width="1.4" />
+<text x="3727" y="1169" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">Knight</text>
+<line x1="3570" y1="1188" x2="3884" y2="1188" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="3580" y="1205" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ possibleMoves(b: Board): List&lt;Position&gt;</text>
+<text x="3580" y="1222.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getSymbol(): char = 'N'</text>
+</g>
+    <g id="cls-Bishop" filter="url(#shadow)"><rect x="3885" y="1150" width="314" height="87" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="3885" y="1150" width="314" height="28" rx="6" fill="#D1FAE5" /><rect x="3885" y="1172" width="314" height="6" fill="#D1FAE5" /><line x1="3885" y1="1178" x2="4199" y2="1178" stroke="#059669" stroke-width="1.4" />
+<text x="4042" y="1169" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">Bishop</text>
+<line x1="3885" y1="1188" x2="4199" y2="1188" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="3895" y="1205" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ possibleMoves(b: Board): List&lt;Position&gt;</text>
+<text x="3895" y="1222.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getSymbol(): char = 'B'</text>
+</g>
+    <g id="cls-Queen" filter="url(#shadow)"><rect x="4200" y="1150" width="314" height="87" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="4200" y="1150" width="314" height="28" rx="6" fill="#D1FAE5" /><rect x="4200" y="1172" width="314" height="6" fill="#D1FAE5" /><line x1="4200" y1="1178" x2="4514" y2="1178" stroke="#059669" stroke-width="1.4" />
+<text x="4357" y="1169" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">Queen</text>
+<line x1="4200" y1="1188" x2="4514" y2="1188" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="4210" y="1205" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ possibleMoves(b: Board): List&lt;Position&gt;</text>
+<text x="4210" y="1222.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getSymbol(): char = 'Q'</text>
+</g>
+    <g id="cls-King" filter="url(#shadow)"><rect x="4515" y="1150" width="314" height="87" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="4515" y="1150" width="314" height="28" rx="6" fill="#D1FAE5" /><rect x="4515" y="1172" width="314" height="6" fill="#D1FAE5" /><line x1="4515" y1="1178" x2="4829" y2="1178" stroke="#059669" stroke-width="1.4" />
+<text x="4672" y="1169" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">King</text>
+<line x1="4515" y1="1188" x2="4829" y2="1188" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="4525" y="1205" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ possibleMoves(b: Board): List&lt;Position&gt;</text>
+<text x="4525" y="1222.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getSymbol(): char = 'K'</text>
+</g>
+    <g id="cls-AIDifficulty" filter="url(#shadow)"><rect x="2890" y="1410" width="405" height="121" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="2890" y="1410" width="405" height="44" rx="6" fill="#D1FAE5" /><rect x="2890" y="1448" width="405" height="6" fill="#D1FAE5" /><line x1="2890" y1="1454" x2="3295" y2="1454" stroke="#059669" stroke-width="1.4" />
+<text x="3092.5" y="1426" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#064E3B">«enumeration»</text>
+<text x="3092.5" y="1444" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">AIDifficulty</text>
+<text x="2900" y="1471" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">NOVICE(1), INTERMEDIATE(2), ADVANCED(4)</text>
+<text x="2900" y="1488.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- displayName: String, - searchDepth: int</text>
+<line x1="2890" y1="1499" x2="3295" y2="1499" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="2900" y="1516" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getDisplayName(): String, + getSearchDepth(): int</text>
+</g>
+    <g id="cls-GameMode" filter="url(#shadow)"><rect x="2890" y="1559" width="405" height="156" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="2890" y="1559" width="405" height="44" rx="6" fill="#D1FAE5" /><rect x="2890" y="1597" width="405" height="6" fill="#D1FAE5" /><line x1="2890" y1="1603" x2="3295" y2="1603" stroke="#059669" stroke-width="1.4" />
+<text x="3092.5" y="1575" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#064E3B">«enumeration»</text>
+<text x="3092.5" y="1593" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">GameMode</text>
+<text x="2900" y="1620" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">PLAYER_VS_PLAYER, PLAY_VS_AI_BLACK, PLAY_VS_AI_WHITE</text>
+<text x="2900" y="1637.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- displayName: String, - aiColor: Color</text>
+<line x1="2890" y1="1648" x2="3295" y2="1648" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="2900" y="1665" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getDisplayName(): String</text>
+<text x="2900" y="1682.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getAiColor(): Color</text>
+<text x="2900" y="1700" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ isAiTurn(turn: Color): boolean</text>
+</g>
+    <g id="cls-RandomAI" filter="url(#shadow)"><rect x="2890" y="1743" width="405" height="122" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="2890" y="1743" width="405" height="28" rx="6" fill="#D1FAE5" /><rect x="2890" y="1765" width="405" height="6" fill="#D1FAE5" /><line x1="2890" y1="1771" x2="3295" y2="1771" stroke="#059669" stroke-width="1.4" />
+<text x="3092.5" y="1762" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">RandomAI</text>
+<text x="2900" y="1788" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- random: Random</text>
+<line x1="2890" y1="1798.5" x2="3295" y2="1798.5" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="2900" y="1815.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ RandomAI(), + RandomAI(random: Random)</text>
+<text x="2900" y="1833" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ decideMove(board: Board, aiColor: Color): Move</text>
+<text x="2900" y="1850.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">~ collectLegalMoves(b: Board, c: Color): List&lt;Move&gt;</text>
+</g>
+    <g id="cls-ChessAI" filter="url(#shadow)"><rect x="3340" y="1410" width="390" height="86" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="3340" y="1410" width="390" height="44" rx="6" fill="#D1FAE5" /><rect x="3340" y="1448" width="390" height="6" fill="#D1FAE5" /><line x1="3340" y1="1454" x2="3730" y2="1454" stroke="#059669" stroke-width="1.4" />
+<text x="3535" y="1426" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#064E3B">«interface»</text>
+<text x="3535" y="1444" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">ChessAI</text>
+<line x1="3340" y1="1464" x2="3730" y2="1464" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="3350" y="1481" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ decideMove(board: Board, aiColor: Color): Move</text>
+</g>
+    <g id="cls-MinimaxAI" filter="url(#shadow)"><rect x="3340" y="1530" width="575" height="280" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="3340" y="1530" width="575" height="28" rx="6" fill="#D1FAE5" /><rect x="3340" y="1552" width="575" height="6" fill="#D1FAE5" /><line x1="3340" y1="1558" x2="3915" y2="1558" stroke="#059669" stroke-width="1.4" />
+<text x="3627.5" y="1549" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">MinimaxAI</text>
+<text x="3350" y="1575" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- CAPTURE_ORDER_BASE: int, - PROMOTION_ORDER_BONUS: int</text>
+<text x="3350" y="1592.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- ADVANCED_TIME_BUDGET_NANOS: long, - INFINITY: int</text>
+<text x="3350" y="1610" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- evaluator: EvaluationEngine</text>
+<text x="3350" y="1627.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- difficulty: AIDifficulty, - maxDepth: int</text>
+<text x="3350" y="1645" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- random: Random</text>
+<line x1="3340" y1="1655.5" x2="3915" y2="1655.5" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="3350" y="1672.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ MinimaxAI(), + MinimaxAI(difficulty: AIDifficulty)</text>
+<text x="3350" y="1690" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ MinimaxAI(maxDepth: int)</text>
+<text x="3350" y="1707.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ decideMove(board: Board, aiColor: Color): Move</text>
+<text x="3350" y="1725" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- searchFixedDepth(...): Move</text>
+<text x="3350" y="1742.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- negamax(board, depth, ply, alpha, beta, side, deadline): int</text>
+<text x="3350" y="1760" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- executeAndSearch(...): int</text>
+<text x="3350" y="1777.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- collectOrderedMoves(board, color): List&lt;ScoredMove&gt;</text>
+<text x="3350" y="1795" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ copyBoard(original: Board): Board</text>
+</g>
+    <g id="cls-ScoredMove" filter="url(#shadow)"><rect x="3340" y="1834" width="280" height="103" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="3340" y="1834" width="280" height="44" rx="6" fill="#D1FAE5" /><rect x="3340" y="1872" width="280" height="6" fill="#D1FAE5" /><line x1="3340" y1="1878" x2="3620" y2="1878" stroke="#059669" stroke-width="1.4" />
+<text x="3480" y="1850" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#064E3B">«record»</text>
+<text x="3480" y="1868" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">MinimaxAI.ScoredMove</text>
+<text x="3350" y="1895" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- move: Move</text>
+<text x="3350" y="1912.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- priority: int</text>
+<line x1="3340" y1="1923" x2="3620" y2="1923" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+</g>
+    <g id="cls-SearchAbortedException" filter="url(#shadow)"><rect x="3645" y="1834" width="297" height="86" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="3645" y="1834" width="297" height="44" rx="6" fill="#D1FAE5" /><rect x="3645" y="1872" width="297" height="6" fill="#D1FAE5" /><line x1="3645" y1="1878" x2="3942" y2="1878" stroke="#059669" stroke-width="1.4" />
+<text x="3793.5" y="1850" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#064E3B">«exception»</text>
+<text x="3793.5" y="1868" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">MinimaxAI.SearchAbortedException</text>
+<line x1="3645" y1="1888" x2="3942" y2="1888" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="3655" y="1905" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">- SearchAbortedException()</text>
+</g>
+    <g id="cls-EvaluationEngine" filter="url(#shadow)"><rect x="3960" y="1530" width="640" height="192" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="3960" y="1530" width="640" height="28" rx="6" fill="#D1FAE5" /><rect x="3960" y="1552" width="640" height="6" fill="#D1FAE5" /><line x1="3960" y1="1558" x2="4600" y2="1558" stroke="#059669" stroke-width="1.4" />
+<text x="4280" y="1549" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#064E3B">EvaluationEngine</text>
+<text x="3970" y="1575" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">+ PAWN_VALUE=100, KNIGHT_VALUE=320, BISHOP_VALUE=330</text>
+<text x="3970" y="1592.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">+ ROOK_VALUE=500, QUEEN_VALUE=900, KING_VALUE=20000</text>
+<text x="3970" y="1610" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">+ CHECKMATE_SCORE: int = 1000000</text>
+<text x="3970" y="1627.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1E293B">- PAWN_PST, KNIGHT_PST, BISHOP_PST, ROOK_PST, QUEEN_PST, KING_PST: int[][]</text>
+<line x1="3960" y1="1638" x2="4600" y2="1638" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="3970" y="1655" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ EvaluationEngine()</text>
+<text x="3970" y="1672.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ evaluate(board: Board, perspective: Color): int</text>
+<text x="3970" y="1690" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getPieceValue(piece: Piece): int</text>
+<text x="3970" y="1707.5" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#0F172A">+ getPositionalBonus(piece: Piece, pos: Position): int</text>
+</g>
+  </g>
+</svg>
