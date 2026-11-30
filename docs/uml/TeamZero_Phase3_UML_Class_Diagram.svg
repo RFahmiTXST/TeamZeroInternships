@@ -69,7 +69,7 @@
   <rect x="2878" y="1372" width="1945" height="765" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2" stroke-dasharray="10,6" />
 <rect x="2878" y="1372" width="544" height="32" rx="8" fill="#10B981" />
 <text x="2892" y="1393" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">ai (Pure Strategy, Alpha-Beta Search &amp; Heuristics)</text>
-  
+
   <g id="legend-panel">
     <rect x="42" y="2525" width="2795" height="875" rx="14" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" />
     <rect x="42" y="2525" width="2795" height="44" rx="14" fill="#1E293B" />
@@ -85,7 +85,7 @@
     <text x="217" y="2688" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B"><tspan font-weight="700">Realization (..|&gt;):</tspan> Class implements interface contract (e.g., MinimaxAI, RandomAI ..|&gt; ChessAI).</text>
 
     <path d="M74,2723 L197,2723" stroke="#B45309" stroke-width="2" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
-    <text x="217" y="2728" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B"><tspan font-weight="700">Composition (*--):</tspan> Strong lifecycle ownership (Board 1 *-- 64 Position &amp; 0..32 Piece; ChessFrame 1 *-- 1 GUIController).</text>
+    <text x="217" y="2728" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B"><tspan font-weight="700">Composition (*--):</tspan> Strong lifecycle ownership (Board 1 *-- 0..32 Piece; ChessFrame 1 *-- 1 GUIController).</text>
 
     <path d="M74,2763 L197,2763" stroke="#2563EB" stroke-width="2" marker-start="url(#hollowDiamond)" marker-end="url(#openArrow)" />
     <text x="217" y="2768" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B"><tspan font-weight="700">Aggregation (o--):</tspan> Shared structural container (BoardPanel 1 o-- 64 SquarePanel; Player 1 o-- 0..16 Piece).</text>
@@ -94,7 +94,7 @@
     <text x="217" y="2808" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B"><tspan font-weight="700">Association (--&gt;):</tspan> Structural field reference with multiplicity (GUIController 1 --&gt; 1 Board; Game 1 --&gt; 2 Player).</text>
 
     <path d="M74,2843 L197,2843" stroke="#047857" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
-    <text x="217" y="2848" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B"><tspan font-weight="700">Dependency (..&gt;):</tspan> Method-level invocation / parameter use (Board ..&gt; AttackDetector; GuiCastle ..&gt; SpecialMoveHandler).</text>
+    <text x="217" y="2848" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1E293B"><tspan font-weight="700">Dependency (..&gt;):</tspan> Method-level invocation / parameter use (Board ..&gt; Position, AttackDetector; GuiCastle ..&gt; SpecialMoveHandler).</text>
 
     <rect x="74" y="2880" width="1300" height="125" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
     <text x="94" y="2907" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Access Specifiers &amp; Stereotypes</text>
@@ -166,7 +166,7 @@
     <text x="1465" y="3282" font-family="Consolas, monospace" font-size="12.5" fill="#1E293B">6. If GameMode.isAiTurn(currentTurn): scheduleAiTurnIfNeeded() launches AITask(MinimaxAI.copyBoard(board))</text>
   </g>
 
-  
+
   <g id="right-footer-notes">
     <rect x="2878" y="2180" width="1945" height="1200" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8" />
     <rect x="2878" y="2180" width="1945" height="44" rx="12" fill="#047857" />
@@ -210,7 +210,7 @@
 
     <text x="2908" y="3168" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#064E3B">Multiplicity Key</text>
     <text x="2908" y="3198" font-family="Consolas, monospace" font-size="13" fill="#1E293B">1      Exact single instance            0..1   Optional single instance (e.g., active AITask, SettingsDialog)</text>
-    <text x="2908" y="3226" font-family="Consolas, monospace" font-size="13" fill="#1E293B">2      Pair of Player objects           64     Fixed 8x8 grid of Position / SquarePanel instances</text>
+    <text x="2908" y="3226" font-family="Consolas, monospace" font-size="13" fill="#1E293B">2      Pair of Player objects           64     Fixed 8x8 grid of SquarePanel instances (BoardPanel)</text>
     <text x="2908" y="3254" font-family="Consolas, monospace" font-size="13" fill="#1E293B">0..16  Pieces assigned to one Player    0..32  Active &amp; captured pieces owned by Board</text>
     <text x="2908" y="3282" font-family="Consolas, monospace" font-size="13" fill="#1E293B">0..*   Zero or more elements (UndoEntry, HistoryEntry, Listener observers, ScoredMove candidates)</text>
     <text x="2908" y="3348" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#475569">Authored for CS 3354 Phase 3 Milestone 4 (Team Zero — Rayed Fahmi, Dev 1 / Architecture Lead) • Vector SVG &amp; 300+ DPI PNG</text>
@@ -255,9 +255,8 @@
 <g transform="translate(3183,664)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">1</text></g>
 <g transform="translate(3475,766)"><rect x="-22" y="-8.5" width="44" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">0..32</text></g>
 <g transform="translate(3326,740)"><rect x="-73" y="-8.5" width="146" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">owns grid &amp; captures</text></g>
-    <path d="M3385,357 L3420,339" fill="none" stroke="#047857" stroke-width="1.8" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
-<g transform="translate(3401,345)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">1</text></g>
-<g transform="translate(3402,327)"><rect x="-11.8" y="-8.5" width="23.6" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">64</text></g>
+    <path d="M3385,357 L3420,339" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#openArrow)" />
+<g transform="translate(3403,348)"><rect x="-59.4" y="-8.5" width="118.8" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">uses coordinates</text></g>
     <path d="M3340,891 L3130,857" fill="none" stroke="#047857" stroke-width="1.8" marker-end="url(#openArrow)" />
 <g transform="translate(3326,879)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">1</text></g>
 <g transform="translate(3146,845)"><rect x="-11" y="-8.5" width="22" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">1</text></g>
