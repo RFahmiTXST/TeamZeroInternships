@@ -280,11 +280,11 @@ In Phase 1, we developed the domain rules (piece movement vectors, attack detect
 **Goal:** Produce a publication-grade UML Class Diagram (Req 2 - 20%), pass all unit and regression tests with 0 failures, complete strict Javadoc audit with 0 warnings, generate the Phase 3 PDF deliverable, and merge `dev` into `main`.
 
 - **Dev 1 (Rayed - Repo Owner / Architecture Lead):**
-  - [ ] Design and author the master **UML Class Diagram** (Req 2 — 20%):
+  - [x] Design and author the master **UML Class Diagram** (Req 2 — 20%):
     - Illustrate all domain, GUI, controller, service, and AI classes.
     - Explicitly include class names, key attributes, methods, access specifiers (`+`, `-`, `#`), and relationships (Inheritance, Realization, Association, Aggregation, Composition, Dependency) with accurate multiplicity.
     - Clearly document the architectural bridge between GUI and backend game logic.
-  - [ ] Export UML Class Diagram in vector SVG and high-resolution 300+ DPI PNG format to `docs/uml/`.
+  - [x] Export UML Class Diagram in vector SVG and high-resolution 300+ DPI PNG format to `docs/uml/`.
   - [ ] Manage final Pull Request from `dev` to `main`, ensuring all milestone branches are merged and verified.
 - **Dev 4 (Towsif - QA Lead & Documentation PM):**
   - [ ] Run the complete automated test suite (`TestRunner` + GUI suites + AI suite) verifying **100% pass rate** with 0 regressions.
