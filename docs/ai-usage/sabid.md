@@ -1,6 +1,6 @@
 # AI Usage Log: Sabid Mahmud (Dev 3)
 
-The entries below summarize requests and results from the milestone logs and linked work. Dates refer to the original work or log entry. Steps within one request are grouped together.
+Dates refer to the original work or log entry. Request summaries are paraphrases. Where the record establishes the work performed but lacks a task-by-task prompt history, the entry describes the technical scope and verification.
 
 ## Phase 1, Milestone 1 — Console move input
 
@@ -8,7 +8,7 @@ The entries below summarize requests and results from the milestone logs and lin
 
 **Task / Method:** `Utils.normalize`, `isValidMoveFormat`, `parsePosition`, and `parseMove`.
 
-**Prompt / Question Asked:** Sabid asked ChatGPT for help implementing and explaining the input parser and documenting its methods.
+**Request summary:** Parser implementation, method documentation, and an explanation of how input becomes a move.
 
 **Code / Idea Used:** The parser standardizes case and whitespace, validates coordinate pairs, and converts valid input into `Position` and `Move` objects.
 
@@ -18,7 +18,7 @@ The entries below summarize requests and results from the milestone logs and lin
 
 **Task / Method:** Standalone tests for valid, malformed, and boundary inputs.
 
-**Prompt / Question Asked:** Sabid asked for help writing the tests and running them from VS Code.
+**Request summary:** Help writing parser tests and running them from VS Code.
 
 **Code / Idea Used:** ChatGPT helped develop examples for a standalone Java test suite. Keeping the suite independent let Sabid exercise parsing before the game loop existed.
 
@@ -30,7 +30,7 @@ The entries below summarize requests and results from the milestone logs and lin
 
 **Task / Method:** `ConsoleUI` and `Player.makeMove`.
 
-**Prompt / Question Asked:** Sabid first requested help building and testing the console interface. Once Abid’s board changes were available, he asked Codex to verify the dependency and complete the player integration.
+**Integration sequence:** Console prompts and line input came first. Player validation depended on Abid’s board revision and was checked against it separately.
 
 **Code / Idea Used:** ChatGPT helped with console messages, line-based input, and displaying `Board.render()`. Codex implemented the player checks for ownership, coordinates, same-square moves, and friendly captures before calling `Board.movePiece()`.
 
@@ -42,7 +42,7 @@ The entries below summarize requests and results from the milestone logs and lin
 
 **Task / Method:** `Game.start`, `play`, `end`, and turn switching.
 
-**Prompt / Question Asked:** Sabid asked to begin the game-loop milestone on the integrated board. He later supplied the conflict details for PR #9 and asked to reconcile the branches.
+**Request summary:** For PR #9, Sabid supplied a file-by-file resolution plan: retain the team’s player logic and tests, register `GameTest` alongside the other suites, and preserve each developer’s completed items in the project plan.
 
 **Code / Idea Used:** Codex implemented the loop so an accepted move advances the turn, a rejected move gives the same player another attempt, and quit or end-of-input ends play. When the branches overlapped, Codex retained the team’s player legality and special-move handling and integrated the game tests with it.
 
@@ -54,7 +54,7 @@ The entries below summarize requests and results from the milestone logs and lin
 
 **Task / Method:** `Move.toString()`, build instructions, and Dev 3’s QA report.
 
-**Prompt / Question Asked:** Sabid requested the Phase 1 milestone update on the team’s latest code. His assigned work covered move notation and final checks of the console game.
+**Verification scope:** Check the text produced for ordinary moves, castling, and promotion. Verify notation with focused tests, then check the documented build and exercise the console game end to end.
 
 **Code / Idea Used:** Codex implemented display text for ordinary moves, castling, and promotion, added eight notation tests, and corrected source documentation.
 
@@ -66,7 +66,7 @@ The entries below summarize requests and results from the milestone logs and lin
 
 **Task / Method:** Connect the board model, `BoardPanel`, and `ChessFrame` through `GUIController`.
 
-**Prompt / Question Asked:** Sabid chose to complete the controller and board setup first, leaving mouse input and history for later milestones.
+**Request summary:** Sabid selected controller initialization and board setup as the first GUI milestone.
 
 **Code / Idea Used:** Codex implemented controller initialization, refresh, reset, and board replacement. A new game places all 32 pieces, while a supplied board keeps its existing position. Swing updates run on the event dispatch thread.
 
@@ -78,7 +78,7 @@ The entries below summarize requests and results from the milestone logs and lin
 
 **Task / Method:** `GUIController`, `BoardMouseHandler`, and `MouseMovementTest`.
 
-**Prompt / Question Asked:** Sabid requested a self-review of the controller PR, followed by implementation of his mouse controls.
+**Integration sequence:** Review the controller first, then connect mouse events to its move operation.
 
 **Code / Idea Used:** Codex implemented click-to-move and drag-and-drop from either a square or a piece label. The handler translates pointer coordinates after resizing and clears a drag on Escape, an outside drop, reset, or board replacement. Movement followed the Phase 2 free-movement rules.
 
@@ -90,7 +90,7 @@ The entries below summarize requests and results from the milestone logs and lin
 
 **Task / Method:** Controller history and the read-only `HistoryPanel`.
 
-**Prompt / Question Asked:** Sabid asked to verify the integrated team changes and proceed with his history-panel assignment.
+**Integration question:** When should the history panel receive a move, particularly if a capture also opens the endgame dialog?
 
 **Code / Idea Used:** Codex implemented immutable history entries, controller notifications, and a scrollable table. An accepted move creates one row, including any capture. Publishing the row before the capture callback lets the winning move appear before the endgame dialog.
 
@@ -102,7 +102,7 @@ The entries below summarize requests and results from the milestone logs and lin
 
 **Task / Method:** Dev 3’s standalone `SabidM4EventTest`.
 
-**Prompt / Question Asked:** Sabid requested tests for his event-handling assignment and a follow-up once the team’s Save/Load work was available.
+**Test scope:** Interrupted gestures and repeated Undo, followed by a separate round for loading a game during a gesture.
 
 **Code / Idea Used:** Codex added 128 checks covering rapid clicks, repeated Undo, drops beyond each edge, and stale mouse releases after cancellation. After Save/Load integration, Codex added 14 checks for restoring a session during a gesture.
 
@@ -112,7 +112,7 @@ The entries below summarize requests and results from the milestone logs and lin
 
 **Task / Method:** Correct the restore fixture reviewed in PR #31.
 
-**Prompt / Question Asked:** Sabid requested a fix for cyber-kuro’s PR #31 finding. The test kept a reference to the live board, so it could pass without demonstrating that loading restored the saved position.
+**Review finding:** In PR #31, cyber-kuro identified a fixture that retained the live board. It could pass even if loading failed to restore the saved position.
 
 **Code / Idea Used:** Codex changed the test to save to a temporary chess file, change the live position, and reload an independent board. It then checked the restored pieces, moved flags, captures, stale releases, and Undo.
 
@@ -124,7 +124,7 @@ The entries below summarize requests and results from the milestone logs and lin
 
 **Task / Method:** Validate GUI moves before changing board state, turn, or history.
 
-**Prompt / Question Asked:** Sabid requested an incremental review of his assignment, then asked Codex to apply the controller change, update his old mouse test, and verify his scope before publication.
+**Request summary:** Update the existing mouse movement test for Phase 3, exercise the controller’s legal-move guard, and run the tests.
 
 **Code / Idea Used:** Codex traced the GUI path, proposed reusing `Board.getLegalMoves`, and implemented the guard and status feedback. Codex updated the tests to reject E2–E5, accept E2–E4 and D7–D5, and capture on D5. The tests check both the visible board and the turn and history after rejection.
 
@@ -134,7 +134,7 @@ The entries below summarize requests and results from the milestone logs and lin
 
 **Task / Method:** Repair the shared regression fixtures and the status-listener Javadoc.
 
-**Prompt / Question Asked:** Sabid requested two passes over Towsif’s PR #38 feedback. The first concerned tests that still assumed Phase 2 movement rules. The follow-up concerned the status-listener Javadoc and the test totals in the PR description.
+**Review sequence:** Towsif’s first round on PR #38 identified fixtures that still assumed Phase 2 movement rules. The follow-up covered the status-listener Javadoc and test totals in the PR description.
 
 **Code / Idea Used:** Codex replaced illegal fixture moves in the board-view, capture, Undo, and save/load tests. The attempted king-capture test now checks that rejection preserves the position and game state. Codex also corrected a Javadoc parameter tag.
 
@@ -146,7 +146,7 @@ The entries below summarize requests and results from the milestone logs and lin
 
 **Task / Method:** Piece selection, legal destination hints, and drag previews.
 
-**Prompt / Question Asked:** Sabid asked to check the team’s progress and start his next milestone. After confirming PR #38 had merged, Codex began with selection during check.
+**Integration context:** PR #38 had merged. The first controller change concerned which pieces a player could select or drag while their king was in check.
 
 **Code / Idea Used:** Codex found that the board already filtered out replies that left the king in check, but the GUI still allowed a player to select and start dragging a piece with no legal reply. Codex reused the legal-destination list for selection and hints, and made the drag preview depend on successful selection.
 
@@ -156,7 +156,7 @@ The entries below summarize requests and results from the milestone logs and lin
 
 **Task / Method:** History display and save/load of a checking move.
 
-**Prompt / Question Asked:** Sabid agreed to proceed with the proposed history update and later requested a commit, push, and PR.
+**Verification scope:** Follow a checking move from its history entry through save and reload, including the reply that blocks the check.
 
 **Code / Idea Used:** Codex recorded whether an accepted move gave check and added the `+` marker to the displayed move. Optional saved-history metadata preserves the marker when reloading a game and keeps older saves readable.
 
@@ -166,7 +166,7 @@ The entries below summarize requests and results from the milestone logs and lin
 
 **Task / Method:** Dev 3's mouse controls for castling and en passant.
 
-**Prompt / Question Asked:** Sabid requested the latest integrated board, implementation of his two assigned gestures, a running log, and a final test run.
+**Implementation scope:** Connect castling and en passant to the existing click and drag controls. Exercise both gestures and verify the board after Undo.
 
 **Code / Idea Used:** Codex traced clicks and drags to the same controller and identified the existing castling handler and chronological move history as inputs for the two gestures.
 
@@ -176,13 +176,13 @@ Codex wired both gestures through the controller. Castling uses the existing rul
 
 ### November 29, 2026 · PR #44 integration with dev
 
-Sabid requested a sync and test run before updating the PR. Codex resolved the controller conflict with dev at `be90cd1` by retaining AI promotion and turn handling and reversing castling and en passant inside the shared single-move Undo operation. The integrated runner passed 1,605 headless and 1,688 desktop checks. The standalone castling suite passed 3,095 assertions and the AI stress suite passed 1,005 assertions over 100 legal plies. Strict Javadoc passed.
+PR #44 overlapped with the AI promotion and Undo changes on dev. Codex resolved the controller conflict with dev at `be90cd1` by retaining AI promotion and turn handling and reversing castling and en passant inside the shared single-move Undo operation. The integrated runner passed 1,605 headless and 1,688 desktop checks. The standalone castling suite passed 3,095 assertions and the AI stress suite passed 1,005 assertions over 100 legal plies. Strict Javadoc passed.
 
 ## Phase 3, Milestone 4 — Peer review and personal AI log
 
 ### November 29, 2026 · Promotion and Undo after the Milestone 3 merge
 
-**Prompt / Question Asked:** Sabid asked Codex to re-review [AJV’s PR #46](https://github.com/RFahmiTXST/TeamZeroInternships/pull/46), verify promotion and Undo against the latest dev, and approve and merge if the full tests passed.
+**Request summary:** Recheck human and AI promotion and Undo on the integrated revision of [AJV’s PR #46](https://github.com/RFahmiTXST/TeamZeroInternships/pull/46). Sabid authorized approval and merge if the tests passed.
 
 **Code / Idea Used:** Codex checked revision `c76a1e7` after it incorporated dev at `45d1dac` (PR #44). The review followed human promotion selection and cancellation, AI promotion without a dialog, and the move history used to reverse promotion, castling, and en passant.
 
@@ -190,7 +190,7 @@ Sabid requested a sync and test run before updating the PR. Codex resolved the c
 
 ### November 29, 2026 · Final documentation review
 
-**Prompt / Question Asked:** Sabid asked to start Milestone 4. The team plan assigns Dev 3 personal log verification and cross-peer review.
+**Review scope:** The team plan assigns Dev 3 personal log verification and cross-peer review. The first diagram check compared the UML ownership claim with the fields in `Board.java`.
 
 **Code / Idea Used:** Codex checked the milestone coverage in this log, inspected the four personal log files on dev, and compared the diagram in [Rayed’s PR #48](https://github.com/RFahmiTXST/TeamZeroInternships/pull/48) at `8de1201` with the production source. The diagram describes Board as owning 64 Position objects. In `src/board/Board.java`, the board stores an 8×8 array of piece references. Position values identify coordinates and are created as needed. The diagram should distinguish the 64 squares from the lifetime of Position objects and update both exports.
 
@@ -198,7 +198,7 @@ Sabid requested a sync and test run before updating the PR. Codex resolved the c
 
 ### November 29, 2026 · Follow-up on the exported diagram and peer audit
 
-**Prompt / Question Asked:** Sabid asked Codex to submit the change request on PR #48, then fetch the revision, inspect the SVG and PNG, and continue his Milestone 4 review.
+**Review sequence:** Request the relationship correction on PR #48, then inspect the revised diagram and its PNG export.
 
 **Code / Idea Used:** Codex [submitted the review](https://github.com/RFahmiTXST/TeamZeroInternships/pull/48#pullrequestreview-6105850355) and compared the original diagram with Rayed’s revision `007935b`. The SVG replaces the composition diamond and multiplicities with a dashed dependency and corrects the legend. The regenerated master PNG measures 5,880 × 4,140 pixels at 300 DPI. At native resolution its class boxes cover the ends of the “uses coordinates” label. The UML specification in the team plan also retains the old ownership wording.
 
@@ -206,7 +206,7 @@ Sabid requested a sync and test run before updating the PR. Codex resolved the c
 
 ### Final verification of the Board–Position correction
 
-**Prompt / Question Asked:** Sabid asked Codex to post the remaining readability and plan issues on PR #48, then verify the fixes before finishing his Milestone 4 work.
+**Follow-up scope:** Verify that the full label is visible in the regenerated PNG and that the plan describes the same relationship as the diagram.
 
 **Code / Idea Used:** Codex compared the SVG, exported PNG, and plan in Rayed’s [follow-up PR #50](https://github.com/RFahmiTXST/TeamZeroInternships/pull/50) at `ce7f3db` with dev at `72133b7`. A native-resolution crop of the new 5,880 × 4,140, 300 DPI PNG showed the entire “uses coordinates” label between the class boxes. The plan now lists the piece grid under composition and the use of Position values under dependency.
 
@@ -214,4 +214,4 @@ Sabid requested a sync and test run before updating the PR. Codex resolved the c
 
 ### Final review of Dev 2’s milestone audit
 
-Sabid asked Codex to review [AJV’s PR #49](https://github.com/RFahmiTXST/TeamZeroInternships/pull/49) and merge it if it passed review. Codex checked the two Markdown files at `9778b57` against the PR #48 history and verified that the plan kept shared team tasks open. The whitespace check passed. Codex approved the PR and verified the merge on dev at `cc181b4`. This documentation-only review did not require another Java test run.
+The review of [AJV’s PR #49](https://github.com/RFahmiTXST/TeamZeroInternships/pull/49) covered the audit log and milestone plan. Codex checked the two Markdown files at `9778b57` against the PR #48 history and verified that the plan kept shared team tasks open. The whitespace check passed. Codex approved the PR and verified the merge on dev at `cc181b4`. This documentation-only review did not require another Java test run.
