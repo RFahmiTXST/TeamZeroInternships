@@ -273,3 +273,228 @@ regression testing and strict Javadoc audit reproducible.
 ### Scope and Collaboration
 
 This M4 contribution focuses on Dev 4's QA and documentation responsibilities. Dev 1 owns architectural review and the final `dev` to `main` release. GUI screenshots, the submission PDF, and peer evaluations are team-wide responsibilities. Verification results and checklist items must be updated only after the corresponding tests are run.
+
+## Phase 3 Milestone 1 — Legal Movement and Turn Enforcement QA
+
+### AI Assistance
+Used ChatGPT to review the Phase 3 plan, identify existing
+interfaces, and design regression tests without modifying
+teammates' production code.
+
+### Implementation
+- Added Dev4M1RulesTest.java with 54 movement assertions.
+- Added Dev4M1TurnTest.java with 34 GUI assertions.
+- Registered core rules coverage through LegalMoveTest.java.
+- Tested Rook, Bishop, Queen, Knight, and Pawn movement.
+- Tested obstacle blocking, captures, and piece ownership.
+- Tested invalid moves, turn switching, history preservation,
+  and Undo-state preservation.
+
+### Verification
+- Core rules: 54 passed, 0 failed.
+- GUI turn tests: 34 assertions executed.
+- GUI turn tests returned exit code 1 against the current dev.
+- Failures identify missing Phase 3 GUI move restrictions.
+- Full successful GUI verification depends on Dev 3 PR #38.
+
+### Result
+Completed Dev 4's M1 regression test implementation.
+
+## Phase 3 Milestone 2 — Checkmate, Stalemate, and Endgame Integration
+
+### Task
+Implement Dev 4's assigned Phase 3 M2 responsibilities, including checkmate detection, stalemate detection, and the replacement of the Phase 2 King-capture endgame with a proper checkmate and stalemate system.
+
+### AI Assistance
+I used ChatGPT to review the Phase 3 Milestone 2 requirements, understand the existing project architecture, and develop the checkmate and stalemate implementation.
+
+I reviewed the proposed changes and executed the verification scripts locally.
+
+### Implementation
+- Implemented `Board.isCheckmate(Color)` to detect when a player is in check and has no legal moves.
+- Implemented `Board.isStalemate(Color)` to detect when a player is not in check but has no legal moves.
+- Added `CheckmateHandler.java` for checkmate victory and stalemate draw notifications.
+- Integrated completed-game tracking into `GUIController`.
+- Prevented additional moves after checkmate or stalemate.
+- Preserved New Game, Save Game, and game-review functionality.
+- Replaced the active King-capture endgame flow with the new endgame handler.
+- Added checkmate notation (`#`) to the final move in the history.
+- Updated game persistence to support checkmate notation and completed positions.
+- Added `Dev4M2EndgameRulesTest.java` for board-level testing.
+- Added `Dev4M2EndgameTest.java` for GUI and endgame testing.
+
+### Issues Encountered and Resolved
+During implementation, compilation initially failed because the new `CheckmateHandler` and GUI tests depended on controller methods that had not yet been integrated.
+
+ChatGPT helped identify these issues and prepare corrected integration scripts. After applying the corrections, the project compiled and all executed test suites passed.
+
+### Verification
+- Java 17 compilation: PASS.
+- M2 board regression tests: PASS.
+- M2 GUI regression tests: PASS.
+- Shared TestRunner: 1,321 passed, 0 failed.
+- UtilsTest: 28 passed, 0 failed.
+- Combined shared and utility assertions: 1,349 passed, 0 failed.
+- Final regression exit code: 0.
+
+### Result
+Completed Dev 4's Phase 3 Milestone 2 implementation and local verification.
+
+The checkmate and stalemate engine, GUI endgame handling, movement restrictions, history notation, and Save/Load compatibility passed the automated tests.
+
+Final integration with the other developers' Phase 3 M2 contributions remains subject to team review and combined regression testing.
+
+### AI Assistance
+
+I used ChatGPT to review the Phase 3 Milestone 3 requirements, examine the existing castling implementation, and develop additional regression tests.
+
+I reviewed the test implementation and executed the verification commands locally.
+
+### Implementation
+
+#### Castling Rules QA
+
+Added `test/core/Dev4M3CastlingQATest.java`.
+
+The tests verify:
+
+- White and Black kingside castling.
+- White and Black queenside castling.
+- Correct King and Rook destinations.
+- Rejection when the King or Rook previously moved.
+- Rejection when pieces block the castling path.
+- Rejection when the King is already in check.
+- Rejection when the King crosses an attacked square.
+- Rejection when the King would land in check.
+- Correct detection of Pawn-controlled squares.
+- Preservation of piece positions, movement flags, and captured-piece records after rejected castling attempts.
+
+#### AI Stress QA
+
+Added `test/ai/AITest.java`.
+
+The test evaluates Dev 1's AI implementation using two scenarios:
+
+1. Novice Minimax playing Black against RandomAI playing White.
+2. Intermediate Minimax playing White against a heuristic opponent playing Black.
+
+Each scenario executes 50 individual moves (plies), for a total of 100 plies.
+
+The stress test checks:
+
+- AI-generated moves are legal.
+- No unexpected exceptions occur.
+- AI decisions do not unintentionally modify the input board.
+- Move generation completes within the specified two-second decision limit.
+- Test scenarios can continue after terminal positions through controlled resets.
+
+### Verification Results
+
+#### Castling QA
+
+- Test: `core.Dev4M3CastlingQATest`
+- Assertions passed: 3,095
+- Assertions failed: 0
+- Exit code: 0
+
+#### AI Stress QA
+
+- Test: `ai.AITest`
+- Tested against Dev 1's PR #45 feature branch.
+- Scenario 1: 50 legal plies completed.
+- Scenario 2: 50 legal plies completed.
+- Total: 100 legal plies.
+- Assertions passed: 1,005.
+- Assertions failed: 0.
+- Worst observed AI decision time: 5 ms.
+- Exit code: 0.
+
+### Result
+
+Completed Dev 4's M3 castling verification with 3,095 passing assertions.
+
+Implemented and successfully tested the AI stress suite against Dev 1's feature branch with 100 legal plies and 1,005 passing assertions.
+
+Final AI integration verification completed.
+
+## Phase 3 Milestone 4 — Final QA, Documentation, and Submission (2026-11-30)
+
+### Role
+
+Developer 4 — Quality Assurance and Project Management
+
+### AI Tool Used
+
+OpenAI ChatGPT
+
+### AI Assistance
+
+I used ChatGPT to help organize the final Phase 3 verification workflow, review the M4 documentation requirements, troubleshoot Javadoc execution on Windows.
+
+I reviewed the suggestions, executed the verification commands locally, and checked the resulting documentation.
+
+### Automated Quality Assurance
+
+I ran the following regression suites:
+
+1. `TestRunner`
+2. `core.Dev4M3CastlingQATest`
+3. `ai.AITest`
+4. `board.Dev4M2EndgameRulesTest`
+5. `test.gui.Dev4M2EndgameTest`
+6. `test.gui.SabidM4EventTest`
+7. `test.gui.CheckHighlightTest`
+8. `test.gui.MoveHintTest`
+9. `test.gui.MouseMovementTest`
+10. `pieces.PawnPromotionTest`
+
+All ten suites completed successfully.
+
+The tests covered core gameplay, castling, endgame handling, AI behavior, GUI events, check highlighting, legal move hints, mouse movement, and pawn promotion.
+
+### Strict Javadoc Verification
+
+I generated the project's API documentation using the JDK 25 Javadoc tool with the following strict options:
+
+`-private -Xdoclint:all -Werror`
+
+The initial command failed because `javadoc` was not available through the Windows PATH.
+
+I resolved this by executing the installed Javadoc executable directly:
+
+`C:\Program Files\Java\jdk-25\bin\javadoc.exe`
+
+The strict Javadoc generation then completed successfully.
+
+Verification results:
+
+- Javadoc warnings: 0
+- Javadoc errors: 0
+- Javadoc exit code: 0
+- HTML documentation generated successfully
+- `out/javadoc/index.html` opened and inspected in a browser
+
+The generated documentation includes the chess engine, board classes, piece hierarchy, controller, GUI, and AI components.
+
+### Phase 3 Submission PDF
+
+I assembled and reviewed the final Phase 3 documentation PDF.
+
+The report contains:
+
+- An overview of the completed application.
+- An explanation of the system architecture.
+- Core chess rules and special-move functionality.
+- AI opponent implementation details.
+- Automated testing and verification evidence.
+- Actual GUI screenshots demonstrating Check, Checkmate, AI play, and move hints.
+- Sectional UML diagrams and the master system diagram.
+
+### Result
+
+- Automated regression suites: 10 passed
+- Strict Javadoc: PASS
+- Javadoc warnings: 0
+- Javadoc errors: 0
+- Final PDF: completed and reviewed
+- UML documentation: included in the submission report

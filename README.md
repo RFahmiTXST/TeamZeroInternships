@@ -22,7 +22,7 @@
 
 ---
 
-## ♟️ Current Project: Console Chess (Phase 1)
+## ♟️ Console Chess (Phase 1) (Historical)
 
 A two-player chess game that runs in the console, written in Java. The board is drawn as ASCII text
 and moves are typed in standard notation such as `E2 E4`.
@@ -194,8 +194,7 @@ See [Milestone 4 QA report](docs/M4_QA_SABID.md) for validation and remaining re
   [Offers]             => 0
   ```
 
-<!-- DEV4_PHASE2_README_START -->
-## Phase 2 — Swing Chess GUI
+## Phase 2 — Swing Chess GUI (Historical)
 
 Phase 2 adds a desktop GUI using Java Swing while retaining the Phase 1 console game. The desktop window opens by default on a machine with a graphical display. The GUI demonstrates the features assigned in `docs/PHASE2_PLAN.md`; it is **not a full tournament-rules chess engine**.
 
@@ -298,4 +297,151 @@ Capture the current running GUI, save the images in `docs/screenshots/`, and add
 - `phase2_07_history_undo.png` — move-history table and Undo control.
 
 Once captured, insert Markdown image links such as `![Phase 2 initial board](docs/screenshots/phase2_01_initial_board.png)` here. Do not add broken image links before the files are available.
-<!-- DEV4_PHASE2_README_END -->
+
+## ♟️ Phase 3 — Complete Chess Game (Final Release)
+
+Team Zero's Phase 3 project is a playable Java chess application that integrates the original chess rules engine with a Swing graphical interface and a computer opponent.
+
+Phase 3 builds on the previous console and GUI implementations by enforcing legal moves, king safety, checkmate, stalemate, and special chess rules.
+
+### Features
+
+| Category | Implementation |
+|---|---|
+| Chessboard | Interactive 8×8 board with click-to-move and drag-and-drop |
+| Legal movement | Piece-specific rules, path blocking, captures, and turn enforcement |
+| King safety | Rejects moves that leave the current player's king in check |
+| Check | Visual highlighting and status messages |
+| Checkmate | Detects checkmate, announces the winner, and ends normal play |
+| Stalemate | Detects positions with no legal moves and no check |
+| Castling | Kingside and queenside castling with legality checks |
+| En passant | Supports eligible pawn captures |
+| Pawn promotion | Supports Queen, Rook, Bishop, and Knight |
+| AI opponent | Minimax search with alpha-beta pruning and selectable difficulty |
+| GUI responsiveness | Background AI calculations using SwingWorker |
+| Game management | New Game, Save/Load, Undo, history, and captured pieces |
+| Customization | Board themes, piece styles, and display settings |
+
+### System Architecture
+
+The application separates its responsibilities into three layers:
+
+1. **Presentation:** Java Swing interface, board rendering, menus, dialogs, and move history.
+2. **Controller:** GUIController handles player interaction, move validation, game state transitions, and AI scheduling.
+3. **Domain and AI:** Board, Piece subclasses, AttackDetector, special moves, and the AI decision engine.
+
+The domain logic is separated from Swing-specific presentation code.
+
+### Requirements
+
+- Java Development Kit (JDK) 17 or newer
+- Windows, Linux, or macOS with Java installed
+- A graphical desktop environment for the Swing interface
+
+No external Java libraries are required.
+
+### Build and Run (Windows PowerShell)
+
+From the repository root:
+
+```powershell
+New-Item -ItemType Directory -Force out | Out-Null
+
+$sources = (Get-ChildItem -Path .\src,.\test -Recurse -Filter *.java).FullName
+
+javac --release 17 -d out $sources
+
+if ($LASTEXITCODE -ne 0) {
+    throw "Compilation failed"
+}
+
+java -cp out Main
+```
+
+For the console version:
+
+```powershell
+java -cp out Main --console
+```
+
+### Automated Testing
+
+The project includes regression tests for the chess engine, GUI behavior, endgame rules, castling, promotion, and AI.
+
+After compiling, execute the following tests:
+
+```powershell
+$suites = @(
+    "TestRunner",
+    "core.Dev4M3CastlingQATest",
+    "ai.AITest",
+    "board.Dev4M2EndgameRulesTest",
+    "test.gui.Dev4M2EndgameTest",
+    "test.gui.SabidM4EventTest",
+    "test.gui.CheckHighlightTest",
+    "test.gui.MoveHintTest",
+    "test.gui.MouseMovementTest",
+    "pieces.PawnPromotionTest"
+)
+
+foreach ($suite in $suites) {
+    java -ea '-Djava.awt.headless=true' -cp out $suite
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "Test failed: $suite"
+    }
+
+    Write-Host "PASS: $suite"
+}
+```
+
+### Javadoc Documentation
+
+Generate API documentation with strict validation:
+
+```powershell
+javadoc -private -Xdoclint:all -Werror `
+    -d out/javadoc `
+    (Get-ChildItem -Path .\src -Recurse -Filter *.java).FullName
+```
+
+If `javadoc` is not available in PATH, use the executable from your installed JDK.
+
+For the verified Windows JDK 25 installation:
+
+```powershell
+& "C:\Program Files\Java\jdk-25\bin\javadoc.exe" `
+    -private -Xdoclint:all -Werror `
+    -d out/javadoc `
+    (Get-ChildItem -Path .\src -Recurse -Filter *.java).FullName
+```
+
+Open the generated documentation:
+
+```powershell
+Start-Process ".\out\javadoc\index.html"
+```
+
+The Phase 3 M4 Javadoc audit completed with zero warnings and zero errors.
+
+### Final Project Documentation
+
+The Phase 3 report includes gameplay screenshots, implementation details, verification evidence, and UML diagrams.
+
+- [Phase 3 Documentation PDF](docs/TeamZero_Phase3_Documentation.pdf)
+- [Master UML Class Diagram (SVG)](docs/uml/TeamZero_Phase3_UML_Class_Diagram.svg)
+- [Master UML Class Diagram (PNG)](docs/uml/TeamZero_Phase3_UML_Class_Diagram.png)
+- [Phase 3 Development Plan](docs/PHASE3_PLAN.md)
+- [Developer 4 Final QA Report](docs/DEV4_PHASE3_M4_QA.md)
+
+### Final Verification
+
+The Phase 3 M4 local verification covered:
+
+- Java 17-targeted compilation
+- Ten automated test suites
+- Strict Javadoc generation with zero warnings and errors
+- Gameplay evidence for check, checkmate, AI play, and move hints
+- UML documentation for the integrated application
+
+Detailed results are recorded in the Developer 4 M4 QA report.

@@ -1,5 +1,6 @@
 package board;
 
+import core.AttackDetector;
 import pieces.Piece;
 import pieces.Color;
 import pieces.Bishop;
@@ -258,6 +259,27 @@ public class Board {
     }
 
     /**
+     * Locates the board coordinate of the specified side's King.
+     *
+     * @param color the color of the King to locate
+     * @return the King's {@link Position} on the board grid, or null if absent
+     */
+    private Position findKingPosition(Color color) {
+        if (color == null) {
+            return null;
+        }
+        for (int row = 0; row < SIZE; row++) {
+            for (int column = 0; column < SIZE; column++) {
+                Piece piece = squares[row][column];
+                if (piece instanceof King && piece.getColor() == color) {
+                    return new Position(row, column);
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
      * Checks if a given color's king is currently under attack (in check).
      * 
      * @param color The color to check.
@@ -265,30 +287,190 @@ public class Board {
      *         false when it is not targeted or the king is absent
      */
     public boolean isCheck(Color color) {
-        if (color == null) {
-            return false;
-        }
-
-        Position kingPosition = null;
-        for (Piece piece : getPieces(color)) {
-            if (piece instanceof King) {
-                kingPosition = piece.getPosition();
-                break;
-            }
-        }
-
+        Position kingPosition = findKingPosition(color);
         if (kingPosition == null) {
             return false;
         }
+        Color opponent = (color == Color.WHITE) ? Color.BLACK : Color.WHITE;
+        return AttackDetector.isSquareAttacked(this, kingPosition, opponent);
+    }
 
-        Color opponent = color == Color.WHITE ? Color.BLACK : Color.WHITE;
-        for (Piece opponentPiece : getPieces(opponent)) {
-            List<Position> possibleMoves = opponentPiece.possibleMoves(this);
-            if (possibleMoves != null && possibleMoves.contains(kingPosition)) {
+    /**
+     * Checks if executing a hypothetical move would leave or expose the friendly King in check.
+     *
+     * <p>Creates a lightweight trial move directly on the board grid, evaluates King safety
+     * using {@link AttackDetector#isSquareAttacked(Board, Position, Color)}, and restores the
+     * exact pre-trial board and piece state in a {@code finally} block.</p>
+     *
+     * @param from the starting position of the moving piece
+     * @param to the target destination position
+     * @param color the color of the moving player
+     * @return true if moving from {@code from} to {@code to} is invalid or leaves/exposes
+     *         the friendly King in check; false otherwise
+     */
+    public boolean wouldExposeKing(Position from, Position to, Color color) {
+        if (from == null || to == null || !from.isOnBoard() || !to.isOnBoard() || color == null) {
+            return true;
+        }
+        Piece movingPiece = getPiece(from);
+        if (movingPiece == null || movingPiece.getColor() != color) {
+            return true;
+        }
+        Piece captured = getPiece(to);
+        if (from.equals(to) || (captured != null && captured.getColor() == color)) {
+            return true;
+        }
+        boolean wasMoved = movingPiece.hasMoved();
+        Position previousPosition = movingPiece.getPosition();
+        try {
+            squares[from.getRow()][from.getColumn()] = null;
+            squares[to.getRow()][to.getColumn()] = movingPiece;
+            movingPiece.move(to);
+            Position targetKingPos = (movingPiece instanceof King) ? to : findKingPosition(color);
+            if (targetKingPos == null) {
+                return false;
+            }
+            Color opponentColor = (color == Color.WHITE) ? Color.BLACK : Color.WHITE;
+            return AttackDetector.isSquareAttacked(this, targetKingPos, opponentColor);
+        } finally {
+            squares[from.getRow()][from.getColumn()] = movingPiece;
+            squares[to.getRow()][to.getColumn()] = captured;
+            movingPiece.restoreState(previousPosition, wasMoved);
+        }
+    }
+
+    /**
+     * Convenience alias for {@link #wouldExposeKing(Position, Position, Color)}.
+     *
+     * @param from the starting position
+     * @param to the destination position
+     * @param color the player's color
+     * @return true if the move would leave the friendly King in check; false otherwise
+     */
+    public boolean wouldLeaveInCheck(Position from, Position to, Color color) {
+        return wouldExposeKing(from, to, color);
+    }
+
+    /**
+     * Calculates all strictly legal moves for the piece at the given position,
+     * ensuring that no move leaves the friendly King in check and an opponent King is never captured.
+     *
+     * @param position the board coordinate of the piece to move
+     * @param color the color of the player whose turn it is
+     * @return a list of legal destination positions; empty if position is invalid, empty,
+     *         or piece does not belong to the specified color
+     */
+    public List<Position> getLegalMoves(Position position, Color color) {
+        if (position == null || !position.isOnBoard() || color == null) {
+            return new ArrayList<>();
+        }
+        Piece piece = getPiece(position);
+        if (piece == null || piece.getColor() != color) {
+            return new ArrayList<>();
+        }
+        List<Position> candidates = piece.possibleMoves(this);
+        if (candidates == null || candidates.isEmpty()) {
+            return new ArrayList<>();
+        }
+        List<Position> legalMoves = new ArrayList<>();
+        for (Position target : candidates) {
+            if (target == null || !target.isOnBoard()) {
+                continue;
+            }
+            // In standard chess rules, an opponent's King cannot be captured
+            Piece destPiece = getPiece(target);
+            if (destPiece instanceof King) {
+                continue;
+            }
+            if (!wouldExposeKing(position, target, color)) {
+                legalMoves.add(target);
+            }
+        }
+        return legalMoves;
+    }
+
+    /**
+     * Calculates all strictly legal moves for the piece at the given position,
+     * using the color of the piece occupying that square.
+     *
+     * @param position the board coordinate of the piece to move
+     * @return a list of legal destination positions; empty if position is empty or invalid
+     */
+    public List<Position> getLegalMoves(Position position) {
+        if (position == null || !position.isOnBoard()) {
+            return new ArrayList<>();
+        }
+        Piece piece = getPiece(position);
+        if (piece == null) {
+            return new ArrayList<>();
+        }
+        return getLegalMoves(position, piece.getColor());
+    }
+
+    /**
+     * Reports whether the given side is in check and has no legal reply.
+     * Invalid/incomplete boards without both Kings are not completed games.
+     *
+     * @param color side whose King is evaluated
+     * @return true only when in check with zero legal moves
+     */
+    public boolean isCheckmate(Color color) {
+        if (!hasBothKings(color) || !isCheck(color)) {
+            return false;
+        }
+        return !hasAnyLegalMove(color);
+    }
+
+    /**
+     * Reports whether the given side is not in check but has no legal move.
+     * Invalid/incomplete boards without both Kings are not treated as draws.
+     *
+     * @param color side to evaluate
+     * @return true when not in check and no legal move exists
+     */
+    public boolean isStalemate(Color color) {
+        if (!hasBothKings(color) || isCheck(color)) {
+            return false;
+        }
+        return !hasAnyLegalMove(color);
+    }
+
+    /**
+     * Reports whether both players have a King on the board.
+     *
+     * @param color side for which a King is required
+     * @return true if both the requested side and its opponent have a King
+     */
+    private boolean hasBothKings(Color color) {
+        return hasKing(color) && hasKing(color == Color.WHITE ? Color.BLACK : Color.WHITE);
+    }
+
+    /**
+     * Reports whether the requested player has a King on the board.
+     *
+     * @param color player to examine
+     * @return true if the player has a King; false for null or a missing King
+     */
+    private boolean hasKing(Color color) {
+        if (color == null) return false;
+        for (Piece piece : getPieces(color)) {
+            if (piece instanceof King) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Searches for at least one legal move available to the player.
+     *
+     * @param color player whose moves are examined
+     * @return true if at least one legal move exists
+     */
+    private boolean hasAnyLegalMove(Color color) {
+        for (Piece piece : getPieces(color)) {
+            if (!getLegalMoves(piece.getPosition(), color).isEmpty()) {
                 return true;
             }
         }
         return false;
     }
 }
-

@@ -29,6 +29,16 @@ public class TestRunner {
         core.AttackDetectorTest.main(args);
         core.CastlingTest.main(args);
 
+        // Dev 1: Milestone 1 & 2 Legal Moves & King Safety tests
+        System.out.println("\nRunning Dev 1 M1 Legal Move tests...\n");
+        core.LegalMoveTest.main(args);
+        System.out.println("\nRunning Dev 1 M2 King Safety & Pin tests...\n");
+        core.Dev1M2Test.main(args);
+
+        // Dev 1: Milestone 3 AI Chess Player Engine & GUI integration tests
+        System.out.println("\nRunning Dev 1 M3 AI Chess Player tests...\n");
+        ai.Dev1M3Test.main(args);
+
         // Dev 1: Rook, Bishop, Queen and Knight tests
         System.out.println("\nRunning other piece movement tests...\n");
         pieces.PieceMovementTest.main(args);
@@ -39,6 +49,14 @@ public class TestRunner {
         test.gui.BoardPanelTest.main(args);
         test.gui.GuiSmokeTest.main(args);
         test.gui.GUIControllerTest.main(args);
+        test.gui.Dev1M1Test.main(args);
+        test.gui.MoveHintTest.main(args);
+        test.gui.CheckHighlightTest.main(args);
+        try {
+            test.gui.PromotionTest.main(args);
+        } catch (Exception exception) {
+            throw new IllegalStateException("Promotion tests failed", exception);
+        }
         test.gui.CaptureAndTurnTest.main(args);
         test.gui.MouseMovementTest.main(args);
         test.gui.HistoryPanelTest.main(args);

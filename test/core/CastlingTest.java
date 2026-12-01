@@ -136,17 +136,12 @@ public final class CastlingTest {
                 label + " preserves board"
         );
     }
-
-    /**
-     * Runs all castling tests.
-     *
-     * @param args unused arguments
-     */
-
     /**
      * Verifies castling through Player.makeMove().
+     *
+     * @param color player performing the castle
+     * @param kingside whether to castle kingside
      */
-
     private static void verifyPlayerCastling(
             Color color, boolean kingside) {
 
@@ -194,7 +189,11 @@ public final class CastlingTest {
                 label + " original Rook square cleared"
         );
     }
-
+        /**
+     * Runs all castling tests.
+     *
+     * @param args unused arguments
+     */
     public static void main(String[] args) {
 
         System.out.println("Running castling tests...\n");

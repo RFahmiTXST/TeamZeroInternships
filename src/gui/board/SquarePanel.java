@@ -11,6 +11,12 @@ import javax.swing.SwingConstants;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.BasicStroke;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.RadialGradientPaint;
+import java.awt.geom.Point2D;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.awt.event.FocusAdapter;
@@ -26,7 +32,7 @@ import java.awt.event.MouseEvent;
  *
  * @author Dev 2 (Abid - Primary Owner) &amp; Dev 1 (Rayed - Architecture)
  */
-public class SquarePanel extends JPanel {
+public final class SquarePanel extends JPanel {
 
     /** Generated serial version UID for Swing serialization compatibility. */
     private static final long serialVersionUID = 1L;
@@ -43,7 +49,7 @@ public class SquarePanel extends JPanel {
     private static final Color HOVER_BORDER_COLOR = new Color(112, 58, 72);
 
     /** Coordinate position of this square on the board. */
-    private final Position position;
+    private transient final Position position;
     /** Whether this square has a light alternating color. */
     private final boolean lightSquare;
     /** Label hosting the piece icon. */
@@ -55,7 +61,7 @@ public class SquarePanel extends JPanel {
     private Color darkColor = DEFAULT_DARK_COLOR;
 
     /** The piece currently occupying this square, or null if empty. */
-    private Piece currentPiece;
+    private transient Piece currentPiece;
     /** Whether this square is currently selected by the user. */
     private boolean selected;
     /** Whether this square is highlighted. */
@@ -64,6 +70,15 @@ public class SquarePanel extends JPanel {
     private boolean hovered;
     /** Whether this square has keyboard focus. */
     private boolean focused;
+    /** Whether this square is a legal destination for the selected piece. */
+    private boolean moveHint;
+    /** Whether the king on this square is under attack. */
+    private boolean kingInCheck;
+    /** Whether this square marks the rook's destination after castling. */
+    private boolean castlingRook;
+
+    /** Color used for legal move markers. */
+    private static final Color MOVE_HINT_COLOR = new Color(35, 150, 75, 180);
 
     /**
      * Constructs a SquarePanel at the given board position.
@@ -71,11 +86,12 @@ public class SquarePanel extends JPanel {
      * @param position coordinate position of the square
      */
     public SquarePanel(Position position) {
-        this.position = position;
-        // In standard chess: a1 is (row 0, col 0), (0+0)%2 == 0 which is dark.
-        this.lightSquare = ((position.getRow() + position.getColumn()) % 2 != 0);
+        super(new BorderLayout());
 
-        setLayout(new BorderLayout());
+        this.position = position;
+        this.lightSquare =
+                ((position.getRow() + position.getColumn()) % 2 != 0);
+
         setPreferredSize(new Dimension(80, 80));
 
         pieceLabel = new JLabel();
@@ -202,6 +218,99 @@ public class SquarePanel extends JPanel {
     }
 
     /**
+     * Sets the legal destination marker for this square.
+     * @param moveHint whether to display a destination marker
+     */
+    public void setMoveHint(boolean moveHint) {
+        this.moveHint = moveHint;
+        repaint();
+    }
+
+    /**
+     * Reports whether this square displays a legal destination marker.
+     * @return true when the marker is visible
+     */
+    public boolean hasMoveHint() {
+        return moveHint;
+    }
+
+    /**
+     * Sets the persistent warning for a king under attack.
+     * @param kingInCheck whether the king is in check
+     */
+    public void setKingInCheck(boolean kingInCheck) {
+        this.kingInCheck = kingInCheck;
+        repaint();
+    }
+
+    /**
+     * Reports whether the king warning is displayed.
+     * @return true when this square displays a check warning
+     */
+    public boolean isKingInCheck() {
+        return kingInCheck;
+    }
+
+    /**
+     * Sets the temporary castling rook destination marker.
+     * @param castlingRook whether the marker is visible
+     */
+    public void setCastlingRook(boolean castlingRook) {
+        this.castlingRook = castlingRook;
+        refreshAppearance();
+    }
+
+    /**
+     * Reports whether this square marks a castling rook destination.
+     * @return true when the castling marker is visible
+     */
+    public boolean isCastlingRook() {
+        return castlingRook;
+    }
+
+    /** Paints the check glow behind the piece and other interaction feedback. */
+    @Override
+    protected void paintComponent(Graphics graphics) {
+        super.paintComponent(graphics);
+        if (!kingInCheck || getWidth() <= 0 || getHeight() <= 0) return;
+        Graphics2D g = (Graphics2D) graphics.create();
+        try {
+            float radius = Math.max(getWidth(), getHeight()) * 0.7f;
+            g.setPaint(new RadialGradientPaint(new Point2D.Float(getWidth() / 2f, getHeight() / 2f),
+                    radius, new float[] {0f, 1f},
+                    new Color[] {new Color(220, 30, 30, 220), new Color(220, 30, 30, 45)}));
+            g.fillRect(0, 0, getWidth(), getHeight());
+        } finally {
+            g.dispose();
+        }
+    }
+
+    /** Paints the marker above the piece icon so capture targets remain visible. */
+    @Override
+    protected void paintChildren(Graphics graphics) {
+        super.paintChildren(graphics);
+        if (!moveHint) return;
+        Graphics2D g = (Graphics2D) graphics.create();
+        try {
+            g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            g.setColor(MOVE_HINT_COLOR);
+            int side = Math.min(getWidth(), getHeight());
+            if (currentPiece == null) {
+                int diameter = Math.max(4, side / 4);
+                g.fillOval((getWidth() - diameter) / 2, (getHeight() - diameter) / 2,
+                        diameter, diameter);
+            } else {
+                int inset = Math.max(4, side / 12);
+                g.setStroke(new BasicStroke(Math.max(2f, side / 18f)));
+                g.drawOval(inset, inset, Math.max(0, getWidth() - 2 * inset),
+                        Math.max(0, getHeight() - 2 * inset));
+            }
+        } finally {
+            g.dispose();
+        }
+    }
+
+    /**
      * Configures the theme colors for light and dark squares.
      *
      * @param lightColor background color for light squares
@@ -225,6 +334,9 @@ public class SquarePanel extends JPanel {
 
         if (selected) {
             setBorder(BorderFactory.createLineBorder(SELECTION_BORDER_COLOR, 3));
+            setBackground(baseColor);
+        } else if (castlingRook) {
+            setBorder(BorderFactory.createLineBorder(new Color(40, 170, 220), 3));
             setBackground(baseColor);
         } else if (highlighted || focused) {
             setBorder(BorderFactory.createLineBorder(HIGHLIGHT_TINT_COLOR, 2));

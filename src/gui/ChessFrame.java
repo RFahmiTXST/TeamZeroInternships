@@ -1,5 +1,7 @@
 package gui;
 
+import ai.AIDifficulty;
+import ai.GameMode;
 import board.Board;
 import gui.board.BoardPanel;
 import gui.board.BoardSize;
@@ -7,6 +9,7 @@ import gui.board.CapturedPiecesPanel;
 import gui.dialogs.SettingsDialog;
 
 import javax.swing.BorderFactory;
+import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -14,6 +17,7 @@ import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
+import javax.swing.JRadioButtonMenuItem;
 import javax.swing.KeyStroke;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
@@ -34,7 +38,7 @@ import java.awt.event.KeyEvent;
  *
  * @author Dev 1 (Rayed)
  */
-public class ChessFrame extends JFrame {
+public final class ChessFrame extends JFrame {
 
     /** Generated serial version UID for Swing serialization compatibility. */
     private static final long serialVersionUID = 1L;
@@ -47,7 +51,7 @@ public class ChessFrame extends JFrame {
     public static final int MIN_HEIGHT = 720;
 
     /** Mediates the active board model and its Swing view. */
-    private final GUIController controller;
+    private transient final GUIController controller;
     /** The central visual board panel component. */
     private final BoardPanel boardPanel;
     /** The status label displayed in the southern footer panel. */
@@ -107,9 +111,7 @@ public class ChessFrame extends JFrame {
         // Center: Chessboard panel
         this.boardPanel = new BoardPanel(board);
         this.controller = new GUIController(board, boardPanel);
-        // Dev 4 M2: show winner and exit only when a King is captured.
-        KingCaptureHandler kingCaptureHandler = new KingCaptureHandler(this);
-        controller.addCaptureListener(kingCaptureHandler::onPieceCaptured);
+        // Phase 3 M2: King captures are prohibited. Endgame dialog follows checkmate/stalemate.
         add(boardPanel, BorderLayout.CENTER);
         historyPanel = new HistoryPanel();
         capturedPanel = new CapturedPiecesPanel();
@@ -135,12 +137,14 @@ public class ChessFrame extends JFrame {
         statusLabel = new JLabel(controller.getStatusMessage(), SwingConstants.LEFT);
         statusLabel.setForeground(new Color(220, 224, 230));
         statusLabel.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        setStatusMessage(controller.getStatusMessage());
         statusPanel.add(statusLabel, BorderLayout.CENTER);
 
         add(statusPanel, BorderLayout.SOUTH);
 
         // Register controller status updates with the frame status bar
         controller.addStatusListener(this::setStatusMessage);
+        new CheckmateHandler(this, controller);
 
         // Top: Menu bar skeleton
         setJMenuBar(createMenuBarSkeleton());
@@ -162,6 +166,28 @@ public class ChessFrame extends JFrame {
         JMenu gameMenu = new JMenu("Game");
         gameMenu.add(gameMenuActions.createNewGameItem());
         gameMenu.addSeparator();
+
+        ButtonGroup modeGroup = new ButtonGroup();
+        for (GameMode mode : GameMode.values()) {
+            JRadioButtonMenuItem modeItem = new JRadioButtonMenuItem(
+                    mode.getDisplayName(), controller.getGameMode() == mode);
+            modeItem.addActionListener(e -> controller.setGameMode(mode));
+            modeGroup.add(modeItem);
+            gameMenu.add(modeItem);
+        }
+
+        JMenu difficultyMenu = new JMenu("AI Difficulty");
+        ButtonGroup difficultyGroup = new ButtonGroup();
+        for (AIDifficulty difficulty : AIDifficulty.values()) {
+            JRadioButtonMenuItem diffItem = new JRadioButtonMenuItem(
+                    difficulty.getDisplayName(), controller.getAiDifficulty() == difficulty);
+            diffItem.addActionListener(e -> controller.setAiDifficulty(difficulty));
+            difficultyGroup.add(diffItem);
+            difficultyMenu.add(diffItem);
+        }
+        gameMenu.add(difficultyMenu);
+        gameMenu.addSeparator();
+
         JMenuItem settingsItem = new JMenuItem("Settings...");
         settingsItem.setMnemonic('S');
         settingsItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_COMMA, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
@@ -181,6 +207,17 @@ public class ChessFrame extends JFrame {
         menuBar.add(optionsMenu);
 
         return menuBar;
+    }
+
+    /**
+     * Cancels any running background AI worker before releasing window resources.
+     */
+    @Override
+    public void dispose() {
+        if (controller != null) {
+            controller.cancelPendingAi();
+        }
+        super.dispose();
     }
 
     /**
@@ -233,6 +270,8 @@ public class ChessFrame extends JFrame {
     public void setStatusMessage(String message) {
         if (message != null) {
             statusLabel.setText(message);
+            statusLabel.setFont(statusLabel.getFont().deriveFont(
+                    controller.getBoard().isCheck(controller.getCurrentTurn()) ? Font.BOLD : Font.PLAIN));
         }
     }
 
