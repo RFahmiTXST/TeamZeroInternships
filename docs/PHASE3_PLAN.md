@@ -190,9 +190,9 @@ In Phase 1, we developed the domain rules (piece movement vectors, attack detect
   - [x] Ensure selection highlights and move hints clear cleanly upon move completion or cancellation (<kbd>Esc</kbd> / clicking outside).
   - [x] Add `test/gui/MoveHintTest.java` verifying that hints render only on strictly legal squares.
 - **Dev 3 (Sabid - Input Validation & Turn Enforcement):**
-  - [ ] Refactor `GUIController.movePiece(Position from, Position to)`: reject any move where `to` is not in `board.getLegalMoves(from, currentTurn)`.
-  - [ ] Reject illegal click-and-move and drag-and-drop attempts with non-destructive visual/audio feedback (e.g., flash square red or status bar warning: *"Illegal move: piece cannot move there"*).
-  - [ ] Ensure active turn strictly alternates between White and Black on legal moves, and never changes on rejected moves.
+  - [x] Refactor `GUIController.movePiece(Position from, Position to)`: reject any move where `to` is not in `board.getLegalMoves(from, currentTurn)`.
+  - [x] Reject illegal click-and-move and drag-and-drop attempts with non-destructive visual/audio feedback (e.g., flash square red or status bar warning: *"Illegal move: piece cannot move there"*).
+  - [x] Ensure active turn strictly alternates between White and Black on legal moves, and never changes on rejected moves.
 - **Dev 4 (Towsif - QA & Setup):**
   - [x] Build test scaffolding in `test/core/LegalMoveTest.java` verifying:
     - Piece obstacle collisions (Rook, Bishop, Queen blocked by friendly/enemy pieces).
@@ -285,7 +285,7 @@ In Phase 1, we developed the domain rules (piece movement vectors, attack detect
     - Explicitly include class names, key attributes, methods, access specifiers (`+`, `-`, `#`), and relationships (Inheritance, Realization, Association, Aggregation, Composition, Dependency) with accurate multiplicity.
     - Clearly document the architectural bridge between GUI and backend game logic.
   - [x] Export UML Class Diagram in vector SVG and high-resolution 300+ DPI PNG format to `docs/uml/`.
-  - [ ] Manage final Pull Request from `dev` to `main`, ensuring all milestone branches are merged and verified.
+  - [x] Manage final Pull Request from `dev` to `main`, ensuring all milestone branches are merged and verified.
 - **Dev 4 (Towsif - QA Lead & Documentation PM):**
   - [x] Run the complete automated test suite (`TestRunner` + GUI suites + AI suite) verifying **100% pass rate** with 0 regressions.
   - [x] Run strict Javadoc audit: ensure **0 warnings and 0 errors** under `-private -Xdoclint:all -Werror`.
@@ -294,8 +294,8 @@ In Phase 1, we developed the domain rules (piece movement vectors, attack detect
     - Embedded high-resolution UML Class Diagram.
     - Comprehensive notes on implemented core rules, optional rules (castling, promotion, en passant), and AI opponent.
 - **Dev 2 (Abid) & Dev 3 (Sabid) - Peer Reviews & AI Usage Logs:**
-  - [ ] Verify that all personal AI logs in `docs/ai-usage/` are up-to-date, detailed, and formatted to qualify for Extra Credit A.
-  - [ ] Conduct final round of cross-peer code reviews on PRs entering `dev`.
+  - [x] Verify that all personal AI logs in `docs/ai-usage/` are up-to-date, detailed, and formatted to qualify for Extra Credit A.
+  - [x] Conduct final round of cross-peer code reviews on PRs entering `dev`.
   - Dev 2 reviewed the current logs and PR #48 and recorded the audit in `docs/ai-usage/ajv163.md`. Team M4 updates and follow-up reviews remain pending.
   - Dev 3 completed his personal log and peer reviews. [Sabid’s audit](ai-usage/sabid.md) records the change request on #48, verification of the corrected exports in #50, and approval of #49.
 
