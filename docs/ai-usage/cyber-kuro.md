@@ -416,3 +416,85 @@ Completed Dev 4's M3 castling verification with 3,095 passing assertions.
 Implemented and successfully tested the AI stress suite against Dev 1's feature branch with 100 legal plies and 1,005 passing assertions.
 
 Final AI integration verification completed.
+
+## Phase 3 Milestone 4 — Final QA, Documentation, and Submission (2026-11-30)
+
+### Role
+
+Developer 4 — Quality Assurance and Project Management
+
+### AI Tool Used
+
+OpenAI ChatGPT
+
+### AI Assistance
+
+I used ChatGPT to help organize the final Phase 3 verification workflow, review the M4 documentation requirements, troubleshoot Javadoc execution on Windows.
+
+I reviewed the suggestions, executed the verification commands locally, and checked the resulting documentation.
+
+### Automated Quality Assurance
+
+I ran the following regression suites:
+
+1. `TestRunner`
+2. `core.Dev4M3CastlingQATest`
+3. `ai.AITest`
+4. `board.Dev4M2EndgameRulesTest`
+5. `test.gui.Dev4M2EndgameTest`
+6. `test.gui.SabidM4EventTest`
+7. `test.gui.CheckHighlightTest`
+8. `test.gui.MoveHintTest`
+9. `test.gui.MouseMovementTest`
+10. `pieces.PawnPromotionTest`
+
+All ten suites completed successfully.
+
+The tests covered core gameplay, castling, endgame handling, AI behavior, GUI events, check highlighting, legal move hints, mouse movement, and pawn promotion.
+
+### Strict Javadoc Verification
+
+I generated the project's API documentation using the JDK 25 Javadoc tool with the following strict options:
+
+`-private -Xdoclint:all -Werror`
+
+The initial command failed because `javadoc` was not available through the Windows PATH.
+
+I resolved this by executing the installed Javadoc executable directly:
+
+`C:\Program Files\Java\jdk-25\bin\javadoc.exe`
+
+The strict Javadoc generation then completed successfully.
+
+Verification results:
+
+- Javadoc warnings: 0
+- Javadoc errors: 0
+- Javadoc exit code: 0
+- HTML documentation generated successfully
+- `out/javadoc/index.html` opened and inspected in a browser
+
+The generated documentation includes the chess engine, board classes, piece hierarchy, controller, GUI, and AI components.
+
+### Phase 3 Submission PDF
+
+I assembled and reviewed the final Phase 3 documentation PDF.
+
+The report contains:
+
+- An overview of the completed application.
+- An explanation of the system architecture.
+- Core chess rules and special-move functionality.
+- AI opponent implementation details.
+- Automated testing and verification evidence.
+- Actual GUI screenshots demonstrating Check, Checkmate, AI play, and move hints.
+- Sectional UML diagrams and the master system diagram.
+
+### Result
+
+- Automated regression suites: 10 passed
+- Strict Javadoc: PASS
+- Javadoc warnings: 0
+- Javadoc errors: 0
+- Final PDF: completed and reviewed
+- UML documentation: included in the submission report

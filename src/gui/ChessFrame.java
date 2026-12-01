@@ -38,7 +38,7 @@ import java.awt.event.KeyEvent;
  *
  * @author Dev 1 (Rayed)
  */
-public class ChessFrame extends JFrame {
+public final class ChessFrame extends JFrame {
 
     /** Generated serial version UID for Swing serialization compatibility. */
     private static final long serialVersionUID = 1L;
@@ -51,7 +51,7 @@ public class ChessFrame extends JFrame {
     public static final int MIN_HEIGHT = 720;
 
     /** Mediates the active board model and its Swing view. */
-    private final GUIController controller;
+    private transient final GUIController controller;
     /** The central visual board panel component. */
     private final BoardPanel boardPanel;
     /** The status label displayed in the southern footer panel. */

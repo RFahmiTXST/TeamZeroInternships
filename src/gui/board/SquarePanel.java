@@ -32,7 +32,7 @@ import java.awt.event.MouseEvent;
  *
  * @author Dev 2 (Abid - Primary Owner) &amp; Dev 1 (Rayed - Architecture)
  */
-public class SquarePanel extends JPanel {
+public final class SquarePanel extends JPanel {
 
     /** Generated serial version UID for Swing serialization compatibility. */
     private static final long serialVersionUID = 1L;
@@ -49,7 +49,7 @@ public class SquarePanel extends JPanel {
     private static final Color HOVER_BORDER_COLOR = new Color(112, 58, 72);
 
     /** Coordinate position of this square on the board. */
-    private final Position position;
+    private transient final Position position;
     /** Whether this square has a light alternating color. */
     private final boolean lightSquare;
     /** Label hosting the piece icon. */
@@ -61,7 +61,7 @@ public class SquarePanel extends JPanel {
     private Color darkColor = DEFAULT_DARK_COLOR;
 
     /** The piece currently occupying this square, or null if empty. */
-    private Piece currentPiece;
+    private transient Piece currentPiece;
     /** Whether this square is currently selected by the user. */
     private boolean selected;
     /** Whether this square is highlighted. */
@@ -86,11 +86,12 @@ public class SquarePanel extends JPanel {
      * @param position coordinate position of the square
      */
     public SquarePanel(Position position) {
-        this.position = position;
-        // In standard chess: a1 is (row 0, col 0), (0+0)%2 == 0 which is dark.
-        this.lightSquare = ((position.getRow() + position.getColumn()) % 2 != 0);
+        super(new BorderLayout());
 
-        setLayout(new BorderLayout());
+        this.position = position;
+        this.lightSquare =
+                ((position.getRow() + position.getColumn()) % 2 != 0);
+
         setPreferredSize(new Dimension(80, 80));
 
         pieceLabel = new JLabel();
