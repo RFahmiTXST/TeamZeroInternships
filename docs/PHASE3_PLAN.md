@@ -326,10 +326,10 @@ The UML Class Diagram is a core requirement worth **20 points (20%)** of the Pha
 3. **Relationships & Line Notations:**
    - **Inheritance (`--|>`):** `Pawn`, `Rook`, `Knight`, `Bishop`, `Queen`, `King` extend `Piece`. `ChessFrame` extends `JFrame`.
    - **Realization (`..|>`):** `MinimaxAI`, `RandomAI` implement `ChessAI`.
-   - **Composition (`*--`):** `Board` owns 64 `Position` coordinates and an 8×8 `Piece[][]` grid. `ChessFrame` owns `BoardPanel`, `HistoryPanel`, `GUIController`.
+   - **Composition (`*--`):** `Board` owns an 8×8 `Piece[][]` grid (`0..32` active/captured `Piece` instances). `ChessFrame` owns `BoardPanel`, `HistoryPanel`, `GUIController`.
    - **Aggregation (`o--`):** `BoardPanel` aggregates 64 `SquarePanel` instances.
    - **Association (`-->`):** `GUIController` associates with `Board`, `KingCaptureHandler` / `CheckmateHandler`, `GameFileService`.
-   - **Dependency (`..>`):** `Board.getLegalMoves()` depends on `AttackDetector`.
+   - **Dependency (`..>`):** `Board` depends on `Position` (uses coordinate values) and `AttackDetector` (`isCheck()`, `wouldExposeKing()`).
 4. **Multiplicity Labels:** Accurately placed on association lines (e.g., `Board "1" *-- "0..32" Piece`, `BoardPanel "1" o-- "64" SquarePanel`).
 5. **Architectural Bridging:** Clearly annotate the separation between the **Presentation Layer (GUI)** and the **Domain Model Layer (Backend)** through the **Controller Mediator**.
 
