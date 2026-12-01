@@ -287,9 +287,9 @@ In Phase 1, we developed the domain rules (piece movement vectors, attack detect
   - [x] Export UML Class Diagram in vector SVG and high-resolution 300+ DPI PNG format to `docs/uml/`.
   - [ ] Manage final Pull Request from `dev` to `main`, ensuring all milestone branches are merged and verified.
 - **Dev 4 (Towsif - QA Lead & Documentation PM):**
-  - [ ] Run the complete automated test suite (`TestRunner` + GUI suites + AI suite) verifying **100% pass rate** with 0 regressions.
-  - [ ] Run strict Javadoc audit: ensure **0 warnings and 0 errors** under `-private -Xdoclint:all -Werror`.
-  - [ ] Assemble and compile the **Phase 3 Submission PDF Document** including:
+  - [x] Run the complete automated test suite (`TestRunner` + GUI suites + AI suite) verifying **100% pass rate** with 0 regressions.
+  - [x] Run strict Javadoc audit: ensure **0 warnings and 0 errors** under `-private -Xdoclint:all -Werror`.
+  - [x] Assemble and compile the **Phase 3 Submission PDF Document** including:
     - Running GUI screenshots showing Check, Checkmate, AI play, and move hints.
     - Embedded high-resolution UML Class Diagram.
     - Comprehensive notes on implemented core rules, optional rules (castling, promotion, en passant), and AI opponent.
