@@ -74,6 +74,8 @@ public final class SquarePanel extends JPanel {
     private boolean moveHint;
     /** Whether the king on this square is under attack. */
     private boolean kingInCheck;
+    /** Whether this square marks the rook's destination after castling. */
+    private boolean castlingRook;
 
     /** Color used for legal move markers. */
     private static final Color MOVE_HINT_COLOR = new Color(35, 150, 75, 180);
@@ -249,6 +251,23 @@ public final class SquarePanel extends JPanel {
         return kingInCheck;
     }
 
+    /**
+     * Sets the temporary castling rook destination marker.
+     * @param castlingRook whether the marker is visible
+     */
+    public void setCastlingRook(boolean castlingRook) {
+        this.castlingRook = castlingRook;
+        refreshAppearance();
+    }
+
+    /**
+     * Reports whether this square marks a castling rook destination.
+     * @return true when the castling marker is visible
+     */
+    public boolean isCastlingRook() {
+        return castlingRook;
+    }
+
     /** Paints the check glow behind the piece and other interaction feedback. */
     @Override
     protected void paintComponent(Graphics graphics) {
@@ -315,6 +334,9 @@ public final class SquarePanel extends JPanel {
 
         if (selected) {
             setBorder(BorderFactory.createLineBorder(SELECTION_BORDER_COLOR, 3));
+            setBackground(baseColor);
+        } else if (castlingRook) {
+            setBorder(BorderFactory.createLineBorder(new Color(40, 170, 220), 3));
             setBackground(baseColor);
         } else if (highlighted || focused) {
             setBorder(BorderFactory.createLineBorder(HIGHLIGHT_TINT_COLOR, 2));

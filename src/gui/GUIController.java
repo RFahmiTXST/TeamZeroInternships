@@ -9,10 +9,11 @@ import board.Board;
 import board.Position;
 import core.Move;
 import gui.board.BoardPanel;
+import gui.dialogs.PromotionDialog;
 import pieces.Color;
+import pieces.Pawn;
 import pieces.Piece;
 import pieces.King;
-import pieces.Pawn;
 
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
@@ -21,6 +22,7 @@ import java.util.ArrayDeque;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.List;
+import java.util.function.Function;
 
 /**
  * Connects the GUI's board model to its Swing view and coordinates gameplay state.
@@ -101,8 +103,8 @@ public final class GUIController {
      * @param movedBefore movement flag before the move
      * @param turnBefore active turn before the move
      * @param lastCapturedBefore capture state before the move
+     * @param promoted replacement piece, or null when the move did not promote
      * @param castle rook movement to reverse after castling, otherwise null
-     * @param promoted replacement piece created by pawn promotion, or null if none
      */
     private record UndoEntry(Position from, Position to, Piece moving, Piece captured,
                              boolean movedBefore, Color turnBefore,
@@ -142,6 +144,8 @@ public final class GUIController {
     private final List<CaptureListener> captureListeners = new ArrayList<>();
     /** Registered presenters for checkmate and stalemate. */
     private final List<GameEndListener> gameEndListeners = new ArrayList<>();
+    /** Selects a promotion piece before the move changes the board. */
+    private Function<Color, Character> promotionChooser;
     /** Current participant mode (Player vs Player or Player vs AI). */
     private GameMode gameMode = GameMode.PLAYER_VS_PLAYER;
     /** Active AI difficulty preset. */
@@ -174,6 +178,7 @@ public final class GUIController {
         }
         this.board = board;
         this.boardPanel = boardPanel;
+        this.promotionChooser = color -> PromotionDialog.choose(boardPanel, color);
         this.mouseHandler = new BoardMouseHandler(this);
         refreshBoard();
     }
@@ -419,6 +424,19 @@ public final class GUIController {
      */
     public BoardPanel getBoardPanel() {
         return boardPanel;
+    }
+
+    /**
+     * Configures the selector used when a pawn reaches its promotion rank.
+     * The selector returns Q, R, B or N, or null to cancel the move.
+     * @param chooser selection callback, invoked on the EDT
+     * @throws IllegalArgumentException if chooser is null
+     * @throws IllegalStateException if called outside the EDT
+     */
+    public void setPromotionChooser(Function<Color, Character> chooser) {
+        requireEventDispatchThread();
+        if (chooser == null) throw new IllegalArgumentException("Promotion chooser must not be null.");
+        promotionChooser = chooser;
     }
 
     /**
@@ -746,11 +764,25 @@ public final class GUIController {
             return false;
         }
         Piece moving = board.getPiece(from);
-        char normalizedPromo = promotionPiece == '\0' ? '\0' : Character.toUpperCase(promotionPiece);
+        char promotion = promotionPiece == '\0' ? '\0' : Character.toUpperCase(promotionPiece);
         boolean isPromotion = moving instanceof Pawn pawn && to.getRow() == pawn.getPromotionRow();
-        if (normalizedPromo != '\0' && (!isPromotion || !isValidPromotionCode(normalizedPromo))) {
+        if (promotion != '\0' && (!isPromotion || !isValidPromotionCode(promotion))) {
             notifyStatusListeners("Illegal move. " + getStatusMessage());
             return false;
+        }
+        if (isPromotion && promotion == '\0') {
+            Board originalBoard = board;
+            Color originalTurn = currentTurn;
+            GameMode originalMode = gameMode;
+            Character selection = promotionChooser.apply(moving.getColor());
+            if (selection == null || "QRBN".indexOf(selection) < 0) return false;
+            // A modal dialog can process other events while it is open.
+            if (board != originalBoard || currentTurn != originalTurn || isGameOver()
+                    || gameMode != originalMode || aiThinking || gameMode.isAiTurn(currentTurn)
+                    || board.getPiece(from) != moving || !legalDestinations(from).contains(to)) {
+                return false;
+            }
+            promotion = selection;
         }
         boolean movedBefore = moving.hasMoved();
         Color turnBefore = currentTurn;
@@ -771,8 +803,8 @@ public final class GUIController {
             captured = board.movePiece(from, to);
         }
         Piece promoted = null;
-        if (normalizedPromo != '\0' && isPromotion) {
-            promoted = ((Pawn) moving).createPromotionPiece(normalizedPromo);
+        if (promotion != '\0') {
+            promoted = ((Pawn) moving).createPromotionPiece(promotion);
             promoted.move(to);
             board.setPiece(to, promoted);
         }
@@ -786,7 +818,7 @@ public final class GUIController {
         history.add(new HistoryEntry(history.size() + 1, moving.getColor().toString(),
                 moving.getClass().getSimpleName(), from.toString(), to.toString(),
                 captured == null ? "" : captured.getColor() + " " + captured.getClass().getSimpleName(),
-                board.isCheck(currentTurn == Color.WHITE ? Color.BLACK : Color.WHITE)));
+                board.isCheck(currentTurn == Color.WHITE ? Color.BLACK : Color.WHITE), promotion));
         notifyHistoryListeners();
 
         if (captured != null) {
@@ -1062,7 +1094,7 @@ public final class GUIController {
             HistoryEntry last = history.get(index);
             String mateDestination = last.to().replaceFirst("[+#]+$", "") + "#";
             history.set(index, new HistoryEntry(last.number(), last.side(), last.piece(),
-                    last.from(), mateDestination, last.captured()));
+                    last.from(), mateDestination, last.captured(), false, last.promotion()));
         }
         notifyHistoryListeners(); // update move notation and disable Undo
         notifyStatusListeners();

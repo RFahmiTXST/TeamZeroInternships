@@ -4,11 +4,13 @@ import board.Board;
 import board.Position;
 import pieces.King;
 import pieces.Piece;
+import pieces.Rook;
 
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
+import javax.swing.Timer;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -52,6 +54,8 @@ public final class BoardPanel extends JPanel {
 
     /** The current domain board model. */
     private transient Board board;
+    /** Timer clearing the temporary rook marker after castling. */
+    private Timer castleTimer;
 
     /** Currently active visual board theme. */
     private BoardTheme currentTheme = BoardTheme.CLASSIC_WOOD;
@@ -66,11 +70,9 @@ public final class BoardPanel extends JPanel {
      */
     public BoardPanel(Board board) {
         super(null);
-
         if (board == null) {
             throw new IllegalArgumentException("Board must not be null.");
         }
-
         this.board = board;
         this.squarePanels = new SquarePanel[BOARD_SIZE][BOARD_SIZE];
 
@@ -169,6 +171,16 @@ public final class BoardPanel extends JPanel {
      * Synchronizes all square views with the current state of the domain board model.
      */
     public void updateFromBoard() {
+        Position castlingRook = findCastlingRookDestination();
+        for (int row = 0; row < BOARD_SIZE; row++) {
+            for (int column = 0; column < BOARD_SIZE; column++) {
+                SquarePanel square = squarePanels[row][column];
+                if (square.isCastlingRook()
+                        && square.getPiece() != board.getPiece(new Position(row, column))) {
+                    clearCastlingRook();
+                }
+            }
+        }
         for (int r = 0; r < BOARD_SIZE; r++) {
             for (int c = 0; c < BOARD_SIZE; c++) {
                 Position pos = new Position(r, c);
@@ -176,7 +188,54 @@ public final class BoardPanel extends JPanel {
             }
         }
         updateCheckHighlights();
+        if (castlingRook != null) showCastlingRook(castlingRook);
         repaint();
+    }
+
+    /**
+     * Detects a simultaneous standard king and rook move between view refreshes.
+     * @return the rook destination, or null when no castle was detected
+     */
+    private Position findCastlingRookDestination() {
+        for (int row : new int[] {0, 7}) {
+            Piece king = squarePanels[row][4].getPiece();
+            if (!(king instanceof King) || board.getPiece(new Position(row, 4)) != null) continue;
+            for (boolean kingSide : new boolean[] {true, false}) {
+                int rookFrom = kingSide ? 7 : 0;
+                int rookTo = kingSide ? 5 : 3;
+                int kingTo = kingSide ? 6 : 2;
+                Piece rook = squarePanels[row][rookFrom].getPiece();
+                if (rook instanceof Rook && rook.getColor() == king.getColor()
+                        && board.getPiece(new Position(row, kingTo)) == king
+                        && board.getPiece(new Position(row, rookTo)) == rook
+                        && board.getPiece(new Position(row, rookFrom)) == null) {
+                    return new Position(row, rookTo);
+                }
+            }
+        }
+        return null;
+    }
+
+    /** Displays a short-lived rook destination marker after castling.
+     * @param position rook destination
+     */
+    private void showCastlingRook(Position position) {
+        clearCastlingRook();
+        SquarePanel square = getSquarePanel(position);
+        square.setCastlingRook(true);
+        castleTimer = new Timer(1400, event -> square.setCastlingRook(false));
+        castleTimer.setRepeats(false);
+        castleTimer.start();
+    }
+
+    /** Removes any prior temporary castling marker. */
+    private void clearCastlingRook() {
+        if (castleTimer != null) castleTimer.stop();
+        for (int row = 0; row < BOARD_SIZE; row++) {
+            for (int column = 0; column < BOARD_SIZE; column++) {
+                squarePanels[row][column].setCastlingRook(false);
+            }
+        }
     }
 
     /**
@@ -212,6 +271,7 @@ public final class BoardPanel extends JPanel {
      */
     public void setBoard(Board newBoard) {
         if (newBoard != null) {
+            clearCastlingRook();
             this.board = newBoard;
             updateFromBoard();
         }

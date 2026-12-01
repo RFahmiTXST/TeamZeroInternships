@@ -152,7 +152,18 @@ public final class GameFileService {
         List<HistoryEntry> history = new ArrayList<>();
         for (int i = 0; i < historyCount; i++) {
             String key = "history." + i;
-            history.add(parseHistory(required(data, key), i + 1, "true".equals(data.getProperty(key + ".check"))));
+            HistoryEntry entry = parseHistory(required(data, key), i + 1,
+                    "true".equals(data.getProperty(key + ".check")));
+            String promotion = data.getProperty(key + ".promotion", "");
+            if (!promotion.isEmpty()) {
+                if (!promotion.matches("[QRBN]") || !entry.piece().equals("Pawn")
+                        || !entry.to().matches("[A-H][18][+#]?")) {
+                    throw new IOException("Invalid history promotion.");
+                }
+                entry = new HistoryEntry(entry.number(), entry.side(), entry.piece(), entry.from(),
+                        entry.to(), entry.captured(), entry.givesCheck(), promotion.charAt(0));
+            }
+            history.add(entry);
         }
         return new GameState(board, turn, history);
     }
@@ -188,6 +199,13 @@ public final class GameFileService {
             HistoryEntry entry = state.history().get(i);
             data.setProperty(key, encodeHistory(entry, i + 1));
             if (entry.givesCheck()) data.setProperty(key + ".check", "true");
+            if (entry.promotion() != '\0') {
+                if ("QRBN".indexOf(entry.promotion()) < 0 || !entry.piece().equals("Pawn")
+                        || !entry.to().matches("[A-H][18][+#]?")) {
+                    throw new IOException("Invalid history promotion.");
+                }
+                data.setProperty(key + ".promotion", String.valueOf(entry.promotion()));
+            }
         }
         return data;
     }

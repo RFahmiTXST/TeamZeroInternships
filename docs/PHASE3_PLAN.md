@@ -258,9 +258,9 @@ In Phase 1, we developed the domain rules (piece movement vectors, attack detect
     - `AITask`: Executes search asynchronously on a background worker thread (`SwingWorker`), preventing UI hangs.
   - [x] Integrate AI game controls: menu option to play vs Computer with selectable difficulty (*Novice*, *Intermediate*, *Advanced*).
 - **Dev 2 (Abid - Promotion Dialog & Special Move Visuals):**
-  - [ ] Implement `PromotionDialog` (`JDialog`): when a Pawn reaches rank 8 (White) or rank 1 (Black), open a modal dialog displaying Queen, Rook, Bishop, and Knight vector buttons for player selection.
-  - [ ] On piece selection, substitute the promoted piece on the board and update visual icons immediately.
-  - [ ] Animate or highlight the Rook's automatic slide during castling moves.
+  - [x] Implement `PromotionDialog` (`JDialog`): when a Pawn reaches rank 8 (White) or rank 1 (Black), open a modal dialog displaying Queen, Rook, Bishop, and Knight vector buttons for player selection.
+  - [x] On piece selection, substitute the promoted piece on the board and update visual icons immediately.
+  - [x] Animate or highlight the Rook's automatic slide during castling moves.
 - **Dev 3 (Sabid - Castling & En Passant GUI Wiring):**
   - [x] Wire Kingside (`O-O`) and Queenside (`O-O-O`) castling gestures into `BoardMouseHandler`: dragging or clicking King two squares toward a qualifying Rook executes castling (moving King 2 squares and jumping Rook).
   - [x] Wire En Passant capture: moving pawn diagonally behind an opposing double-stepped pawn removes the enemy pawn from the board and updates captured racks.
@@ -280,11 +280,11 @@ In Phase 1, we developed the domain rules (piece movement vectors, attack detect
 **Goal:** Produce a publication-grade UML Class Diagram (Req 2 - 20%), pass all unit and regression tests with 0 failures, complete strict Javadoc audit with 0 warnings, generate the Phase 3 PDF deliverable, and merge `dev` into `main`.
 
 - **Dev 1 (Rayed - Repo Owner / Architecture Lead):**
-  - [ ] Design and author the master **UML Class Diagram** (Req 2 — 20%):
+  - [x] Design and author the master **UML Class Diagram** (Req 2 — 20%):
     - Illustrate all domain, GUI, controller, service, and AI classes.
     - Explicitly include class names, key attributes, methods, access specifiers (`+`, `-`, `#`), and relationships (Inheritance, Realization, Association, Aggregation, Composition, Dependency) with accurate multiplicity.
     - Clearly document the architectural bridge between GUI and backend game logic.
-  - [ ] Export UML Class Diagram in vector SVG and high-resolution 300+ DPI PNG format to `docs/uml/`.
+  - [x] Export UML Class Diagram in vector SVG and high-resolution 300+ DPI PNG format to `docs/uml/`.
   - [ ] Manage final Pull Request from `dev` to `main`, ensuring all milestone branches are merged and verified.
 - **Dev 4 (Towsif - QA Lead & Documentation PM):**
   - [ ] Run the complete automated test suite (`TestRunner` + GUI suites + AI suite) verifying **100% pass rate** with 0 regressions.
@@ -296,6 +296,8 @@ In Phase 1, we developed the domain rules (piece movement vectors, attack detect
 - **Dev 2 (Abid) & Dev 3 (Sabid) - Peer Reviews & AI Usage Logs:**
   - [ ] Verify that all personal AI logs in `docs/ai-usage/` are up-to-date, detailed, and formatted to qualify for Extra Credit A.
   - [ ] Conduct final round of cross-peer code reviews on PRs entering `dev`.
+  - Dev 2 reviewed the current logs and PR #48 and recorded the audit in `docs/ai-usage/ajv163.md`. Team M4 updates and follow-up reviews remain pending.
+  - Dev 3 completed his personal log and peer reviews. [Sabid’s audit](ai-usage/sabid.md) records the change request on #48, verification of the corrected exports in #50, and approval of #49.
 
 🧪 **Verification & Tests for Milestone 4:**
 - **Full Build Verification:** Compile clean from root with zero warnings:
@@ -324,10 +326,10 @@ The UML Class Diagram is a core requirement worth **20 points (20%)** of the Pha
 3. **Relationships & Line Notations:**
    - **Inheritance (`--|>`):** `Pawn`, `Rook`, `Knight`, `Bishop`, `Queen`, `King` extend `Piece`. `ChessFrame` extends `JFrame`.
    - **Realization (`..|>`):** `MinimaxAI`, `RandomAI` implement `ChessAI`.
-   - **Composition (`*--`):** `Board` owns 64 `Position` coordinates and an 8×8 `Piece[][]` grid. `ChessFrame` owns `BoardPanel`, `HistoryPanel`, `GUIController`.
+   - **Composition (`*--`):** `Board` owns an 8×8 `Piece[][]` grid (`0..32` active/captured `Piece` instances). `ChessFrame` owns `BoardPanel`, `HistoryPanel`, `GUIController`.
    - **Aggregation (`o--`):** `BoardPanel` aggregates 64 `SquarePanel` instances.
    - **Association (`-->`):** `GUIController` associates with `Board`, `KingCaptureHandler` / `CheckmateHandler`, `GameFileService`.
-   - **Dependency (`..>`):** `Board.getLegalMoves()` depends on `AttackDetector`.
+   - **Dependency (`..>`):** `Board` depends on `Position` (uses coordinate values) and `AttackDetector` (`isCheck()`, `wouldExposeKing()`).
 4. **Multiplicity Labels:** Accurately placed on association lines (e.g., `Board "1" *-- "0..32" Piece`, `BoardPanel "1" o-- "64" SquarePanel`).
 5. **Architectural Bridging:** Clearly annotate the separation between the **Presentation Layer (GUI)** and the **Domain Model Layer (Backend)** through the **Controller Mediator**.
 

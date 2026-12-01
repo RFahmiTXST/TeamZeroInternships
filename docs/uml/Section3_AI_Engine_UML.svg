@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="1060" viewBox="0 0 1880 1060">
+  <defs>
+    <filter id="shadow" x="-3%" y="-3%" width="108%" height="108%">
+      <feDropShadow dx="1.5" dy="2" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.09" />
+    </filter>
+    <marker id="hollowTriangle" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <path d="M1,1 L13,7 L1,13 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.6" />
+    </marker>
+    <marker id="openArrow" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M1.5,1.5 L10.5,6 L1.5,10.5" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="filledDiamond" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="13" markerHeight="10" orient="auto">
+      <path d="M1,6 L7,1.5 L13,6 L7,10.5 Z" fill="#334155" stroke="#334155" stroke-width="1.2" />
+    </marker>
+    <marker id="hollowDiamond" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="13" markerHeight="10" orient="auto">
+      <path d="M1,6 L7,1.5 L13,6 L7,10.5 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.4" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1880" height="1060" fill="#F8FAFC" />
+  <rect x="24" y="16" width="1832" height="78" rx="10" fill="#0F172A" />
+  <text x="48" y="49" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#F8FAFC">UML Section 3: AI Chess Player Engine &amp; Async SwingWorker Bridge</text>
+  <text x="48" y="77" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#CBD5E1">Extra Credit B: Negamax Alpha-Beta Pruning, Evaluation Heuristics, Isolated Cloning &amp; Non-Blocking SwingWorker Execution</text>
+  <rect x="1550" y="30" width="286" height="50" rx="7" fill="#1E293B" stroke="#475569" stroke-width="1.2" />
+  <text x="1693" y="52" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#38BDF8">CS 3354 Phase 3 — View 3 of 4</text>
+  <text x="1693" y="71" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#E2E8F0">ai Package + GUIController Integration</text>
+
+  <rect x="24" y="112" width="540" height="855" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2" stroke-dasharray="9,5" />
+<rect x="24" y="112" width="274.79999999999995" height="32" rx="7" fill="#D97706" />
+<text x="36" y="133" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">CONTROLLER &amp; VIEW BRIDGE</text>
+  <rect x="590" y="112" width="1266" height="855" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2" stroke-dasharray="9,5" />
+<rect x="590" y="112" width="591" height="32" rx="7" fill="#10B981" />
+<text x="602" y="133" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">ai ENGINE &amp; DOMAIN INTEGRATION (0% Swing except AITask)</text>
+
+  <g id="mini-legend">
+    <rect x="24" y="986" width="1832" height="56" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" />
+    <text x="42" y="1009" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">UML Legend:</text>
+    <path d="M140,1005 L195,1005" stroke="#047857" stroke-width="1.8" marker-end="url(#hollowTriangle)" />
+    <text x="205" y="1009" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">Inheritance (--|&gt;)</text>
+    <path d="M355,1005 L410,1005" stroke="#047857" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#hollowTriangle)" />
+    <text x="420" y="1009" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">Realization (..|&gt;)</text>
+    <path d="M565,1005 L625,1005" stroke="#B45309" stroke-width="1.8" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
+    <text x="635" y="1009" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">Composition (*--)</text>
+    <path d="M785,1005 L845,1005" stroke="#2563EB" stroke-width="1.8" marker-start="url(#hollowDiamond)" marker-end="url(#openArrow)" />
+    <text x="855" y="1009" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">Aggregation (o--)</text>
+    <path d="M1005,1005 L1060,1005" stroke="#B45309" stroke-width="1.8" marker-end="url(#openArrow)" />
+    <text x="1070" y="1009" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">Association (--&gt;)</text>
+    <path d="M1210,1005 L1265,1005" stroke="#047857" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#openArrow)" />
+    <text x="1275" y="1009" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">Dependency (..&gt;)</text>
+    <text x="42" y="1031" font-family="Consolas, monospace" font-size="13" fill="#334155">Visibility: + public  - private  # protected  ~ package-private   |   Italic title = Abstract   |   Underlined = Utility   |   Multiplicity: 1, 0..1, 2, 64, 0..16, 0..32, 0..*</text>
+  </g>
+  <g id="uml-edges"><path d="M542,200 L610,193" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#hollowTriangle)" />
+  <path d="M299,388 L292,354" fill="none" stroke="#B45309" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(313,378)"><rect x="-12" y="-10" width="24" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(306,344)"><rect x="-21.6" y="-10" width="43.2" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#B45309">0..1</text></g>
+<g transform="translate(296,371)"><rect x="-37.2" y="-10" width="74.4" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">executes</text></g>
+  <path d="M299,690 L299,666" fill="none" stroke="#B45309" stroke-width="1.8" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(313,680)"><rect x="-12" y="-10" width="24" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(313,656)"><rect x="-12" y="-10" width="24" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#B45309">1</text></g>
+  <path d="M542,310 L572,295 L572,315 L965,315 L992,252" fill="none" stroke="#047857" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(556,300)"><rect x="-21.6" y="-10" width="43.2" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#047857">0..*</text></g>
+<g transform="translate(1006,242)"><rect x="-12" y="-10" width="24" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(728,315)"><rect x="-52.8" y="-10" width="105.6" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">runs off-EDT</text></g>
+  <path d="M1062,356 L1107,252" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#hollowTriangle)" />
+<g transform="translate(1085,304)"><rect x="-45" y="-10" width="90" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">implements</text></g>
+  <path d="M610,703 L595,810 L595,336 L910,336 L938,252" fill="none" stroke="#047857" stroke-width="1.8" stroke-dasharray="7,5" marker-end="url(#hollowTriangle)" />
+  <path d="M1190,474 L1306,447" fill="none" stroke="#047857" stroke-width="1.8" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(1204,464)"><rect x="-12" y="-10" width="24" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(1320,437)"><rect x="-12" y="-10" width="24" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(1248,461)"><rect x="-41.1" y="-10" width="82.2" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">evaluates</text></g>
+  <path d="M1144,356 L1145,332 L1400,332 L1439,294" fill="none" stroke="#047857" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(1158,346)"><rect x="-12" y="-10" width="24" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(1453,284)"><rect x="-21.6" y="-10" width="43.2" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#047857">0..1</text></g>
+  <path d="M1062,618 L1003,642" fill="none" stroke="#047857" stroke-width="1.8" marker-start="url(#filledDiamond)" marker-end="url(#openArrow)" />
+<g transform="translate(1076,608)"><rect x="-12" y="-10" width="24" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#047857">1</text></g>
+<g transform="translate(1017,632)"><rect x="-21.6" y="-10" width="43.2" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#047857">0..*</text></g>
+  <path d="M556,610 L572,600 L572,942 L1560,942 L1566,720" fill="none" stroke="#B45309" stroke-width="1.8" marker-end="url(#openArrow)" />
+<g transform="translate(570,600)"><rect x="-12" y="-10" width="24" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#B45309">1</text></g>
+<g transform="translate(1580,710)"><rect x="-12" y="-10" width="24" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9" /><text x="0" y="4.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#B45309">1</text></g></g>
+  <g id="uml-classes"><g id="cls-AITask" filter="url(#shadow)"><rect x="42" y="156" width="500" height="198" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><rect x="42" y="156" width="500" height="50" rx="6" fill="#FEF3C7" /><rect x="42" y="200" width="500" height="6" fill="#FEF3C7" /><line x1="42" y1="206" x2="542" y2="206" stroke="#D97706" stroke-width="1.4" />
+<text x="292" y="174" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-style="italic" fill="#78350F">«async worker»</text>
+<text x="292" y="195" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#78350F">AITask</text>
+<text x="52" y="226" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- boardSnapshot: Board, - aiColor: Color</text>
+<text x="52" y="246" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- engine: ChessAI</text>
+<text x="52" y="266" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- onComplete: Consumer&lt;Move&gt;</text>
+<text x="52" y="286" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- onFailure: Consumer&lt;Throwable&gt;</text>
+<line x1="42" y1="298" x2="542" y2="298" stroke="#D97706" stroke-width="1" stroke-opacity="0.65" />
+<text x="52" y="318" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ AITask(b, c, engine, onDone, onFail)</text>
+<text x="52" y="338" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A"># doInBackground(): Move, # done(): void</text>
+</g>
+  <g id="cls-GUIController" filter="url(#shadow)"><rect x="42" y="388" width="514" height="278" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><rect x="42" y="388" width="514" height="50" rx="6" fill="#FEF3C7" /><rect x="42" y="432" width="514" height="6" fill="#FEF3C7" /><line x1="42" y1="438" x2="556" y2="438" stroke="#D97706" stroke-width="1.4" />
+<text x="299" y="406" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-style="italic" fill="#78350F">«EDT Coordinator»</text>
+<text x="299" y="427" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#78350F">GUIController</text>
+<text x="52" y="458" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- gameMode: GameMode, - aiDifficulty: AIDifficulty</text>
+<text x="52" y="478" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- aiEngine: ChessAI, - activeAiTask: AITask</text>
+<text x="52" y="498" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- aiThinking: boolean, - aiSessionGeneration: long</text>
+<text x="52" y="518" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- thinkingTimer: Timer</text>
+<line x1="42" y1="530" x2="556" y2="530" stroke="#D97706" stroke-width="1" stroke-opacity="0.65" />
+<text x="52" y="550" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ setGameMode(m), + setAiDifficulty(d), + setAiEngine(e)</text>
+<text x="52" y="570" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ isAiThinking(): boolean, + cancelPendingAi(): void</text>
+<text x="52" y="590" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getStatusMessage(): String (Check + AI thinking)</text>
+<text x="52" y="610" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">- scheduleAiTurnIfNeeded(): void</text>
+<text x="52" y="630" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">- onAiMoveComputed(gen, color, move): void</text>
+<text x="52" y="650" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">- validatePromotedUndoPreconditions(entry): void</text>
+</g>
+  <g id="cls-ChessFrame" filter="url(#shadow)"><rect x="42" y="690" width="514" height="142" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" /><rect x="42" y="690" width="514" height="34" rx="6" fill="#DBEAFE" /><rect x="42" y="718" width="514" height="6" fill="#DBEAFE" /><line x1="42" y1="724" x2="556" y2="724" stroke="#2563EB" stroke-width="1.4" />
+<text x="299" y="712" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1E3A8A">ChessFrame (Game Menu)</text>
+<text x="52" y="744" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- controller: GUIController, - statusLabel: JLabel</text>
+<line x1="42" y1="756" x2="556" y2="756" stroke="#2563EB" stroke-width="1" stroke-opacity="0.65" />
+<text x="52" y="776" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">Game -&gt; Player vs Player / Play vs AI (Black/White)</text>
+<text x="52" y="796" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">Game -&gt; AI Difficulty (Novice / Intermediate / Advanced)</text>
+<text x="52" y="816" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ dispose(): void (cancels pending AI)</text>
+</g>
+  <g id="cls-SwingWorker" filter="url(#shadow)"><rect x="610" y="156" width="254" height="74" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8" /><rect x="610" y="156" width="254" height="50" rx="6" fill="#F1F5F9" /><rect x="610" y="200" width="254" height="6" fill="#F1F5F9" /><line x1="610" y1="206" x2="864" y2="206" stroke="#94A3B8" stroke-width="1.4" />
+<text x="737" y="174" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-style="italic" fill="#475569">«javax.swing»</text>
+<text x="737" y="195" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#475569">SwingWorker&lt;Move, Void&gt;</text>
+<line x1="610" y1="216" x2="864" y2="216" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.65" />
+</g>
+  <g id="cls-ChessAI" filter="url(#shadow)"><rect x="894" y="156" width="444" height="96" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="894" y="156" width="444" height="50" rx="6" fill="#D1FAE5" /><rect x="894" y="200" width="444" height="6" fill="#D1FAE5" /><line x1="894" y1="206" x2="1338" y2="206" stroke="#059669" stroke-width="1.4" />
+<text x="1116" y="174" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-style="italic" fill="#064E3B">«interface»</text>
+<text x="1116" y="195" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#064E3B">ChessAI</text>
+<line x1="894" y1="216" x2="1338" y2="216" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="904" y="236" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ decideMove(board: Board, aiColor: Color): Move</text>
+</g>
+  <g id="cls-AIDifficulty" filter="url(#shadow)"><rect x="1368" y="156" width="471" height="138" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="1368" y="156" width="471" height="50" rx="6" fill="#D1FAE5" /><rect x="1368" y="200" width="471" height="6" fill="#D1FAE5" /><line x1="1368" y1="206" x2="1839" y2="206" stroke="#059669" stroke-width="1.4" />
+<text x="1603.5" y="174" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-style="italic" fill="#064E3B">«enumeration»</text>
+<text x="1603.5" y="195" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#064E3B">AIDifficulty</text>
+<text x="1378" y="226" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">NOVICE(1), INTERMEDIATE(2), ADVANCED(4)</text>
+<text x="1378" y="246" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- displayName: String, - searchDepth: int</text>
+<line x1="1368" y1="258" x2="1839" y2="258" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="1378" y="278" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getDisplayName(): String, + getSearchDepth(): int</text>
+</g>
+  <g id="cls-MinimaxAI" filter="url(#shadow)"><rect x="610" y="356" width="580" height="262" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="610" y="356" width="580" height="34" rx="6" fill="#D1FAE5" /><rect x="610" y="384" width="580" height="6" fill="#D1FAE5" /><line x1="610" y1="390" x2="1190" y2="390" stroke="#059669" stroke-width="1.4" />
+<text x="900" y="378" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#064E3B">MinimaxAI</text>
+<text x="620" y="410" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- CAPTURE_ORDER_BASE = 10000, PROMOTION_ORDER_BONUS = 9000</text>
+<text x="620" y="430" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- ADVANCED_TIME_BUDGET_NANOS = 900ms, INFINITY: int</text>
+<text x="620" y="450" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- evaluator: EvaluationEngine, - difficulty: AIDifficulty</text>
+<text x="620" y="470" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- maxDepth: int, - random: Random</text>
+<line x1="610" y1="482" x2="1190" y2="482" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="620" y="502" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ MinimaxAI(), + MinimaxAI(diff), + MinimaxAI(maxDepth)</text>
+<text x="620" y="522" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ decideMove(board: Board, aiColor: Color): Move</text>
+<text x="620" y="542" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">- searchFixedDepth(...): Move</text>
+<text x="620" y="562" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">- negamax(board, depth, ply, alpha, beta, side, deadline): int</text>
+<text x="620" y="582" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">- executeAndSearch(...): int, - collectOrderedMoves(...): List</text>
+<text x="620" y="602" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ copyBoard(original: Board): Board</text>
+</g>
+  <g id="cls-EvaluationEngine" filter="url(#shadow)"><rect x="1306" y="356" width="520" height="202" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="1306" y="356" width="520" height="34" rx="6" fill="#D1FAE5" /><rect x="1306" y="384" width="520" height="6" fill="#D1FAE5" /><line x1="1306" y1="390" x2="1826" y2="390" stroke="#059669" stroke-width="1.4" />
+<text x="1566" y="378" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#064E3B">EvaluationEngine</text>
+<text x="1316" y="410" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">+ PAWN=100, KNIGHT=320, BISHOP=330</text>
+<text x="1316" y="430" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">+ ROOK=500, QUEEN=900, KING=20000</text>
+<text x="1316" y="450" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">+ CHECKMATE_SCORE = 1_000_000</text>
+<text x="1316" y="470" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- PAWN..KING_PST: int[][] (mirrored)</text>
+<line x1="1306" y1="482" x2="1826" y2="482" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="1316" y="502" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ evaluate(board, perspective): int</text>
+<text x="1316" y="522" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getPieceValue(piece): int</text>
+<text x="1316" y="542" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getPositionalBonus(piece, pos): int</text>
+</g>
+  <g id="cls-RandomAI" filter="url(#shadow)"><rect x="610" y="642" width="280" height="122" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="610" y="642" width="280" height="34" rx="6" fill="#D1FAE5" /><rect x="610" y="670" width="280" height="6" fill="#D1FAE5" /><line x1="610" y1="676" x2="890" y2="676" stroke="#059669" stroke-width="1.4" />
+<text x="750" y="664" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#064E3B">RandomAI</text>
+<text x="620" y="696" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- random: Random</text>
+<line x1="610" y1="708" x2="890" y2="708" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="620" y="728" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ decideMove(b, c): Move</text>
+<text x="620" y="748" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">~ collectLegalMoves(b, c)</text>
+</g>
+  <g id="cls-ScoredMove" filter="url(#shadow)"><rect x="910" y="642" width="371" height="118" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="910" y="642" width="371" height="50" rx="6" fill="#D1FAE5" /><rect x="910" y="686" width="371" height="6" fill="#D1FAE5" /><line x1="910" y1="692" x2="1281" y2="692" stroke="#059669" stroke-width="1.4" />
+<text x="1095.5" y="660" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-style="italic" fill="#064E3B">«record / exception»</text>
+<text x="1095.5" y="681" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#064E3B">ScoredMove &amp; SearchAbortedException</text>
+<text x="920" y="712" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">ScoredMove(move: Move, priority: int)</text>
+<line x1="910" y1="724" x2="1281" y2="724" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="920" y="744" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">MVV-LVA candidate &amp; abort signal</text>
+</g>
+  <g id="cls-GameMode" filter="url(#shadow)"><rect x="1306" y="582" width="520" height="138" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" /><rect x="1306" y="582" width="520" height="50" rx="6" fill="#D1FAE5" /><rect x="1306" y="626" width="520" height="6" fill="#D1FAE5" /><line x1="1306" y1="632" x2="1826" y2="632" stroke="#059669" stroke-width="1.4" />
+<text x="1566" y="600" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-style="italic" fill="#064E3B">«enumeration»</text>
+<text x="1566" y="621" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#064E3B">GameMode</text>
+<text x="1316" y="652" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">PLAYER_VS_PLAYER, PLAY_VS_AI_BLACK, PLAY_VS_AI_WHITE</text>
+<text x="1316" y="672" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1E293B">- displayName: String, - aiColor: Color</text>
+<line x1="1306" y1="684" x2="1826" y2="684" stroke="#059669" stroke-width="1" stroke-opacity="0.65" />
+<text x="1316" y="704" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#0F172A">+ getDisplayName(), + getAiColor(), + isAiTurn(turn)</text>
+</g></g>
+</svg>
